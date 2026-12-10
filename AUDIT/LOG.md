@@ -240,3 +240,11 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Hata: Windows'ta build.py HTML'i CRLF ile yazıyordu, p6/scan.js `}\n</script>` bulamayıp çöküyordu. Düzeltme: çıktı utf-8 ve LF ile yazılır. Test paketi çökmeyi doğru bildirdi ("HATA VAR").
 - Not: Windows'ta test-all.sh Git Bash ile ve `python3` adı tanımlıyken çalışır.
 - Sınır: sorun bağlantısı depo herkese açılana kadar dışarıdan açılmaz.
+
+## VPS yayını ve bozuk açılan sayfa düzeltmesi (sürüm 37)
+- Yayın: https://qsoready.aprsagent.com (VPS 169.58.31.240, Apache `qsoready.conf`, dosya `/var/www/qsoready/index.html`, GoDaddy A kaydı, Let's Encrypt otomatik yenileme). GitHub Pages kullanılmadı.
+- Güncelleme: derle, sonra `docs/index.html` dosyasını sunucudaki `/var/www/qsoready/index.html` üzerine kopyala. `git push` siteyi güncellemez.
+- Hata (yayında yakalandı): docs/index.html `doctype`, `charset` ve `viewport` taşımıyordu; Türkçe harfler bozuk, telefonda sayfa 980 px genişlikte açılıyordu. Testler bu satırları kendileri eklediği için görmedi. Düzeltme: build.py docs/index.html'i tam belge olarak yazar.
+- Doğrulama: canlı adreste telefon (390 px) ve masaüstü, UTF-8, taşma ve konsol hatası yok; p4/t.js görev akışı canlı adrese karşı koşuldu (kazanımlar tamam, errs []).
+- Sınır: günlük görev "Kaydet" indirmesi ve diğer görevler canlı adreste ayrıca oynanmadı. Test paketi hâlâ docs/index.html'i değil qso-ready.html'i sınar.
+- Not: sertifika yaklaşık 5 saat gecikti; GoDaddy'nin bazı ad sunucuları eski bölge kopyasını veriyordu.

@@ -54,7 +54,7 @@ page = open(H + '/src/head.html').read() + 'const CAT=' + json.dumps(CAT, ensure
        + open(H + '/src/game.js').read() + '}\n</script>\n'
 open(H + '/qso-ready.html', 'w', encoding='utf-8', newline='\n').write(page)
 print('qso-ready.html', len(page), 'bytes;', len(dev), 'records;', len(conn), 'connectors; schema', CAT['ver'])
-# GitHub Pages copy (qsoready.aprsagent.com)
-import os,shutil
+# published copy (qsoready.aprsagent.com): a full document. qso-ready.html stays a fragment, its host and the tests add this wrapper themselves
 os.makedirs(H + '/../docs', exist_ok=True)
-shutil.copyfile(H + '/qso-ready.html', H + '/../docs/index.html')
+doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + page + '</body></html>\n'
+open(H + '/../docs/index.html', 'w', encoding='utf-8', newline='\n').write(doc)
