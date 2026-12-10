@@ -226,6 +226,7 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Sınır: bacak boyu yalnız cb.fuse_a olan kablolar için uzadı; sigortasız (Powerpole) kablolar aynı. Çok dar ekranda sigorta etiketi küçük (7,5 px yazı).
 
 ## Açık kaynak hazırlığı + fuzz'ın yakaladığı çizim hatası (sürüm 36)
+- Not (denetimde eklendi): sürüm 35 ayrı kayıt almadı; 35'in tek değişikliği (Claude dışında Kaydet için tarayıcı indirme yedeği) bu girdide yazılı.
 - İstek: QSO Ready Game adıyla MIT lisanslı açık kaynak, herkese açık GitHub, qsoready.aprsagent.com yayını. Bu bulut oturumunda yalnız dosya hazırlığı yapıldı: LICENSE (MIT), README (TR/EN), CONTRIBUTING, sorun şablonları, docs/ (index.html, CNAME, .nojekyll; build.py her derlemede docs/index.html yazar), başlık "QSO Ready Game", AUDIT/PROTOKOL adresi güncellendi, test kayıtlarındaki ve yama betiklerindeki sandbox yolları temizlendi (gizli anahtar/kişisel veri taraması: temiz).
 - Claude dışında çalışma: Kaydet düğmeleri için düz tarayıcı indirme yedeği (DL), `window.claude` yoksa oyun yine çalışır (hata bildir veritabanı düğmesi gizli).
 - Yapılamayanlar (kısıt): depo görünürlüğü, yeniden adlandırma, Pages, DNS ve alan adı yayını. GitHub belirteci geçersiz, proxy GitHub API'sini engelliyor, Chrome yok. Devir: DEVIR-YEREL-CHAT.md (yerel sohbette yapılacak).
@@ -235,6 +236,7 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Sınır: fuzz yalnız çökme/konsol hatası arar; yeni günün günlük görevi her gün farklı olduğundan bu tür hatalar tarih değişince ortaya çıkabilir.
 
 ## Beta uyarısı + Windows'ta derleme (sürüm 37)
+- Model: Sonnet 5.5 · Test: AUDIT/tests/20261210T055045Z.txt (p6/scan.js çöktü, aşağıda) → düzeltme sonrası 20261210T060112Z.txt → hata yok (81 temiz errs, 8/8 gün) · Commit: 387ca48 (yeni depoda tek ilk commit), LICENSE TA3HX: f4ed1dc.
 - İstek: oyun beta olarak yayınlanacak, bilinen sorunlar olduğu belirtilmeli. Logonun altına TR/EN "BETA" notu ve GitHub sorun bağlantısı eklendi; alttaki açıklamada "prototip" → "beta sürümü"; README'nin başına iki dilde uyarı.
 - Depo: yeni ad `qso-ready-game`; README klonlama adresi güncellendi. Eski `qso-ready` deposu gizli arşiv olarak kalır, geçmiş commit'ler yeni depoya taşınmaz.
 - Hata: Windows'ta build.py HTML'i CRLF ile yazıyordu, p6/scan.js `}\n</script>` bulamayıp çöküyordu. Düzeltme: çıktı utf-8 ve LF ile yazılır. Test paketi çökmeyi doğru bildirdi ("HATA VAR").
@@ -242,9 +244,18 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Sınır: sorun bağlantısı depo herkese açılana kadar dışarıdan açılmaz.
 
 ## VPS yayını ve bozuk açılan sayfa düzeltmesi (sürüm 37)
+- Model: Sonnet 5.5 · Test: tam paket koşulmadı (değişiklik yalnız docs/index.html sarmalayıcısı); canlı adreste p4/t.js ve tarayıcı denetimi (aşağıda) · Commit: a6d3745.
 - Yayın: https://qsoready.aprsagent.com (VPS 169.58.31.240, Apache `qsoready.conf`, dosya `/var/www/qsoready/index.html`, GoDaddy A kaydı, Let's Encrypt otomatik yenileme). GitHub Pages kullanılmadı.
 - Güncelleme: derle, sonra `docs/index.html` dosyasını sunucudaki `/var/www/qsoready/index.html` üzerine kopyala. `git push` siteyi güncellemez.
 - Hata (yayında yakalandı): docs/index.html `doctype`, `charset` ve `viewport` taşımıyordu; Türkçe harfler bozuk, telefonda sayfa 980 px genişlikte açılıyordu. Testler bu satırları kendileri eklediği için görmedi. Düzeltme: build.py docs/index.html'i tam belge olarak yazar.
 - Doğrulama: canlı adreste telefon (390 px) ve masaüstü, UTF-8, taşma ve konsol hatası yok; p4/t.js görev akışı canlı adrese karşı koşuldu (kazanımlar tamam, errs []).
 - Sınır: günlük görev "Kaydet" indirmesi ve diğer görevler canlı adreste ayrıca oynanmadı. Test paketi hâlâ docs/index.html'i değil qso-ready.html'i sınar.
 - Not: sertifika yaklaşık 5 saat gecikti; GoDaddy'nin bazı ad sunucuları eski bölge kopyasını veriyordu.
+
+## Denetim düzeltmeleri: yayınlanan sayfa testi, gömülü yazı tipleri, yayın betiği (sürüm 38)
+- Model: Opus 5.5 · İstek: "audit", ardından denetim bulgularından 2–8'i düzelt.
+- Yazı tipleri: Google Fonts bağlantısı kaldırıldı (her açılışta ziyaretçi IP'si Google'a gidiyordu; oyun kişisel veri toplamadığını söylüyor). Nunito, Chakra Petch, Share Tech Mono, Inter'in latin + latin-ext (Türkçe harfler) woff2 dosyaları `qsoready/fonts/` altında, OFL 1.1 metinleriyle; build.py `<!--FONTS-->` yerine base64 olarak gömer. Sayfa 408 KB → 758 KB.
+- Test: yeni p6/tdocs.js, docs/index.html'i olduğu gibi açar (tam belge, UTF-8, 390 px genişlik, h1 Türkçe, yazı tipi yüklendi, dış istek yok); test-all.sh'e eklendi ve docs/index.html özetini de yazar. Sürüm 37'deki bozuk karakter/genişlik hatasını bu test yakalardı. test-all.sh sonucu ("hata yok"/"HATA VAR") artık kayıt dosyasının son satırında.
+- Yayın: AUDIT/deploy.sh (QSO_DEPLOY=kullanici@sunucu); son test kaydı aynı docs/index.html özetini içermiyorsa ya da "hata yok" ile bitmiyorsa durur; kopyaladıktan sonra canlı sayfanın özetini karşılaştırır.
+- Temizlik: docs/CNAME ve docs/.nojekyll (GitHub Pages artığı), hata ayıklama betikleri (p5/dbg.js, p6/dbg*.js, p6/dump.js, p6/fuzz_dbg.js) silindi; test paketi bunlara bağlı değildi. PROTOKOL.md güncel depo, yayın ve yazar kuralına göre yeniden yazıldı. v36/v37 girdilerine eksik alanlar eklendi.
+- Sınır: Chakra Petch ilk ekranda kullanılmadığı için ilk açılışta yüklenmez (tarayıcı gerektiğinde yükler). CSP başlığı hâlâ yok (bulgu 9, bu turda istenmedi).

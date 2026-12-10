@@ -53,4 +53,4 @@ The project is free. The best support is playing, reporting, verifying data and 
 
 ## License and notices
 
-Code and data structure: [MIT](LICENSE). Brand and model names belong to their owners and are used only to identify devices; there is no affiliation or endorsement by manufacturers. Specifications come from public manuals and product pages (cited per value in the data). QSO Ready Game is a game, not technical advice: follow the real device manual, and the fuse, polarity and licence rules, on real equipment.
+Code and data structure: [MIT](LICENSE). Fonts (Nunito, Chakra Petch, Share Tech Mono, Inter) are embedded in the page and licensed under the SIL Open Font License 1.1 (`qsoready/fonts/OFL-*.txt`); the page makes no third-party requests. Brand and model names belong to their owners and are used only to identify devices; there is no affiliation or endorsement by manufacturers. Specifications come from public manuals and product pages (cited per value in the data). QSO Ready Game is a game, not technical advice: follow the real device manual, and the fuse, polarity and licence rules, on real equipment.

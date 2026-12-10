@@ -4,6 +4,8 @@
 R=$(cd "$(dirname "$0")/.." && pwd); T=$(date -u +%Y%m%dT%H%M%SZ); O="$R/AUDIT/tests/$T.txt"
 { echo "# $T  $1"; echo "## build"; (cd "$R/qsoready" && cat src/head.js src/tail.js > src/game.js && python3 build.py ../shackvault/out)
   echo "## sha256 qso-ready.html"; sha256sum "$R/qsoready/qso-ready.html"
+  echo "## sha256 docs/index.html (yayınlanan sayfa)"; sha256sum "$R/docs/index.html"
+  echo "## p6/tdocs.js (yayınlanan sayfa: tam belge, UTF-8, telefon genişliği, gömülü yazı tipi, dış istek yok)"; (cd "$R/p6" && timeout 100 node tdocs.js 2>&1 | grep -E " page | errs")
   echo "## chk (metin taraması)"; (cd "$R/p5" && timeout 200 node chk.js 2>&1 | grep -E "^(tr|en) ")
   echo "## p4/t.js (M1-M3)"; (cd "$R/p4" && timeout 300 node t.js 2>&1 | grep -E "errs| win ")
   echo "## p5/t.js (M4)"; (cd "$R/p5" && timeout 300 node t.js 2>&1 | grep -E "errs|tune ok")
@@ -43,4 +45,5 @@ R=$(cd "$(dirname "$0")/.." && pwd); T=$(date -u +%Y%m%dT%H%M%SZ); O="$R/AUDIT/t
   echo "## p5/g.js (günlük, nadir arızalı günler dahil)"; (cd "$R/p5" && timeout 400 node g2.js 2026-12-05,2027-01-27,2027-01-04,2026-12-07,2027-01-08,2026-12-09,2026-12-10,2026-12-11 2>&1 | grep -E "^20|  end|errs|faults seen")
 } > "$O" 2>&1; echo "$O"; grep -cE "errs \[\]" "$O" | sed 's/^/temiz errs satırı: /'; G=$(awk '/^## p5\/g.js/{f=1;next} f' "$O"); N=$(echo "$G" | grep -c "^  end"); D=$(echo "$G" | grep -cE "^20[0-9]{2}-"); echo "günlük görev: $N/$D gün bitti"
 BOS=$(awk '/^## /{if(h!=""&&h!~/build|sha256|chk|tcat|gpng|g\.js/&&c==0)print h;h=$0;c=0;next}/errs/{c++}END{if(h!=""&&h!~/build|sha256|chk|tcat|gpng|g\.js/&&c==0)print h}' "$O")
-if [ "$N" != "$D" ] || ! grep -q "faults seen" "$O"; then echo "HATA VAR (g2.js yarım kaldı)"; elif [ -n "$BOS" ]; then echo "HATA VAR (errs satırı olmayan bölüm, test çökmüş olabilir):"; echo "$BOS"; elif grep -E "errs \[.+\]|errs [0-9]+ \[|CONSOLE|PAGEERR [A-Za-z]|Error" "$O"; then echo "HATA VAR"; else echo "hata yok"; fi
+V=$(if [ "$N" != "$D" ] || ! grep -q "faults seen" "$O"; then echo "HATA VAR (g2.js yarım kaldı)"; elif [ -n "$BOS" ]; then echo "HATA VAR (errs satırı olmayan bölüm, test çökmüş olabilir):"; echo "$BOS"; elif grep -E "errs \[.+\]|errs [0-9]+ \[|CONSOLE|PAGEERR [A-Za-z]|Error" "$O"; then echo "HATA VAR"; else echo "hata yok"; fi)
+echo "$V"; { echo "## sonuç"; echo "$V"; } >> "$O"

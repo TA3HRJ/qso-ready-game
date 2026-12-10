@@ -3,19 +3,19 @@
 Amaç: daha hızlı/ucuz bir modelle yapılan işin, sonra daha güçlü bir modelle satır satır denetlenebilmesi.
 
 ## Kayıt yerleri
-- `scratchpad/` kökü bir yerel git deposudur (uzak sunucu yok, push yok). İzlenenler: `qsoready/`, `shackvault/`, `p4/`, `p5/`, `AUDIT/` (PNG'ler hariç).
+- Depo: github.com/TA3HRJ/qso-ready-game (dal `main`). İzlenenler `.gitignore`'da: `qsoready/`, `shackvault/`, `p4/`–`p6/`, `AUDIT/`, `docs/`, README/LICENSE/CONTRIBUTING (PNG'ler hariç). 2026-12-10 öncesi geçmiş eski gizli `qso-ready` deposunda.
 - `AUDIT/LOG.md`: her iş adımı için bir kayıt (şablon aşağıda). En yeni kayıt en altta.
 - `AUDIT/tests/<UTC-zaman>.txt`: `AUDIT/test-all.sh "not"` çıktısı; yayınlanan dosyanın sha256'sı dahil.
 - `AUDIT/TASARIM-NOTLARI.md`: kullanıcının tasarım geri bildirimi ve esneklik kuralları.
-- Claude Code oturum dökümü: `/root/.claude/projects/-home-user/*.jsonl` (konteyner kapanınca kaybolur).
+- `AUDIT/deploy.sh`: yayın (aşağıda). Claude Code oturum dökümleri yerel makinede, depoda değil.
 
 ## Her değişiklikte
 1. Değişiklik öncesi temiz çalışma ağacı (`git status` boş) olmalı.
 2. Kod değişikliği yalnız `qsoready/src/*` ve gerekiyorsa `shackvault` üzerinden; yamalar `p5/patchN.py` gibi dosyada saklanır.
 3. Katalog (ShackVault) değişikliği kullanıcı onayı olmadan yapılmaz; onay LOG'a yazılır. Kaynak (doküman, sayfa no) her değere eklenir.
 4. `AUDIT/test-all.sh "ne değişti"` çalıştırılır; "hata yok" görülmeden yayın yapılmaz.
-5. `git add -A && git commit` — mesaj: kısa başlık + ne/neden + test dosyası adı.
-6. Yayın yapıldıysa sürüm numarası ve version id LOG'a ve commit mesajına yazılır.
+5. `git add -A && git commit` — mesaj: kısa başlık + ne/neden + test dosyası adı. Yazar: TA3HX <136229226+TA3HRJ@users.noreply.github.com>.
+6. Yayın: `QSO_DEPLOY=kullanici@sunucu AUDIT/deploy.sh` (son test kaydı bu docs/index.html'i sınamış ve "hata yok" ile bitmiş olmalı; canlı sayfanın özeti karşılaştırılır). `git push` siteyi güncellemez. Sürüm numarası LOG'a yazılır.
 7. LOG.md'ye kayıt eklenir ve commit edilir.
 
 ## LOG kaydı şablonu
@@ -26,7 +26,7 @@ Amaç: daha hızlı/ucuz bir modelle yapılan işin, sonra daha güçlü bir mod
 - Neden / karar: …  (alternatif varsa neden seçilmedi)
 - Kaynak (doküman, sayfa): …
 - Test: AUDIT/tests/<dosya>.txt → sonuç
-- Yayın: sürüm N, version id … (yoksa "yayın yok")
+- Yayın: sürüm N, canlı sha256 … (yoksa "yayın yok")
 - Commit: <kısa hash>
 - Açık soru / risk / denetimde bakılacak yer: …
 ```
@@ -36,5 +36,5 @@ Amaç: daha hızlı/ucuz bir modelle yapılan işin, sonra daha güçlü bir mod
 - Olgular ilgili programın/cihazın dokümantasyonundan bulunur; uydurma değer yok, bulunamayan "doğrulanmadı" diye işaretlenir.
 - Seçimler serbest; ipucu doğru parçayı söylemez, yalnız parça türünü işaret eder.
 - Defter'e parola, lisans anahtarı, API anahtarı yazılmaz; adresler sembolle (‹PC›, ‹ROUTER› …).
-- Yayın her zaman aynı dosya yolundan: `scratchpad/qsoready/qso-ready.html` (URL: https://qsoready.aprsagent.com), `capabilities: {downloads: true}` korunur.
-- Artifact silinmez. Yanıt dili Türkçe.
+- Yayınlanan dosya `docs/index.html` (build.py yazar, tam HTML belgesi, yazı tipleri gömülü, dış istek yok); adres https://qsoready.aprsagent.com (VPS, Apache `qsoready.conf`, `/var/www/qsoready`). Eski Claude artifact'ı (sürüm 34) ikincil kopyadır, silinmez.
+- Operatör adı her yerde TA3HX; GitHub adresleri TA3HRJ kalır. Yanıt dili Türkçe.

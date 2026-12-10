@@ -1155,7 +1155,7 @@ function lstBuild(m){const c=AC,out=c.createGain(),ids=[],nodes=[out];out.gain.v
  return{stop(){ids.forEach(clearInterval);nodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}})}}}
 function lstSync(E){const m=LST&&SND?rxMode(E):'off';if(m===LSTM)return;if(LSTN){LSTN.stop();LSTN=null}LSTM=m;if(m==='off')return;
  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();LSTN=lstBuild(m)}catch(e){LSTM=''}}
-const VER='37';
+const VER='38';
 // bug report: a dialog that gathers non-personal context; copy, save as file, or send to the artifact's own store when the page has one
 let DB=null;try{const u=window.claude&&window.claude.use;if(u)u('db').then(d=>{DB=d}).catch(()=>{})}catch(e){}
 function bugCtx(){const E=ev(),st=curStep(E),m=M(),on=Object.keys(S.on).filter(k=>S.on[k]);
