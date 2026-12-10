@@ -1,0 +1,203 @@
+{
+  "schema_version": "2.0",
+  "ordering": "Items in ShackVault.json are sorted by category order, then brand, then model.",
+  "types": [
+    {
+      "order": 1,
+      "code": "transceiver",
+      "en": "Transceiver",
+      "tr": "Telsiz (Verici-Alıcı)"
+    },
+    {
+      "order": 2,
+      "code": "data_modem",
+      "en": "Data Modem / APRS Tracker",
+      "tr": "Veri Modemi / APRS Tracker"
+    },
+    {
+      "order": 3,
+      "code": "antenna",
+      "en": "Antenna",
+      "tr": "Anten"
+    },
+    {
+      "order": 4,
+      "code": "power_supply",
+      "en": "Power Supply",
+      "tr": "Güç Kaynağı"
+    },
+    {
+      "order": 5,
+      "code": "rotator",
+      "en": "Rotator",
+      "tr": "Rotatör"
+    }
+  ],
+  "categories": [
+    {
+      "order": 1,
+      "code": "TRX-HF-BASE",
+      "type": "transceiver",
+      "en": "HF/50 MHz Base Transceiver",
+      "tr": "HF/50 MHz Sabit Telsiz"
+    },
+    {
+      "order": 2,
+      "code": "TRX-HF-MOBILE",
+      "type": "transceiver",
+      "en": "HF-and-Above Mobile Transceiver",
+      "tr": "HF ve Üzeri Mobil Telsiz"
+    },
+    {
+      "order": 3,
+      "code": "TRX-HF-PORTABLE",
+      "type": "transceiver",
+      "en": "HF-and-Above Portable Transceiver",
+      "tr": "HF ve Üzeri Portatif Telsiz"
+    },
+    {
+      "order": 4,
+      "code": "TRX-MB-BASE",
+      "type": "transceiver",
+      "en": "Multiband All-Mode Base (HF/VHF/UHF or VHF/UHF)",
+      "tr": "Çok Bantlı Tüm Modlu Sabit Telsiz (HF/VHF/UHF veya VHF/UHF)"
+    },
+    {
+      "order": 5,
+      "code": "TRX-VUS-MOBILE",
+      "type": "transceiver",
+      "en": "VHF/UHF Mobile Transceiver (single or multi band)",
+      "tr": "VHF/UHF Mobil Telsiz (tek veya çok bantlı)"
+    },
+    {
+      "order": 6,
+      "code": "TRX-VUS-HANDHELD",
+      "type": "transceiver",
+      "en": "VHF/UHF Handheld Transceiver (single or multi band)",
+      "tr": "VHF/UHF El Telsizi (tek veya çok bantlı)"
+    },
+    {
+      "order": 7,
+      "code": "DAT-TNC",
+      "type": "data_modem",
+      "en": "KISS TNC / Packet Modem",
+      "tr": "KISS TNC / Paket Modem"
+    },
+    {
+      "order": 8,
+      "code": "DAT-APRS",
+      "type": "data_modem",
+      "en": "APRS Tracker / Digipeater",
+      "tr": "APRS Tracker / Digipeater"
+    },
+    {
+      "order": 9,
+      "code": "ANT-BASE-VUS",
+      "type": "antenna",
+      "en": "VHF/UHF Base Antenna",
+      "tr": "VHF/UHF Baz Anteni"
+    },
+    {
+      "order": 10,
+      "code": "ANT-HH-VUS",
+      "type": "antenna",
+      "en": "VHF/UHF Handheld Antenna",
+      "tr": "VHF/UHF El Telsizi Anteni"
+    },
+    {
+      "order": 11,
+      "code": "ANT-HF-VERT",
+      "type": "antenna",
+      "en": "HF Vertical Antenna",
+      "tr": "HF Dikey Anten"
+    },
+    {
+      "order": 12,
+      "code": "ANT-PORT-YAGI",
+      "type": "antenna",
+      "en": "Portable Yagi Antenna",
+      "tr": "Portatif Yagi Anten"
+    },
+    {
+      "order": 13,
+      "code": "PSU-SWITCHING",
+      "type": "power_supply",
+      "en": "Switching Power Supply",
+      "tr": "Anahtarlamalı Güç Kaynağı"
+    },
+    {
+      "order": 14,
+      "code": "PSU-LINEAR",
+      "type": "power_supply",
+      "en": "Linear Power Supply",
+      "tr": "Lineer Güç Kaynağı"
+    },
+    {
+      "order": 15,
+      "code": "ROT-LIGHT",
+      "type": "rotator",
+      "en": "Light/Medium-Duty Azimuth Rotator",
+      "tr": "Hafif/Orta Yük Azimuth Rotatör"
+    },
+    {
+      "order": 16,
+      "code": "ROT-SAT",
+      "type": "rotator",
+      "en": "Satellite/EME Az-El Rotator",
+      "tr": "Uydu/EME Azimuth-Elevation Rotatör"
+    },
+    {
+      "order": 17,
+      "code": "ROT-HEAVY",
+      "type": "rotator",
+      "en": "Heavy-Duty Azimuth Rotator",
+      "tr": "Ağır Yük Azimuth Rotatör"
+    }
+  ],
+  "enums": {
+    "status": {
+      "active": "Aktif",
+      "discontinued": "Üretimden Kalktı",
+      "announced": "Duyuruldu"
+    },
+    "segment": [
+      "amateur",
+      "professional"
+    ],
+    "form_factor": [
+      "base",
+      "mobile",
+      "portable",
+      "handheld"
+    ],
+    "data_confidence": {
+      "partial": "Some fields not verified from an official source",
+      "preliminary": "Announced model; specifications may change"
+    }
+  },
+  "features": {
+    "note": "Optional per-record 'features' object; keys are omitted when unknown (never null). 'features_verified' lists the keys whose value was confirmed against the manufacturer's official page text. Keys not listed there come from model knowledge and are unverified.",
+    "keys": {
+      "architecture": "Receiver architecture",
+      "spectrum_scope": "Built-in spectrum scope/waterfall",
+      "atu_built_in": "Built-in antenna tuner",
+      "dual_receive": "Dual receive / dual watch",
+      "cross_band_repeat": "Cross-band repeat",
+      "gps_built_in": "Built-in GPS/GNSS",
+      "bluetooth": "Bluetooth (true or text if optional)",
+      "wifi": "Wi-Fi",
+      "usb": "USB port type",
+      "lan": "Ethernet port",
+      "hdmi_output": "HDMI display output",
+      "cw_decoder": "Built-in CW decoder",
+      "sd_card": "SD card slot",
+      "separate_rx_antenna_ports": "Separate RX antenna in/out ports",
+      "built_in_tnc": "Built-in packet TNC",
+      "ip_rating": "Ingress protection rating",
+      "display": "Display type",
+      "fm_broadcast_rx": "FM broadcast reception",
+      "public_address": "Public-address function"
+    }
+  },
+  "images": "links.image_url is an image URL; links.image_source is 'manufacturer' (official site) or 'rigpix.com' (third-party image archive, see image_source_page). URLs returned HTTP 200 image content when checked; hotlinking may be restricted by the host."
+}

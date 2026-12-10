@@ -1,0 +1,33 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const html=fs.readFileSync('../qsoready/qso-ready.html','utf8');
+const run=async(w,tag,lang,radio,tun,jump)=>{const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>{errs.push(e.message);console.log('PAGEERR',e.message)});p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+ await p.route('http://qso.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body>'+html+'</body></html>'}));
+ await p.addInitScript(([r,l])=>{if(!localStorage.getItem('qsor-p4'))localStorage.setItem('qsor-p4',JSON.stringify({cur:'m9',L:l,won:{},save:{},pick:{r,a:'cpvu8'}}))},[radio,lang]);await p.goto('http://qso.test/');await p.waitForTimeout(300);
+ const msg=async()=>p.evaluate(()=>[document.getElementById('msg').textContent.slice(0,170),[...document.querySelectorAll('#tasks li')].map(l=>l.className[0]||'-').join('')]);
+ const ctr=async sel=>{const bb=await p.locator(sel).first().boundingBox();if(!bb)throw new Error('no box '+sel);return [bb.x+bb.width/2,bb.y+bb.height/2]};
+ const mid=async s=>p.locator(s).first().evaluate(e=>e.scrollIntoView({block:'center'}));
+ const tap=async s=>{await mid(s);const [x,y]=await ctr(s);await p.mouse.click(x,y);await p.waitForTimeout(60)};
+ const dnd=async(a,bsel)=>{await mid(a);const [x1,y1]=await ctr(a);const [x2,y2]=await ctr(bsel);if(y2<0||y2>900){await tap(a);await tap(bsel);return}await p.mouse.move(x1,y1);await p.mouse.down();await p.mouse.move(x1+20,y1+20,{steps:3});await p.mouse.move(x2,y2,{steps:6});await p.mouse.up();await p.waitForTimeout(80)};
+ const L=async k=>console.log(tag,k.padEnd(9),JSON.stringify(await msg()));
+ const mode=async()=>p.evaluate(()=>{const e=document.getElementById('lstb');return e?e.dataset.mode:'(no button)'});
+ await L('start');
+ await dnd('[data-drag="item:wire"]','[data-tgt="slot:ant"]');await tap(`[data-drag="item:${tun}"]`);await tap('[data-tgt="slot:tun"]');await L('placed');
+ await tap('[data-drag="item:feed"]');await dnd('[data-drag="end:feed.0"]','[data-tgt="sock:wire.feed"]');await dnd('[data-drag="end:feed.1"]',`[data-tgt="sock:${tun}.ant"]`);await L('feed');
+ await tap(`[data-drag="item:${jump}"]`);const e0=await p.evaluate(j=>0,jump);
+ const r=radio;const ends=await p.evaluate(j=>[...document.querySelectorAll('[data-drag^="end:'+j+'."]')].map(e=>e.dataset.drag),jump);console.log(tag,'ends',ends);
+ // radio side end = the one that mates the radio antenna socket; try both orders
+ const tryLink=async(a,bb)=>{await dnd(`[data-drag="end:${jump}.${a}"]`,`[data-tgt="sock:${r}.ant"]`);await dnd(`[data-drag="end:${jump}.${bb}"]`,`[data-tgt="sock:${tun}.trx"]`)};
+ await tryLink(0,1);await L('radio try0');
+ if(!(await p.evaluate(()=>ev().rf.tun&&ev().rf.tun.linked))){await tap(`[data-drag="end:${jump}.0"]`);await p.waitForTimeout(50);await p.evaluate(()=>0);await tryLink(1,0);await L('radio try1')}
+ console.log(tag,'linked',await p.evaluate(()=>JSON.stringify({l:ev().rf.tun&&ev().rf.tun.linked,ok:ev().rf.ok})));
+ console.log(tag,'mode0',await mode());
+ await tap('button[data-v="front"]');await tap('#lstb');console.log(tag,'listen',await mode());await L('listen');
+ await tap(`[data-act="tx:${r}"]`);await L('tx raw');await tap(`[data-act="tx:${r}"]`);
+ await tap(`[data-act="atu:${tun}"]`);await L('tune');console.log(tag,'mode1',await mode());
+ await tap(`[data-act="tx:${r}"]`);await L('tx tuned');
+ await tap('#bandp [data-bd="20m"]');console.log(tag,'20m mode',await mode());
+ await p.screenshot({path:tag+'.png'});
+ console.log(tag,'errs',errs,'sw',await p.evaluate(()=>document.documentElement.scrollWidth));await p.close()};
+await run(1240,'t9a','tr','ic7300','atu','jpp');
+await run(390,'t9b','en','ic705','ah705','ahc');
+await b.close()})();

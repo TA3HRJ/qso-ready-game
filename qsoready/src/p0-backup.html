@@ -1,0 +1,376 @@
+<title>QSO Ready</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ffc800%22/%3E%3Cg%20transform%3D%22translate%2832%2032%29%20scale%280.1818%29%20translate%28-256%20-248%29%22%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22250%22%20r%3D%2246%22%20fill%3D%22none%22%20stroke-width%3D%2234%22%20stroke%3D%22%2316181c%22/%3E%3Cpath%20d%3D%22M180%20278L198%20304%22%20fill%3D%22none%22%20stroke-width%3D%2234%22%20stroke%3D%22%2316181c%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22352%22%20cy%3D%22250%22%20r%3D%2246%22%20fill%3D%22none%22%20stroke-width%3D%2234%22%20stroke%3D%22%2316181c%22/%3E%3Cpath%20d%3D%22M286%20212A30%2030%200%201%200%20256%20250A30%2030%200%201%201%20226%20288%22%20fill%3D%22none%22%20stroke%3D%22%23ffc800%22%20stroke-width%3D%2248%22/%3E%3Cpath%20d%3D%22M286%20212A30%2030%200%201%200%20256%20250A30%2030%200%201%201%20226%20288%22%20fill%3D%22none%22%20stroke-width%3D%2234%22%20stroke%3D%22%2316181c%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2213%22%20r%3D%225%22%20fill%3D%22%231d8f43%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-technical game: a build manual page you can switch on
+   IDEA one station bench with typed empty slots and a drawer of real parts; you place, plug and switch on
+   PICTURE the live bench: wall window (antenna slot), QSO Ready board, radio slots, power shelf, wall outlet, cable tray
+   COLOUR Kılavuz day (white, black, yellow #ffc800) / Gece Vardiyası night (navy, cyan #5ff2d6); red/black for DC
+   TYPE Nunito 900 day / Chakra Petch night for display, Inter text, Share Tech Mono on meters
+   LAYOUT laptop: bench 2/3, drawer + steps 1/3; phone: title, bench, sticky drawer, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1628);--ink:light-dark(#16181c,#e8ecff);--mute:light-dark(#4d535c,#a9b3d6);--line:light-dark(#d9dde3,#2b3554);--acc:light-dark(#ffc800,#5ff2d6);--accink:light-dark(#16181c,#0f1628);--panel:light-dark(#f3f5f8,#141b2e);--bench:light-dark(#eceff3,#121a30);--disp:Nunito;
+--ok:light-dark(#1d8f43,#59e08a);--bad:light-dark(#d4232c,#ff4d5e);--dc:light-dark(#e4252d,#ff4d5e);--dcb:light-dark(#16181c,#8d96bd);--board:light-dark(#c3c7cc,#2b3554);--sky1:light-dark(#8fcaff,#0a1838);--sky2:light-dark(#e3f2ff,#1d3263);
+--d-body:light-dark(#2a2e35,#2b3554);--d-face:light-dark(#1d2025,#141b2e);--d-ol:light-dark(#16181c,#5ff2d666);--d-knob:light-dark(#14161a,#0c1222);--d-key:light-dark(#3b4049,#1d2540);--d-lcd:light-dark(#d4ebff,#062626);--d-li:light-dark(#0a2a4a,#5ff2d6);--d-txt:light-dark(#c3c7cc,#a9b3d6);--d-sh:light-dark(#16181c26,#00000066);--case:light-dark(#d9dde3,#33406a)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--disp:'Chakra Petch'}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--disp:'Chakra Petch'}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(14px,2.2vw,28px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.brand{margin-bottom:8px}
+.logo{display:block;width:clamp(72px,9vw,96px);height:auto}
+.lv{display:inline-block;font:800 14px Inter,sans-serif;background:var(--acc);color:var(--accink);border-radius:8px;padding:2px 10px;margin-bottom:6px}
+h1{font-family:var(--disp),Nunito,sans-serif;font-weight:900;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.goal{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.how{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.how li{display:flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:4px 12px 4px 4px;font-size:14px}
+.how b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--acc);color:var(--accink);font-weight:900}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{font:700 15px Inter,sans-serif;padding:8px 14px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+.seg button.nudge{animation:nd 1.1s ease-in-out infinite}
+@keyframes nd{50%{box-shadow:inset 0 0 0 4px var(--acc)}}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-areas:"sc dr" "sc tk";gap:16px 20px;align-items:start}
+.scol{grid-area:sc}.drawer{grid-area:dr}.tk{grid-area:tk}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"dr" "sc" "tk"}}
+.vbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.fig{position:relative;background:var(--bench);border-radius:18px;overflow:hidden}
+.fig svg{display:block;width:100%;user-select:none;-webkit-user-select:none}
+.fig text{font-family:Inter,sans-serif}
+.mono{font-family:'Share Tech Mono',monospace!important}
+.lb{paint-order:stroke;stroke:var(--bench);stroke-width:4px;stroke-linejoin:round}
+[data-drag]{cursor:grab;touch-action:none}
+[data-tgt],[data-act]{cursor:pointer}
+.pulse{animation:pl 1.1s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.pulse,.seg button.nudge{animation:none}}
+.card{background:var(--panel);border-radius:16px;padding:14px 16px}
+h2{font-family:var(--disp),Nunito,sans-serif;font-weight:900;font-size:22px;line-height:1.1;margin:0 0 10px}
+.drawer h2{margin-bottom:4px}
+.drawer p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);padding:6px 8px;min-height:56px;font:600 14px/1.25 Inter,sans-serif}
+.item svg{width:52px;height:36px}
+.item small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.item.used{opacity:.45;border-style:dashed;cursor:default}
+.item.sel,.item.pulse-b{box-shadow:0 0 0 4px var(--acc)}
+.item.pulse-b{animation:nd2 1.1s ease-in-out infinite}
+@keyframes nd2{50%{box-shadow:0 0 0 1px var(--acc)}}
+@media(max-width:980px){.item small{display:none}.drawer h2{font-size:18px;margin-bottom:6px}}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tasks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.tasks .bx{width:28px;height:28px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;font:900 15px Inter,sans-serif}
+.tasks li.done .bx{background:var(--ok);border-color:var(--ok);color:#fff}
+.tasks li.cur .bx{background:var(--acc);color:var(--accink)}
+.tasks li.done b{text-decoration:line-through;text-decoration-thickness:2px}
+.tasks small{display:block;color:var(--mute);font-size:14px}
+.msg{margin-top:14px;border-left:5px solid var(--acc);padding:8px 12px;background:var(--bg);border-radius:0 10px 10px 0;font-size:15px;min-height:64px}
+.msg.ok{border-color:var(--ok)}.msg.bad{border-color:var(--bad)}
+.btn{font:700 14px Inter,sans-serif;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer;margin-top:12px}
+#ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:50;background:var(--acc);color:var(--accink);font:700 14px Inter,sans-serif;padding:6px 10px;border-radius:10px;border:2px solid var(--ink);white-space:nowrap}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.foot{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.disc{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;font-size:14px}
+.disc p{margin:0 0 6px}
+</style>
+
+<header class="band"><div class="wrap hd">
+ <div><div class="brand"><svg class="logo" viewBox="0 0 512 512" role="img" aria-label="QSO Ready"><circle cx="256" cy="256" r="216" fill="var(--bg)" stroke="var(--ink)" stroke-width="22"/><path d="M153.2 133.4L137.7 115.0" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M171.0 108.8L164.0 96.7" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M201.3 105.6L193.1 83.1" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M226.5 88.6L224.0 74.8" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M256.0 96.0L256.0 72.0" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M285.5 88.6L288.0 74.8" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M310.7 105.6L318.9 83.1" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M341.0 108.8L348.0 96.7" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M358.8 133.4L374.3 115.0" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M303.9 124.4L321.0 77.5" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/><circle cx="160" cy="250" r="46" fill="none" stroke-width="26" stroke="var(--ink)"/><path d="M180 278L198 304" fill="none" stroke-width="26" stroke="var(--ink)" stroke-linecap="round"/><circle cx="352" cy="250" r="46" fill="none" stroke-width="26" stroke="var(--ink)"/><path d="M286 212A30 30 0 1 0 256 250A30 30 0 1 1 226 288" fill="none" stroke="var(--bg)" stroke-width="40"/><path d="M286 212A30 30 0 1 0 256 250A30 30 0 1 1 226 288" fill="none" stroke-width="26" stroke="var(--ink)" stroke-linecap="round"/><circle cx="176" cy="366" r="13" fill="var(--ok)"/><circle cx="171.5" cy="361.5" r="4" fill="#ffffff" fill-opacity=".7"/><text x="202" y="384" font-family="Nunito,sans-serif" font-weight="900" font-size="50" letter-spacing="-1" fill="var(--ink)">Ready</text></svg></div><span class="lv" id="t-lv"></span><h1 id="t-h1"></h1><p class="goal" id="t-goal"></p><ol class="how" id="how"></ol></div>
+ <div class="seg" id="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap main">
+ <section class="scol">
+  <div class="vbar"><div class="seg" id="view"></div><span id="vhint"></span></div>
+  <div class="fig"><svg id="scene" role="img"></svg></div>
+ </section>
+ <div class="card drawer" id="drawerCard"><h2 id="t-dr"></h2><p id="t-tap"></p><div class="items" id="drawer"></div></div>
+ <div class="card tk"><h2 id="t-tasks"></h2><ol class="tasks" id="tasks"></ol><div class="msg" id="msg" role="status" aria-live="polite"></div><button class="btn" id="reset"></button></div>
+</div></main>
+
+<section class="band"><div class="wrap foot">
+ <div><h2 id="t-src"></h2><div class="scroll"><table><thead><tr id="srch"></tr></thead><tbody id="srcb"></tbody></table></div></div>
+ <div><h2 id="t-dh"></h2><div class="disc" id="disc"></div></div>
+</div></section>
+<div id="ghost" hidden></div>
+
+<script>
+{
+const T={tr:{lv:'Prototip · Görev 1',h1:'İlk ışık',goal:'Masayı kur, kabloyu doğru soketlere tak, cihazları aç. IC-705\'in ekranı yanınca görev biter.',
+ how:['Çekmeceden sürükle, boş yuvaya bırak','Soketler görünümünde fişleri tak','Şalteri ve POWER tuşunu aç'],tap:'Dokunarak da olur: önce parça, sonra yer.',
+ vFront:'Ön',vSock:'Soketler',vhs:'Bir sokete dokun: adı ve tipi yazar.',vhf:'',dr:'Çekmece',tasks:'Adımlar',reset:'Baştan başla',src:'Kullanılan değerler',dh:'Uyarı',onDesk:'masada',
+ items:{psu:['Güç kaynağı','13,8 V · 10 A. Şalter, V/A göstergesi, + − terminal, 2 Powerpole.'],ic705:['Icom IC-705','Batarya takılı değil; 13,8 V harici besleme ister.'],opc:['IC-705 DC kablosu','Kutudan çıkan (OPC-2421): L fiş, öbür ucu açık, 4 A sigortalı.'],pp:['DC kablo · Powerpole ↔ 4 pin','Mobil telsizler için.']},
+ slot:{radio:'Telsiz yeri',power:'Güç rafı',ant:'Anten yeri',bat:'Akü yeri'},next:'sonraki görev',
+ steps:[['Güç kaynağını rafa koy','Çekmeceden Güç rafına sürükle.'],['IC-705\'i masaya koy','Boş bir Telsiz yerine.'],['Şebeke fişini prize tak','Güç kaynağının kablosu duvardaki prize.'],['DC kablosunu bağla','L fiş IC-705\'in sağ yanındaki DC 13.8V soketine; kırmızı uç + terminale, siyah uç − terminale.'],['Şalteri aç','Göstergede 13,8 V görünmeli.'],['IC-705\'i aç','Ön görünümde POWER tuşuna bas.']],
+ ends:{'opc.plug':'L fiş','opc.red':'+ kırmızı','opc.blk':'− siyah','pp.pp':'Powerpole','pp.d4':'4 pin',cord:'Şebeke fişi'},
+ conn:{'dc-oem':'üreticiye özel DC soket (kutudan çıkan kablo)','dc-oem-m':'üreticiye özel DC fiş','dc-term':'bağlama terminali (çıplak uç için)','lead':'çıplak uç','dc-pp':'Anderson Powerpole','dc-4pin-m':'4 pinli DC fiş','schuko-f':'şebeke prizi, 230 V','schuko-m':'şebeke fişi','bnc-f':'BNC dişi (anten)','jack35':'3,5 mm jak','jack25':'2,5 mm jak','usb-micro':'Micro-USB'},
+ qso:'QSO READY',lamps:['Güç','Anten','Bağlantı'],tray:'Kablo tepsisi',wall:'Priz',side:['Sol yan','Sağ yan'],psuL:'Güç kaynağı · 13,8 V 10 A',sockL:{pos:'+ terminal',neg:'− terminal',pp1:'Powerpole 1',pp2:'Powerpole 2',wall:'Priz'},
+ m:{selDev:'{n} elinde: şimdi uygun bir yuvaya dokun.',selEnd:'{n} elinde: şimdi bir sokete dokun.',placed:'{n} yerine oturdu.',wrongSlot:'Burası {s}. {n} buraya olmaz.',full:'Bu yuva dolu.',locked:'Bu yuva sonraki görevde açılacak.',
+  out:'{n} kablo tepsisinde. Uçlarını soketlere sürükle.',back:'{n} çekmeceye döndü.',fit:'{e} → {s}: oturdu.',nofit:'Olmaz: {e} bu sokete girmez ({s}).',leadPP:'Çıplak uç Powerpole yuvasına girmez. Çıplak uçlar bağlama terminaline gider: kırmızı +, siyah −.',d4oem:'IC-705\'in DC soketi üreticiye özel: 4 pinli fiş girmez. Kutudan çıkan kabloyu kullan.',
+  busy:'Bu sokette zaten bir fiş var.',sideOnly:'IC-705\'in soketleri yanlarında. Üstten "Soketler" görünümüne geç.',info:'{l}: {c}.',hot:'İpucu: DC bağlantılarını şalter kapalıyken yap.',
+  noMains:'Şalter açık ama gösterge karanlık: şebeke fişi prizde değil.',psuOn:'Güç kaynağı açıldı: 13,8 V.',psuOff:'Güç kaynağı kapandı.',
+  rNoPlug:'IC-705 açılmıyor: DC kablosu telsize takılı değil.',rNoLead:'IC-705 açılmıyor: kırmızı ve siyah uçların ikisi de terminale bağlı olmalı.',rNoMains:'IC-705 açılmıyor: güç kaynağının fişi prizde değil.',rNoPsu:'IC-705 açılmıyor: güç kaynağı kapalı.',
+  rev:'Kutuplar ters! Kırmızı uç + terminale, siyah uç − terminale. Icom kılavuzu: DC kablonun kutuplarını asla ters bağlama. Şalteri kapat, uçları değiştir.',
+  rOn:'İlk ışık! IC-705 açıldı, kaynak 0,5 A gösteriyor. QSO Ready panelinde Güç lambası yandı; Anten ve Bağlantı sonraki görevlerde.',rOff:'IC-705 kapandı.',rLost:'IC-705 söndü: besleme kesildi.',busyOn:'Önce kapat: açık cihaz yerinden alınmaz.',frontOnly:'POWER tuşu ön panelde: "Ön" görünümüne geç.',detached:'{n} soketten çıktı.'},
+ srch:['Değer','Oyunda','Kaynak'],
+ srcb:[['IC-705 harici besleme','13,8 V; kaynak en az 5 A. Kutuplar asla ters bağlanmaz, sigorta tutucu çıkarılmaz.','Icom IC-705 Basic Manual, s. 87'],['IC-705 akım','Alışta 0,5 A; yayında 3 A\'den az','Icom America IC-705 özellikleri'],['IC-705 soketleri','DC, USB, KEY, TUNER, SEND sağ yanda; ANT, SP, MIC sol yanda. Sıralama ve yerler yaklaşık.','IC-705 Basic Manual, s. 18 (yan paneller)'],['OPC-2421','1,5 m; L fiş; öbür ucu açık; 4 A sigorta','Satıcı ürün sayfaları (WiMo, Moonraker)'],['Güç kaynağı','13,8 V · 10 A, markasız','Oyun varsayımı']],
+ disc:['QSO Ready bir oyundur, teknik danışmanlık değildir.','Marka ve model adları sahiplerinin ticari markalarıdır, yalnız cihazı tanımlamak için kullanılır; üreticilerle bağlantımız ya da onayları yoktur.','Bu bir prototiptir: çizimler stilize, soket yerleri yaklaşıktır. Cihazın kılavuzu her zaman önceliklidir.','Gerçek kurulumda sigorta, kutup ve lisans kurallarına uyun.']},
+en:{lv:'Prototype · Mission 1',h1:'First light',goal:'Set up the bench, plug the cable into the right sockets, switch things on. The mission ends when the IC-705 screen lights up.',
+ how:['Drag from the drawer to an empty slot','Plug the ends in the Sockets view','Flip the switch and press POWER'],tap:'Tapping works too: part first, then place.',
+ vFront:'Front',vSock:'Sockets',vhs:'Tap a socket to see its name and type.',vhf:'',dr:'Drawer',tasks:'Steps',reset:'Start over',src:'Values used',dh:'Notice',onDesk:'on the bench',
+ items:{psu:['Power supply','13.8 V · 10 A. Switch, V/A meter, + − terminals, 2 Powerpoles.'],ic705:['Icom IC-705','No battery fitted; needs 13.8 V external power.'],opc:['IC-705 DC cable','Supplied (OPC-2421): L plug, open other end, 4 A fuses.'],pp:['DC cable · Powerpole ↔ 4-pin','For mobile radios.']},
+ slot:{radio:'Radio slot',power:'Power shelf',ant:'Antenna slot',bat:'Battery slot'},next:'next mission',
+ steps:[['Put the supply on the shelf','Drag it from the drawer to the Power shelf.'],['Put the IC-705 on the bench','Into an empty Radio slot.'],['Plug the mains plug in','The supply\'s cord into the wall outlet.'],['Connect the DC cable','L plug into DC 13.8V on the IC-705\'s right side; red end to +, black end to −.'],['Switch the supply on','The meter should read 13.8 V.'],['Switch the IC-705 on','Press POWER in the Front view.']],
+ ends:{'opc.plug':'L plug','opc.red':'+ red','opc.blk':'− black','pp.pp':'Powerpole','pp.d4':'4-pin',cord:'Mains plug'},
+ conn:{'dc-oem':'maker-specific DC socket (use the supplied cable)','dc-oem-m':'maker-specific DC plug','dc-term':'binding post (for bare ends)','lead':'bare end','dc-pp':'Anderson Powerpole','dc-4pin-m':'4-pin DC plug','schuko-f':'mains outlet, 230 V','schuko-m':'mains plug','bnc-f':'BNC female (antenna)','jack35':'3.5 mm jack','jack25':'2.5 mm jack','usb-micro':'Micro-USB'},
+ qso:'QSO READY',lamps:['Power','Antenna','Link'],tray:'Cable tray',wall:'Outlet',side:['Left side','Right side'],psuL:'Power supply · 13.8 V 10 A',sockL:{pos:'+ terminal',neg:'− terminal',pp1:'Powerpole 1',pp2:'Powerpole 2',wall:'Outlet'},
+ m:{selDev:'Holding {n}: now tap a suitable slot.',selEnd:'Holding {n}: now tap a socket.',placed:'{n} is in place.',wrongSlot:'This is the {s}. {n} does not go here.',full:'This slot is taken.',locked:'This slot opens in a later mission.',
+  out:'{n} is in the cable tray. Drag its ends to sockets.',back:'{n} went back to the drawer.',fit:'{e} → {s}: plugged in.',nofit:'No: {e} does not fit this socket ({s}).',leadPP:'A bare end does not go into a Powerpole. Bare ends go to the binding posts: red to +, black to −.',d4oem:'The IC-705 DC socket is maker-specific: a 4-pin plug does not fit. Use the supplied cable.',
+  busy:'Something is already plugged in here.',sideOnly:'The IC-705 sockets are on its sides. Switch to the "Sockets" view above.',info:'{l}: {c}.',hot:'Tip: make DC connections with the supply switched off.',
+  noMains:'Switch is on but the meter is dark: the mains plug is not in the outlet.',psuOn:'Supply on: 13.8 V.',psuOff:'Supply off.',
+  rNoPlug:'The IC-705 will not start: the DC cable is not in the radio.',rNoLead:'The IC-705 will not start: both the red and black ends must be on the terminals.',rNoMains:'The IC-705 will not start: the supply is not plugged into the outlet.',rNoPsu:'The IC-705 will not start: the supply is off.',
+  rev:'Reversed polarity! Red end to +, black end to −. Icom manual: never reverse the DC cable polarity. Switch off and swap the ends.',
+  rOn:'First light! The IC-705 is on and the supply reads 0.5 A. The Power lamp on the QSO Ready board is lit; Antenna and Link come in later missions.',rOff:'IC-705 off.',rLost:'The IC-705 went dark: power was cut.',busyOn:'Switch it off first: a device that is on cannot be moved.',frontOnly:'POWER is on the front panel: switch to the "Front" view.',detached:'{n} unplugged.'},
+ srch:['Value','In the game','Source'],
+ srcb:[['IC-705 external power','13.8 V; supply of at least 5 A. Never reverse polarity, never remove the fuse holder.','Icom IC-705 Basic Manual, p. 87'],['IC-705 current','0.5 A receiving; under 3 A transmitting','Icom America IC-705 specifications'],['IC-705 sockets','DC, USB, KEY, TUNER, SEND on the right side; ANT, SP, MIC on the left. Order and positions approximate.','IC-705 Basic Manual, p. 18 (side panels)'],['OPC-2421','1.5 m; L plug; open other end; 4 A fuses','Retailer product pages (WiMo, Moonraker)'],['Power supply','13.8 V · 10 A, unbranded','Game assumption']],
+ disc:['QSO Ready is a game, not technical advice.','Brand and model names are trademarks of their owners, used only to identify devices; we are not affiliated with or endorsed by the makers.','This is a prototype: drawings are stylised and socket positions approximate. The device manual always takes precedence.','In a real station, follow fuse, polarity and licence rules.']}};
+
+const IC={dims:[200,83.5,82],disp:[0.2,0.14,0.5,0.66],knobs:[[0.85,0.56,0.32],[0.09,0.3,0.12]],keys:[0.9,0.22,0.66,5]};
+const SIDE={left:[['ant','ANT','bnc-f'],['sp','SP','jack35'],['mic','MIC','jack25']],right:[['send','SEND','jack35'],['tuner','TUNER','jack35'],['key','KEY','jack35'],['usb','USB','usb-micro'],['dc','DC 13.8V','dc-oem']]};
+const FULL={send:'SEND/ALC',tuner:'TUNER',key:'KEY',usb:'USB',dc:'DC 13.8V',ant:'ANT',sp:'SP',mic:'MIC'};
+const END={'opc.plug':'dc-oem-m','opc.red':'lead','opc.blk':'lead','pp.pp':'dc-pp','pp.d4':'dc-4pin-m',cord:'schuko-m'};
+const MATE={'dc-oem-m':'dc-oem',lead:'dc-term','dc-pp':'dc-pp','dc-4pin-m':'dc-4pin','schuko-m':'schuko-f'};
+const CAB={opc:['opc.plug','opc.red','opc.blk'],pp:['pp.pp','pp.d4']};
+const KIND={psu:'power',ic705:'radio'},STYPE={r1:'radio',r2:'radio',pw:'power',ant:'ant',bat:'bat'};
+const fresh=()=>({L:'tr',view:'front',place:{r1:null,r2:null,pw:null},out:{opc:false,pp:false},att:{},psuOn:false,radioOn:false,won:false,hotTip:false,msg:null});
+let S=fresh(),sel=null,G={socks:[],slots:{},tray:null};
+try{const v=JSON.parse(localStorage.getItem('qsor-p0')||'null');if(v&&v.place)S={...fresh(),...v}}catch(e){}
+try{const h=window.claude?.hot?.data;if(h&&h.place)S={...fresh(),...h}}catch(e){}
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+const t=()=>T[S.L],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
+const slotOf=d=>Object.keys(S.place).find(k=>S.place[k]===d);
+const sockName=id=>{const[d,p]=id.split('.');return d==='ic705'?'IC-705 '+FULL[p]:t().sockL[p||id]};
+const sockConn=id=>{if(id==='wall')return'schuko-f';const[d,p]=id.split('.');if(d==='psu')return p.startsWith('pp')?'dc-pp':'dc-term';return[...SIDE.left,...SIDE.right].find(x=>x[0]===p)[2]};
+const holder=sid=>Object.keys(S.att).find(e=>S.att[e]===sid);
+const endName=e=>t().ends[e];
+function ev(){const live=S.place.pw==='psu'&&S.psuOn&&S.att.cord==='wall',radio=!!slotOf('ic705');
+ const plug=radio&&S.att['opc.plug']==='ic705.dc',r=S.att['opc.red'],b=S.att['opc.blk'],leads=[r,b].every(x=>x==='psu.pos'||x==='psu.neg');
+ const rev=leads&&r==='psu.neg',fed=plug&&leads&&!rev;return{live,radio,plug,leads,rev,fed,mains:S.att.cord==='wall'}}
+const STEP=[()=>S.place.pw==='psu',()=>!!slotOf('ic705'),()=>S.att.cord==='wall',E=>E.fed,E=>E.live,()=>S.radioOn];
+function say(k,o,kind){S.msg={k,o:o||{},kind:kind||''}}
+function settle(){const E=ev();if(S.radioOn&&!(E.live&&E.fed)){S.radioOn=false;say('rLost',null,'bad')}if(S.psuOn&&E.mains&&E.rev&&S.place.pw)say('rev',null,'bad')}
+
+// ---- geometry ----
+function lay(W){const wide=W>=640;let o;
+ if(wide){const rw=Math.min(250,(W-218)/2),desk=290;
+  o={wide,H:0,win:{x:16,y:16,w:150,h:250},qso:{x:W-286,y:16,w:270,h:96},slots:{r1:{x:186,y:desk-140,w:rw,h:140},r2:{x:202+rw,y:desk-140,w:rw,h:140},pw:{x:186,y:desk+28,w:Math.min(300,W-500),h:110}},desk};
+  o.slots.bat={x:o.slots.pw.x+o.slots.pw.w+20,y:desk+28,w:Math.min(200,W-o.slots.pw.x-o.slots.pw.w-36),h:110};
+  o.out={x:56,y:desk+50,w:64,h:64};o.rest={x:88,y:desk+150};o.tray={x:16,y:desk+160,w:W-32,h:76};o.H=o.tray.y+o.tray.h+12}
+ else{o={wide,win:{x:12,y:12,w:104,h:96},qso:{x:128,y:12,w:W-140,h:96},slots:{r1:{x:12,y:120,w:W-24,h:124},r2:{x:12,y:256,w:W-24,h:124},pw:{x:12,y:404,w:W-104,h:112}}};
+  o.out={x:W-76,y:412,w:64,h:64};o.rest={x:W-44,y:504};o.tray={x:12,y:536,w:W-24,h:132};o.H=o.tray.y+o.tray.h+12}
+ o.ant={x:o.win.x+14,y:o.win.y+(o.wide?96:30),w:o.win.w-28,h:o.wide?136:56};return o}
+function psuGeo(p){const b={x:p.x,y:p.y+22,w:p.w,h:p.h-24},d={x:b.x+50,y:b.y+10,w:Math.max(80,b.w*.32),h:b.h-20},ra=d.x+d.w+14;
+ return{b,sw:{x:b.x+12,y:b.y+(b.h-40)/2,w:26,h:40},d,pos:{x:ra+16,y:b.y+b.h*.32},neg:{x:ra+52,y:b.y+b.h*.32},pp1:{x:ra+16,y:b.y+b.h*.74},pp2:{x:ra+52,y:b.y+b.h*.74}}}
+function radioGeo(s){const k=Math.min((s.w-20)/IC.dims[0],(s.h-30)/IC.dims[1]),w=IC.dims[0]*k,h=IC.dims[1]*k;return{x:s.x+(s.w-w)/2,y:s.y+s.h-h-4,w,h}}
+function panels(s){const w=(s.w-30)/2,y=s.y+24,h=s.h-28;return[{x:s.x+10,y,w,h,list:SIDE.left},{x:s.x+20+w,y,w,h,list:SIDE.right}]}
+function panelPos(p,i){const n=Math.ceil(p.list.length/2),rh=(p.h-28)/n;return{x:p.x+14+(i%2)*(p.w/2),y:p.y+28+rh*(Math.floor(i/2)+.5)}}
+
+// ---- glyphs ----
+const inT=p=>G.tray&&p.y>G.tray.y&&p.y<G.tray.y+G.tray.h;
+const sag=(a,b,d)=>{if(inT(a)&&inT(b))d=-Math.abs(d)*.6;return sag0(a,b,d)};
+const sag0=(a,b,d)=>`M${a.x} ${a.y}C${a.x} ${a.y+d},${b.x} ${b.y+d},${b.x} ${b.y}`;
+function sockG(c,x,y,pol){
+ if(c==='dc-term')return`<circle cx="${x}" cy="${y}" r="12" fill="${pol==='+'?'#d4232c':'#16181c'}" stroke="#00000055" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="#c9ced6"/>`;
+ if(c==='dc-pp')return`<rect x="${x-11}" y="${y-7}" width="10" height="14" rx="2" fill="#0b0c0f" stroke="#d4232c" stroke-width="2.5"/><rect x="${x+1}" y="${y-7}" width="10" height="14" rx="2" fill="#0b0c0f" stroke="#8d96bd" stroke-width="2.5"/>`;
+ if(c==='dc-oem')return`<rect x="${x-9}" y="${y-6}" width="18" height="12" rx="2" fill="#0b0c0f" stroke="#9aa1ab" stroke-width="2"/><path d="M${x-4} ${y-2}v4M${x+4} ${y-2}v4" stroke="#9aa1ab" stroke-width="2"/>`;
+ if(c==='bnc-f')return`<circle cx="${x}" cy="${y}" r="8" fill="#b9bec7" stroke="#5b616b" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="3" fill="#16181c"/><path d="M${x-10} ${y}h3M${x+7} ${y}h3" stroke="#b9bec7" stroke-width="3"/>`;
+ if(c==='usb-micro')return`<path d="M${x-8} ${y-4}h16l-2 8h-12z" fill="#0b0c0f" stroke="#9aa1ab" stroke-width="2"/>`;
+ return`<circle cx="${x}" cy="${y}" r="${c==='jack25'?5:6.5}" fill="#0b0c0f" stroke="#9aa1ab" stroke-width="2"/>`}
+function endG(e,x,y){const c=END[e];let g='';
+ if(c==='dc-oem-m')g=`<rect x="-12" y="-8" width="24" height="16" rx="3" fill="#1d2025" stroke="#9aa1ab" stroke-width="1.5"/><rect x="-7" y="-3" width="4" height="6" fill="#c9ced6"/><rect x="3" y="-3" width="4" height="6" fill="#c9ced6"/>`;
+ else if(c==='lead')g=`<rect x="-13" y="-6" width="19" height="12" rx="4" fill="${e==='opc.red'?'#d4232c':'#16181c'}" stroke="#ffffff66"/><rect x="6" y="-3" width="9" height="6" rx="1" fill="#d08a3a"/>`;
+ else if(c==='dc-pp')g=`<rect x="-11" y="-8" width="10" height="16" rx="2" fill="#d4232c"/><rect x="1" y="-8" width="10" height="16" rx="2" fill="#16181c" stroke="#ffffff55"/>`;
+ else if(c==='dc-4pin-m')g=`<rect x="-10" y="-10" width="20" height="20" rx="3" fill="#1d2025" stroke="#9aa1ab" stroke-width="1.5"/>${[[-4,-4],[4,-4],[-4,4],[4,4]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="1.8" fill="#c9ced6"/>`).join('')}`;
+ else g=`<circle r="12" fill="#eef0f3" stroke="#5b616b" stroke-width="2"/><circle cx="-4.5" r="2.2" fill="#5b616b"/><circle cx="4.5" r="2.2" fill="#5b616b"/>`;
+ const on=sel===('end:'+e);
+ return`<g transform="translate(${x} ${y})" data-drag="end:${e}" tabindex="0" role="button" aria-label="${esc(endName(e))}"><circle r="22" fill="transparent"/>${on?'<circle r="18" fill="none" stroke="var(--acc)" stroke-width="4"/>':''}${g}</g>`}
+function ring(x,y,r){return`<circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--acc)" stroke-width="4"/>`}
+function ringR(o,p){return`<rect class="pulse" x="${o.x-p}" y="${o.y-p}" width="${o.w+2*p}" height="${o.h+2*p}" rx="12" fill="none" stroke="var(--acc)" stroke-width="4"/>`}
+function lock(x,y){return`<g transform="translate(${x} ${y})"><rect x="-8" y="-2" width="16" height="12" rx="2" fill="var(--mute)"/><path d="M-5 -2v-4a5 5 0 0 1 10 0v4" fill="none" stroke="var(--mute)" stroke-width="2.5"/></g>`}
+
+// ---- draw ----
+const svg=document.getElementById('scene');
+function draw(){const W=svg.clientWidth||700,o=lay(W),L=t(),E=ev(),cur=STEP.findIndex(f=>!f(E)),D=drag&&drag.src||sel;let s='';
+ G={socks:[],slots:{},tray:o.tray,o};
+ s+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>`;
+ // window with antenna slot
+ const w=o.win;s+=`<rect x="${w.x}" y="${w.y}" width="${w.w}" height="${w.h}" rx="10" fill="url(#sky)" stroke="var(--ink)" stroke-width="3"/><path d="M${w.x+w.w/2} ${w.y}v${o.wide?80:24}" stroke="var(--ink)" stroke-width="3"/>`;
+ const a=o.ant;s+=`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="8" fill="var(--bench)" fill-opacity=".7" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>${lock(a.x+a.w/2,a.y+(o.wide?40:18))}<text class="lb" x="${a.x+a.w/2}" y="${a.y+(o.wide?76:40)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${L.slot.ant}</text>${o.wide?`<text class="lb" x="${a.x+a.w/2}" y="${a.y+96}" text-anchor="middle" font-size="13" fill="var(--mute)">${L.next}</text>`:''}`;
+ G.slots.ant=a;
+ // QSO Ready board
+ const q=o.qso,lit=[S.radioOn,false,false];
+ s+=`<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="12" fill="var(--d-body)" stroke="var(--d-ol)" stroke-width="2"/><text x="${q.x+14}" y="${q.y+30}" font-size="20" font-weight="900" style="font-family:var(--disp),Nunito,sans-serif" fill="${lit.every(Boolean)?'var(--acc)':'var(--d-txt)'}">${L.qso}</text>`;
+ let lx=q.x+14;L.lamps.forEach((l,i)=>{const x=lx;lx+=33+l.length*8;s+=`<circle cx="${x+9}" cy="${q.y+60}" r="9" fill="${lit[i]?'#3ad15a':'#4a5160'}" stroke="#00000055"/><text x="${x+23}" y="${q.y+65}" font-size="13" font-weight="700" fill="${lit[i]?'#ffffff':'var(--d-txt)'}">${l}</text>`});
+ if(o.wide)s+=`<rect x="0" y="${o.desk}" width="${W}" height="16" fill="var(--board)"/><rect x="0" y="${o.desk}" width="${W}" height="3" fill="var(--ink)" opacity=".5"/><rect x="170" y="${o.desk+142}" width="${W-170}" height="10" fill="var(--board)"/>`;
+ else['r1','r2','pw'].forEach(k=>{const r=o.slots[k];s+=`<rect x="0" y="${r.y+r.h}" width="${W}" height="8" fill="var(--board)"/>`});
+ // wall outlet
+ const u=o.out;s+=`<text class="lb" x="${u.x+u.w/2}" y="${u.y-8}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mute)">${L.wall}</text><rect x="${u.x}" y="${u.y}" width="${u.w}" height="${u.h}" rx="12" fill="#f4f5f7" stroke="var(--ink)" stroke-width="2"/><circle cx="${u.x+u.w/2}" cy="${u.y+u.h/2}" r="20" fill="#dfe2e7" stroke="#9aa1ab" stroke-width="2"/><circle cx="${u.x+u.w/2-8}" cy="${u.y+u.h/2}" r="3" fill="#3b4049"/><circle cx="${u.x+u.w/2+8}" cy="${u.y+u.h/2}" r="3" fill="#3b4049"/>`;
+ G.socks.push({id:'wall',x:u.x+u.w/2,y:u.y+u.h/2});
+ // slots
+ for(const k of['r1','r2','pw',...(o.slots.bat?['bat']:[])]){const r=o.slots[k];G.slots[k]=r;const d=S.place[k];
+  const ok=D&&/^(item|dev):(psu|ic705)/.test(D)&&KIND[D.split(':')[1]]===STYPE[k]&&!d;
+  if(!d)s+=`<g data-tgt="slot:${k}" tabindex="0" role="button" aria-label="${L.slot[STYPE[k]]}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="12" fill="${ok?'var(--acc)':'var(--bg)'}" fill-opacity="${ok?.25:.5}" stroke="${ok?'var(--ink)':'var(--mute)'}" stroke-width="2.5" stroke-dasharray="8 6"/>${k==='bat'?lock(r.x+r.w/2,r.y+r.h/2-20):''}<text x="${r.x+r.w/2}" y="${r.y+r.h/2+5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mute)">${L.slot[STYPE[k]]}</text>${k==='bat'?`<text x="${r.x+r.w/2}" y="${r.y+r.h/2+24}" text-anchor="middle" font-size="13" fill="var(--mute)">${L.next}</text>`:''}</g>`}
+ const hiSlot=k=>(cur===0&&k==='pw'&&!S.place.pw)||(cur===1&&STYPE[k]==='radio'&&!S.place[k]&&k===(S.place.r1?'r2':'r1'));
+ for(const k of['r1','r2','pw'])if(hiSlot(k)&&!S.place[k])s+=ringR(o.slots[k],3);
+ // power supply
+ let pg=null;if(S.place.pw==='psu'){const r=o.slots.pw;pg=psuGeo(r);const b=pg.b,on=S.psuOn&&E.mains,A=S.radioOn?0.5:0;
+  s+=`<text class="lb" x="${r.x+4}" y="${r.y+14}" font-size="13" font-weight="700" fill="var(--ink)">${L.psuL}</text>`;
+  s+=`<g data-drag="dev:psu" tabindex="0" role="button" aria-label="${L.items.psu[0]}"><rect x="${b.x+3}" y="${b.y+4}" width="${b.w}" height="${b.h}" rx="10" fill="var(--d-sh)"/><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10" fill="var(--case)" stroke="var(--d-ol)" stroke-width="2"/></g>`;
+  const d=pg.d;s+=`<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="6" fill="${on?'var(--d-lcd)':'#0b0d12'}"/>`+(on?`<text class="mono" x="${d.x+8}" y="${d.y+d.h*.5}" font-size="20" fill="var(--d-li)">13.8 V</text><text class="mono" x="${d.x+8}" y="${d.y+d.h*.86}" font-size="16" fill="var(--d-li)">${A.toFixed(1)} A</text>`:'');
+  const sw=pg.sw;s+=`<g data-act="psuSw" tabindex="0" role="switch" aria-checked="${S.psuOn}" aria-label="POWER"><rect x="${sw.x-6}" y="${sw.y-8}" width="${sw.w+12}" height="${sw.h+16}" fill="transparent"/><rect x="${sw.x}" y="${sw.y}" width="${sw.w}" height="${sw.h}" rx="5" fill="#1d2025"/><rect x="${sw.x+3}" y="${S.psuOn?sw.y+3:sw.y+sw.h/2}" width="${sw.w-6}" height="${sw.h/2-3}" rx="3" fill="${S.psuOn?(on?'#3ad15a':'#5b616b'):'#3b4049'}"/><text x="${sw.x+sw.w/2}" y="${sw.y+15}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">I</text><text x="${sw.x+sw.w/2}" y="${sw.y+sw.h-5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">O</text></g>`;
+  if(cur===4)s+=ringR(sw,5);
+  for(const p of['pos','neg','pp1','pp2']){const c=pg[p];s+=sockG(p.startsWith('pp')?'dc-pp':'dc-term',c.x,c.y,p==='pos'?'+':'-');G.socks.push({id:'psu.'+p,x:c.x,y:c.y})}
+  s+=`<text x="${pg.pos.x}" y="${pg.pos.y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" pointer-events="none">+</text><text x="${pg.neg.x}" y="${pg.neg.y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" pointer-events="none">−</text>`}
+ // radio
+ const rs=slotOf('ic705');let rp={};
+ if(rs){const r=o.slots[rs],g=radioGeo(r);
+  s+=`<text class="lb" x="${r.x+r.w-6}" y="${r.y+14}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">Icom IC-705</text>`;
+  if(S.view==='front'){const[W0,H0]=IC.dims,k=g.w/W0,X=v=>g.x+v*g.w,Y=v=>g.y+v*g.h;
+   s+=`<g data-drag="dev:ic705" tabindex="0" role="button" aria-label="IC-705"><rect x="${g.x+2}" y="${g.y+3}" width="${g.w}" height="${g.h}" rx="7" fill="var(--d-sh)"/><rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="7" fill="var(--d-body)" stroke="var(--d-ol)" stroke-width="1.5"/><rect x="${g.x+3}" y="${g.y+4}" width="${g.w-6}" height="${g.h-7}" rx="4" fill="var(--d-face)"/>`;
+   const[dx,dy,dw,dh]=IC.disp.map((v,i)=>i%2?v*g.h:v*g.w);
+   if(S.radioOn){s+=`<rect x="${g.x+dx}" y="${g.y+dy}" width="${dw}" height="${dh}" rx="2" fill="#0b1d3a"/><text class="mono" x="${g.x+dx+5}" y="${g.y+dy+dh*.28}" font-size="${dh*.2}" fill="#fff">14.074</text>`;let sd=11;for(let j=0;j<4;j++)for(let i=0;i<16;i++){sd=sd*16807%2147483647;const v=sd/2147483647;s+=`<rect x="${(g.x+dx+3+i*(dw-6)/16).toFixed(1)}" y="${(g.y+dy+dh*.48+j*dh*.11).toFixed(1)}" width="${((dw-6)/16+.2).toFixed(1)}" height="${(dh*.11).toFixed(1)}" fill="${v>.85?'#ffc800':v>.55?'#1f6fd1':'#123a6e'}"/>`}}
+   else s+=`<rect x="${g.x+dx}" y="${g.y+dy}" width="${dw}" height="${dh}" rx="2" fill="#07090d"/><path d="M${g.x+dx+dw*.55} ${g.y+dy}l${dw*.18} 0l${-dw*.3} ${dh}l${-dw*.18} 0z" fill="#ffffff10"/>`;
+   const[ky,kx0,kx1,kn]=IC.keys,kw=(kx1-kx0)*g.w/kn;for(let i=0;i<kn;i++)s+=`<rect x="${(X(kx0)+i*kw+kw*.12).toFixed(1)}" y="${(Y(ky)-3).toFixed(1)}" width="${(kw*.76).toFixed(1)}" height="6" rx="2" fill="var(--d-key)"/>`;
+   IC.knobs.forEach(([px,py,d])=>{const rr=d*g.h/2;s+=`<circle cx="${X(px)}" cy="${Y(py)}" r="${rr}" fill="var(--d-knob)" stroke="var(--d-ol)"/><circle cx="${X(px)+rr*.4}" cy="${Y(py)-rr*.35}" r="${rr*.16}" fill="var(--d-key)"/>`});
+   s+=`<circle cx="${g.x+g.w-8}" cy="${g.y+9}" r="3.5" fill="${S.radioOn?'#3ad15a':'#1f3a26'}"/></g>`;
+   const pk={x:X(.09),y:Y(.12)};s+=`<g data-act="pwr" tabindex="0" role="button" aria-label="IC-705 POWER"><circle cx="${pk.x}" cy="${pk.y}" r="18" fill="transparent"/><rect x="${pk.x-7}" y="${pk.y-5}" width="14" height="10" rx="3" fill="${S.radioOn?'#3ad15a':'var(--d-key)'}" stroke="#ffffff66"/></g><text class="lb" x="${pk.x-8}" y="${g.y-6}" font-size="13" font-weight="700" fill="var(--ink)">⏻ POWER</text>`;
+   if(cur===5)s+=ring(pk.x,pk.y,14);
+   SIDE.right.forEach(([id])=>rp[id]={x:g.x+g.w+2,y:g.y+g.h*.55});SIDE.left.forEach(([id])=>rp[id]={x:g.x-2,y:g.y+g.h*.55})}
+  else{s+=`<g data-drag="dev:ic705" tabindex="0" role="button" aria-label="IC-705">`;const ps=panels(r);
+   ps.forEach((p,j)=>{s+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="7" fill="var(--d-body)" stroke="var(--d-ol)" stroke-width="1.5"/><text x="${p.x+8}" y="${p.y+17}" font-size="13" font-weight="700" fill="var(--d-txt)">${L.side[j]}</text>`});s+='</g>';
+   ps.forEach(p=>p.list.forEach(([id,lab,c],i)=>{const q=panelPos(p,i);rp[id]=q;s+=sockG(c,q.x,q.y)+`<text x="${q.x+14}" y="${q.y+5}" font-size="13" font-weight="700" fill="#ffffff">${lab}</text>`;G.socks.push({id:'ic705.'+id,x:q.x,y:q.y})}))}}
+ // highlights for held end
+ const held=D&&D.startsWith('end:')?D.slice(4):null;
+ if(held)G.socks.forEach(k=>{if(MATE[END[held]]===sockConn(k.id)&&(!holder(k.id)||holder(k.id)===held))s+=ring(k.x,k.y,17)});
+ else if(cur===2&&pg)s+=ring(u.x+u.w/2,u.y+u.h/2,30);
+ else if(cur===3&&S.out.opc){const need={'opc.plug':'ic705.dc','opc.red':'psu.pos','opc.blk':'psu.neg'};for(const e in need)if(S.att[e]!==need[e]){const k=G.socks.find(x=>x.id===need[e]);if(k)s+=ring(k.x,k.y,17)}}
+ // tray
+ const tr=o.tray,outs=Object.keys(CAB).filter(c=>S.out[c]);
+ s+=`<g data-tgt="tray"><rect x="${tr.x}" y="${tr.y}" width="${tr.w}" height="${tr.h}" rx="12" fill="var(--bg)" fill-opacity=".55" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 5"/><text x="${tr.x+10}" y="${tr.y+18}" font-size="13" font-weight="700" fill="var(--mute)">${L.tray}</text></g>`;
+ const tpos={};let n=0;outs.forEach((c,ci)=>CAB[c].forEach((e,k)=>{tpos[e]=o.wide?{x:tr.x+150+n*82+ci*30,y:tr.y+34}:{x:tr.x+44+k*92,y:tr.y+42+ci*56};n++}));
+ const P=e=>{const v=S.att[e];if(v){if(v==='wall')return{x:u.x+u.w/2,y:u.y+u.h/2};const[d,p]=v.split('.');if(d==='psu'&&pg)return pg[p];if(d==='ic705'&&rp[p])return rp[p]}return e==='cord'?o.rest:tpos[e]};
+ // cables
+ if(pg){const c=P('cord'),from={x:o.wide?pg.b.x:pg.b.x+pg.b.w,y:pg.b.y+16};s+=`<path d="${sag(from,c,40)}" stroke="#6b7280" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+ if(S.out.opc){const a=P('opc.plug'),r=P('opc.red'),b=P('opc.blk'),J=[a,r,b].every(inT)?{x:(a.x+(r.x+b.x)/2)/2,y:a.y-22}:{x:(a.x+(r.x+b.x)/2)/2,y:Math.max(a.y,r.y,b.y)+30};
+  s+=`<path d="${sag(a,J,30)}" stroke="var(--dcb)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${sag(J,r,20)}" stroke="var(--dc)" stroke-width="4" fill="none"/><path d="${sag(J,b,20)}" stroke="var(--dcb)" stroke-width="4" fill="none"/>`;
+  [r,b].forEach(z=>{const f={x:(J.x*2+z.x)/3,y:(J.y*2+z.y)/3+10};s+=`<rect x="${f.x-8}" y="${f.y-5}" width="16" height="10" rx="3" fill="#2a2e35" stroke="#ffffff55"/>`})}
+ if(S.out.pp){const a=P('pp.pp'),b=P('pp.d4');s+=`<path d="${sag(a,b,40)}" stroke="var(--dcb)" stroke-width="6" fill="none"/><path d="${sag({x:a.x+3,y:a.y},{x:b.x+3,y:b.y},40)}" stroke="var(--dc)" stroke-width="3" fill="none"/>`}
+ // ends
+ const ends=[...(pg?['cord']:[]),...outs.flatMap(c=>CAB[c])];
+ ends.forEach(e=>{const p=P(e);s+=endG(e,p.x,p.y);if(!S.att[e]&&e!=='cord')s+=`<text class="lb" x="${p.x}" y="${p.y+34}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${esc(endName(e))}</text>`});
+ if(cur===2&&pg&&!held)s+=ring(o.rest.x,o.rest.y,22);
+ // socket hit targets on top
+ G.socks.forEach(k=>{s+=`<circle data-tgt="sock:${k.id}" cx="${k.x}" cy="${k.y}" r="15" fill="transparent" tabindex="-1"><title>${esc(sockName(k.id))}</title></circle>`});
+ // ends again so they stay grabbable over socket targets
+ ends.filter(e=>S.att[e]).forEach(e=>{const p=P(e);s+=endG(e,p.x,p.y)});
+ svg.setAttribute('viewBox',`0 0 ${W} ${o.H}`);svg.setAttribute('height',o.H);svg.innerHTML=s;
+ svg.setAttribute('aria-label',L.h1+': '+L.steps.map((x,i)=>(STEP[i](E)?'✓ ':'✕ ')+x[0]).join(', '))}
+
+// ---- page ----
+function render(){const L=t(),E=ev(),cur=STEP.findIndex(f=>!f(E));
+ document.documentElement.lang=S.L;
+ for(const k of['lv','h1','goal','dr','tap','tasks','src','dh'])document.getElementById('t-'+k).textContent=L[k];
+ document.getElementById('how').innerHTML=L.how.map((h,i)=>`<li><b>${i+1}</b>${h}</li>`).join('');
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.L));
+ const nud=(cur===3&&S.out.opc&&S.view==='front')||(cur===5&&S.view==='sock');
+ document.getElementById('view').innerHTML=[['front',L.vFront],['sock',L.vSock]].map(([v,l])=>`<button data-v="${v}" aria-pressed="${S.view===v}" class="${nud&&S.view!==v?'nudge':''}">${l}</button>`).join('');
+ document.getElementById('vhint').textContent=S.view==='sock'?L.vhs:'';
+ const used=k=>KIND[k]?!!slotOf(k):S.out[k],pulse=k=>(cur===0&&k==='psu')||(cur===1&&k==='ic705')||(cur===3&&k==='opc'&&!S.out.opc);
+ document.getElementById('drawer').innerHTML=['psu','ic705','opc','pp'].map(k=>`<button class="item${used(k)?' used':''}${sel==='item:'+k?' sel':''}${!used(k)&&pulse(k)?' pulse-b':''}" ${used(k)?'aria-disabled="true"':`data-drag="item:${k}"`}>${mini(k)}<span>${L.items[k][0]}<small>${used(k)?L.onDesk:L.items[k][1]}</small></span></button>`).join('');
+ document.getElementById('tasks').innerHTML=L.steps.map(([a,b],i)=>{const d=STEP[i](E);return`<li class="${d?'done':i===cur?'cur':''}"><span class="bx">${d?'✓':i+1}</span><div><b>${a}</b><small>${b}</small></div></li>`}).join('');
+ const box=document.getElementById('msg'),m=S.msg;box.className='msg'+(m&&m.kind?' '+m.kind:'');box.textContent=m?fill(L.m[m.k]||m.k,m.o):L.steps[cur<0?5:cur][1];
+ document.getElementById('reset').textContent=L.reset;
+ document.getElementById('srch').innerHTML=L.srch.map(h=>`<th>${h}</th>`).join('');
+ document.getElementById('srcb').innerHTML=L.srcb.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+ document.getElementById('disc').innerHTML=L.disc.map(p=>`<p>${esc(p)}</p>`).join('');
+ draw();try{localStorage.setItem('qsor-p0',JSON.stringify(S))}catch(e){}}
+function mini(k){
+ if(k==='psu')return`<svg viewBox="0 0 52 36"><rect x="2" y="6" width="48" height="26" rx="5" fill="var(--case)" stroke="var(--ink)" stroke-width="1.5"/><rect x="12" y="11" width="16" height="16" rx="2" fill="var(--d-lcd)"/><circle cx="36" cy="15" r="4" fill="#d4232c"/><circle cx="44" cy="15" r="4" fill="#16181c"/><rect x="33" y="22" width="14" height="6" rx="1" fill="#3b4049"/><rect x="5" y="14" width="5" height="10" rx="1" fill="#1d2025"/></svg>`;
+ if(k==='ic705')return`<svg viewBox="0 0 52 36"><rect x="2" y="7" width="48" height="22" rx="3" fill="var(--d-body)"/><rect x="11" y="10" width="22" height="14" rx="1" fill="#1f6fd1"/><circle cx="43" cy="19" r="5" fill="var(--d-knob)" stroke="#ffffff55"/></svg>`;
+ const pp=k==='pp';return`<svg viewBox="0 0 52 36"><circle cx="18" cy="18" r="11" fill="none" stroke="var(--dcb)" stroke-width="4"/><circle cx="18" cy="18" r="5" fill="none" stroke="var(--dcb)" stroke-width="3"/><path d="M29 18h8" stroke="var(--dcb)" stroke-width="3"/>${pp?'<rect x="37" y="11" width="6" height="14" rx="1" fill="#d4232c"/><rect x="43" y="11" width="6" height="14" rx="1" fill="#16181c" stroke="#ffffff55"/>':'<rect x="37" y="8" width="12" height="8" rx="3" fill="#d4232c"/><rect x="37" y="20" width="12" height="8" rx="3" fill="#16181c" stroke="#ffffff55"/>'}</svg>`}
+
+// ---- actions ----
+function place(dev,slot){const ty=STYPE[slot];
+ if(ty==='ant'||ty==='bat')return say('locked');
+ if(KIND[dev]!==ty)return say('wrongSlot',{s:t().slot[ty],n:t().items[dev][0]},'bad');
+ if(S.place[slot]&&S.place[slot]!==dev)return say('full',null,'bad');
+ const was=slotOf(dev);if(was===slot)return;
+ if(was&&((dev==='psu'&&S.psuOn)||(dev==='ic705'&&S.radioOn)))return say('busyOn',null,'bad');
+ if(was)S.place[was]=null;S.place[slot]=dev;say('placed',{n:t().items[dev][0]},'ok')}
+function remove(dev){const was=slotOf(dev);if(!was)return;if((dev==='psu'&&S.psuOn)||(dev==='ic705'&&S.radioOn))return say('busyOn',null,'bad');
+ for(const e in S.att)if(S.att[e].startsWith(dev+'.')||(dev==='psu'&&e==='cord'))delete S.att[e];S.place[was]=null;say('back',{n:t().items[dev][0]})}
+function takeOut(c){S.out[c]=true;S.view='sock';say('out',{n:t().items[c][0]})}
+function putBack(c){CAB[c].forEach(e=>delete S.att[e]);S.out[c]=false;say('back',{n:t().items[c][0]})}
+function attach(e,sid){const ec=END[e],sc=sockConn(sid);
+ if(MATE[ec]!==sc){if(ec==='lead'&&sc==='dc-pp')return say('leadPP',null,'bad');if(ec==='dc-4pin-m'&&sc==='dc-oem')return say('d4oem',null,'bad');return say('nofit',{e:endName(e),s:t().conn[sc]},'bad')}
+ const h=holder(sid);if(h&&h!==e)return say('busy',null,'bad');
+ S.att[e]=sid;const E=ev();say('fit',{e:endName(e),s:sockName(sid)},'ok');
+ if(e!=='cord'&&S.psuOn&&E.mains&&!S.hotTip){S.hotTip=true;S.msg.k='hot';S.msg.kind=''}}
+function act(a){const E=ev();
+ if(a==='psuSw'){S.psuOn=!S.psuOn;if(!S.psuOn)say('psuOff');else if(!E.mains)say('noMains',null,'bad');else say('psuOn',null,'ok');return}
+ if(a==='pwr'){if(S.radioOn){S.radioOn=false;return say('rOff')}
+  if(!E.plug)return say('rNoPlug',null,'bad');if(!E.leads)return say('rNoLead',null,'bad');if(!E.mains)return say('rNoMains',null,'bad');if(!S.psuOn)return say('rNoPsu',null,'bad');if(E.rev)return say('rev',null,'bad');
+  S.radioOn=true;S.won=true;say('rOn',null,'ok')}}
+function drop(src,tgt){const[k,id]=src.split(':');
+ if(k==='item'){if(KIND[id]){if(tgt&&tgt.startsWith('slot:'))place(id,tgt.slice(5))}else if(tgt&&tgt!=='drawer')takeOut(id)}
+ else if(k==='dev'){if(tgt&&tgt.startsWith('slot:'))place(id,tgt.slice(5));else if(tgt==='drawer')remove(id)}
+ else if(k==='end'){if(!tgt)return;if(tgt.startsWith('sock:'))attach(id,tgt.slice(5));else if(tgt==='tray'||(tgt==='drawer'&&id==='cord')){if(S.att[id]){delete S.att[id];say('detached',{n:endName(id)})}}else if(tgt==='drawer')putBack(id.split('.')[0]);else if(tgt==='radioFront')say('sideOnly')}
+ settle()}
+function info(sid){say('info',{l:sockName(sid),c:t().conn[sockConn(sid)]})}
+function tap(el){const tg=el.closest('[data-tgt]'),dg=el.closest('[data-drag]'),ac=el.closest('[data-act]');
+ if(sel&&tg){const s0=sel;sel=null;drop(s0,tg.dataset.tgt)}
+ else if(ac){sel=null;act(ac.dataset.act);settle()}
+ else if(dg){const v=dg.dataset.drag;if(sel===v){sel=null;S.msg=null}else if(v.startsWith('item:')&&!KIND[v.slice(5)]){sel=null;takeOut(v.slice(5))}else{sel=v;const[k,id]=v.split(':');say(k==='end'?'selEnd':'selDev',{n:k==='end'?endName(id):t().items[id][0]})}}
+ else if(tg&&tg.dataset.tgt.startsWith('sock:'))info(tg.dataset.tgt.slice(5));
+ else if(sel){sel=null;S.msg=null}
+ render()}
+
+// ---- pointer drag ----
+let drag=null,P0=null,LP=null,raf=0;
+function edge(){raf=0;if(!drag||!LP)return;const m=70,y=LP.y,h=innerHeight;let v=y<m?-(m-y)/4:y>h-m?(y-(h-m))/4:0;if(v){scrollBy(0,v);drag.tgt=hit(LP.x,LP.y,drag.src);raf=requestAnimationFrame(edge)}}const ghost=document.getElementById('ghost');
+function hit(cx,cy,src){const el=document.elementFromPoint(cx,cy);if(el&&el.closest('#drawerCard'))return'drawer';
+ const r=svg.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;if(x<0||y<0||x>r.width||y>r.height)return null;
+ const inR=(b)=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;
+ if(src.startsWith('end:')){const e=src.slice(4),near=G.socks.map(k=>({k,d:Math.hypot(k.x-x,k.y-y)})).filter(o=>o.d<(G.o.wide?30:34)).sort((a,b)=>a.d-b.d);
+  const good=near.find(o=>MATE[END[e]]===sockConn(o.k.id)&&(!holder(o.k.id)||holder(o.k.id)===e));if(good)return'sock:'+good.k.id;if(near[0])return'sock:'+near[0].k.id;
+  if(inR(G.tray))return'tray';const rs=slotOf('ic705');if(rs&&S.view==='front'&&inR(G.slots[rs]))return'radioFront';return null}
+ if(src.startsWith('item:')&&!KIND[src.slice(5)])return'scene';
+ for(const k in G.slots)if(inR(G.slots[k]))return'slot:'+k;return null}
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const el=e.target.closest('[data-drag],[data-act],[data-tgt]');if(!el)return;P0={el,x:e.clientX,y:e.clientY};if(el.hasAttribute('data-drag'))e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!P0)return;const src=P0.el.dataset&&P0.el.dataset.drag;if(!src)return;
+ if(!drag){if(Math.hypot(e.clientX-P0.x,e.clientY-P0.y)<8)return;drag={src,tgt:null};sel=null;const[k,id]=src.split(':');ghost.textContent=k==='end'?endName(id):t().items[id][0];ghost.hidden=false;draw()}
+ ghost.style.transform=`translate(${e.clientX+12}px,${e.clientY-38}px)`;LP={x:e.clientX,y:e.clientY};drag.tgt=hit(e.clientX,e.clientY,drag.src);if(!raf)raf=requestAnimationFrame(edge)});
+document.addEventListener('pointerup',e=>{if(!P0)return;const el=P0.el;P0=null;
+ if(drag){const d=drag;drag=null;ghost.hidden=true;d.tgt=hit(e.clientX,e.clientY,d.src);drop(d.src,d.tgt);render()}else tap(el)});
+document.addEventListener('pointercancel',()=>{P0=null;if(drag){drag=null;ghost.hidden=true;render()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=document.activeElement;if(!el||!el.closest||!el.closest('[data-drag],[data-act],[data-tgt]'))return;
+ e.preventDefault();const key=['drag','act','tgt'].map(a=>el.getAttribute('data-'+a)).find(Boolean);tap(el);const n=document.querySelector(`[data-drag="${key}"],[data-act="${key}"],[data-tgt="${key}"]`);if(n)n.focus()});
+document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;S.msg=null;render()});
+document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.L=b.dataset.l;render()});
+document.getElementById('reset').addEventListener('click',()=>{const l=S.L;S=fresh();S.L=l;sel=null;render()});
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+render();
+}
+</script>

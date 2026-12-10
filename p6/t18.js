@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const html=fs.readFileSync('../qsoready/qso-ready.html','utf8');
+const p=await b.newPage({viewport:{width:390,height:844}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('http://qso.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body>'+html+'</body></html>'}));
+await p.goto('http://qso.test/');
+const bar=()=>p.evaluate(()=>[...document.querySelectorAll('#mbar button')].filter(x=>!x.hidden).map(x=>x.textContent.trim()+(x.getAttribute('aria-current')==='true'?'*':'')).join(' | '));
+const sel=()=>p.evaluate(()=>document.getElementById('vsel').textContent+' => '+[...document.querySelectorAll('#vsel button')].map(x=>x.textContent+(x.getAttribute('aria-pressed')==='true'?'*':'')).join(' '));
+const h1=()=>p.textContent('#t-h1');
+console.log('start',await bar(),'| vsel:',await sel());
+await p.$eval('#mbar button[data-m="m3"]',b=>b.click());console.log('m3',await sel(),await h1());
+await p.click('#vsel button[data-vm="m11"]');await p.waitForTimeout(250);console.log('3 antenna',await sel(),await h1(),await bar());
+await p.click('#vsel button[data-vm="m3"]');await p.waitForTimeout(250);console.log('1 antenna',await h1());
+await p.click('#mbar button[data-g="1"]');await p.waitForTimeout(250);console.log('share',await sel(),await h1());
+await p.click('#vsel button[data-vm="m12"]');await p.waitForTimeout(250);console.log('switch',await h1());
+await p.click('#mbar button[data-m="m1"]');await p.waitForTimeout(250);console.log('m1 vsel empty:',JSON.stringify(await p.textContent('#vsel')));
+console.log('errs',errs);await b.close()})();

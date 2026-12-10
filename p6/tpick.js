@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const html=fs.readFileSync('../qsoready/qso-ready.html','utf8');
+for(const [W,lang] of [[1240,'tr'],[390,'en']]){const p=await b.newPage({viewport:{width:W,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+await p.route('http://qso.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body>'+html+'</body></html>'}));await p.goto('http://qso.test/');if(lang==='en')await p.click('#lang button[data-l="en"]');await p.waitForTimeout(200);
+const vis=()=>p.evaluate(()=>!document.getElementById('pickp').hidden);
+console.log(lang,'card shown',await vis(),'buttons',await p.locator('#pickp [data-pk]').count());
+await p.click('[data-pk="r:ic7300"]');await p.click('[data-pk="a:btv"]');await p.screenshot({path:'pick_'+lang+'.png',clip:{x:0,y:0,width:W,height:900}});
+await p.click('[data-pk="go"]');console.log(' after go shown',await vis(),'pick',await p.evaluate(()=>JSON.parse(localStorage.getItem('qsor-p4')).pick));
+await p.click('#pickb');console.log(' reopen',await vis());await p.click('[data-pk="skip"]');console.log(' skip',await vis());
+await p.$eval('#mbar button[data-m="m3"]',b=>b.click());await p.waitForTimeout(150);console.log(' m3 bench radio',await p.evaluate(()=>JSON.parse(localStorage.getItem('qsor-p4')).save.m3?JSON.stringify(JSON.parse(localStorage.getItem('qsor-p4')).save.m3.place):'n/a'));
+console.log(' errs',errs);await p.close()}await b.close()})();

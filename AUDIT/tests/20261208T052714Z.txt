@@ -1,0 +1,131 @@
+# 20261208T052714Z  surum 13 yayin oncesi
+## build
+qso-ready.html 259633 bytes; 31 records; 36 connectors; schema 2.2
+## sha256 qso-ready.html
+cb444e9a6aaf44bf3804607ca4d6ad6637678b582adb30e5093f92544eab7a1e  ./qsoready/qso-ready.html
+## chk (metin taraması)
+tr m1 ok
+tr m2 ok
+tr m3 ok
+tr m4 ok
+tr m5 ok
+tr m6 ok
+tr m7 ok
+tr sb ok
+tr gun ok
+en m1 ok
+en m2 ok
+en m3 ok
+en m4 ok
+en m5 ok
+en m6 ok
+en m7 ok
+en sb ok
+en gun ok
+## p4/t.js (M1-M3)
+d m1 win         ["İlk ışık! FT-891 açıldı, kaynak 2 A gösteriyor. QSO Ready panelinde Güç lambası yandı. Sıradaki görevde masaya ikinci telsiz geliyor.","dddddd"]
+d m3 win         ["Anten hazır! FT-891 100 W veriyor, SW-102HF 14,074 MHz'de SWR 1,4 okuyor. SWR 1'e ne kadar yakınsa güç o kadar çok antene gider, o kadar az telsize ge","ddddddd"]
+d errs [] sw 1240
+m m1 win         ["First light! The IC-705 is on and the supply reads 0.5 A. The Power lamp on the QSO Ready board is lit. In the next mission a second radio joins the b","dddddd"]
+m m2 win         ["Two radios, one supply. The IC-705 draws 3 A on transmit, the FT-891 23 A: 26 A in all. The supply gives 25 A continuous and 27 A peak: it holds for b","dddddd"]
+m m3 win         ["Antenna ready! The IC-705 gives 10 W and the SW-102HF reads SWR 1.4 at 14.074 MHz. The closer the SWR is to 1, the more power goes into the antenna an","ddddddd"]
+m errs [] sw 390
+## p5/t.js (M4)
+d tune ok        ["Bağlantı kuruldu! WSJT-X IC-705 ile COM3 üzerinden 9600 bps konuşuyor, PTT RTS · COM4, ses Hoparlör (USB Audio CODEC) aygıtına gidiyor. Tune ile 10 W çıktı. QSO Ready pan","dddddd"]
+d errs [] sw 1240
+m tune ok        ["Link up! WSJT-X talks to the FT-891 on COM5 at 4800 bps, PTT RTS · COM7, audio goes to Speakers (USB PnP Sound Device). Tune gave 100 W. All three lamps on the QSO Ready ","dddddd"]
+m errs [] sw 390
+## p5/t5.js (Görev 5 telsiz kontrolü)
+ic705 tune           ["Tek kapı! HRD Rig Control COM3 portunu açtı; WSJT-X, DM780 ve JS8Call IC-705 telsizine ona bağlanarak ulaşıyor. Tune ile 10 W çıktı.","ddddd"]
+ errs [] sw 1240
+ft891 tune           ["One door! HRD Rig Control opened COM5; WSJT-X, DM780 and JS8Call reach the FT-891 through it. Tune gave 100 W.","ddddd"]
+ errs [] sw 390
+## p5/t6.js (Görev 6 log akışı)
+tr re-test      ["Tek kapı, tek yükleyici! Her QSO HRD Logbook'a bir kez giriyor ve her servise yalnız bir program yüklüyor. Çift kayıt yok.","ddd"]
+ errs [] sw 1240
+en re-test      ["One door, one uploader! Every QSO enters HRD Logbook once and each service gets uploads from only one program. No duplicates.","ddd"]
+ errs [] sw 390
+## p5/tsb.js (serbest mod)
+tr {"items":29,"steps":6,"won":"[]","pcp":true,"bar":"1İlk ışık | 2İki telsiz | 3Anten | 4Bağlantı yuvası | 5Telsiz kontrolü | 6Log akışı | 7Tek anten | 8Serbest kurulum | ★Arızayı bul"}
+ placed {"r1":"ic705","r2":null,"pw":null,"ant":null,"acc":null,"pc":null,"ifc":null} won false msg Icom IC-705 yerine oturdu.
+ errs [] sw 1240
+en {"items":29,"steps":6,"won":"[]","pcp":true,"bar":"1First light | 2Two radios | 3Antenna | 4Link slot | 5Radio control | 6Log flow | 7One antenna | 8Sandbox | ★Find the fault"}
+ placed {"r1":"ic705","r2":null,"pw":null,"ant":null,"acc":null,"pc":null,"ifc":null} won false msg Icom IC-705 is in place.
+ errs [] sw 390
+## p5/tsb2.js (serbest mod: tam istasyon, 6 durum, sıfırlama)
+loaded     ["ddcd--","WSJT-X › Radio.",{}]
+cat        ["ddddc-","Test CAT yeşil: WSJT-X COM3 üzerinden IC-705 ile konuşuyor, 14,074 MHz okundu.",{}]
+tune       ["dddddd","Tune: IC-705 yayında. SW-102HF: 10 W, SWR 1,4.",{}]
+reset      ["c-----","Güç, kablo, şalter, güç tuşu.",{}]
+errs []
+## p5/tcons.js (bağlantı listesi, kablo vurgusu)
+tr before {"rows":4,"vis":true,"dim":0}
+ picked {"rows":4,"vis":true,"dim":19}
+ cleared {"rows":4,"vis":true,"dim":0} errs [] sw 1240
+en before {"rows":4,"vis":true,"dim":0}
+ picked {"rows":4,"vis":true,"dim":19}
+ cleared {"rows":4,"vis":true,"dim":0} errs [] sw 390
+## p5/tfx.js (tutma halkası, parlama, ödül geri bildirimi)
+tr {"ringDuring":true,"ringAfter":false,"flash":1,"shake":1,"pop":1,"confetti":44,"cele":1,"plug":1,"sndBtn":"🔊","sndOff":["🔇","0"]} errs [] sw 1240
+en {"ringDuring":true,"ringAfter":false,"flash":1,"shake":1,"pop":1,"confetti":44,"cele":1,"plug":1,"sndBtn":"🔊","sndOff":["🔇","0"]} errs [] sw 390
+## p5/tlight.js (otomatik adım ışığı)
+tr {"m1":0,"m5":4,"sb":0,"gun":0,"m3":0} errs [] sw 1240
+en {"m1":0,"m5":4,"sb":0,"gun":0,"m3":0} errs [] sw 390
+## p5/tsb3.js (serbest mod: log paneli)
+tr {"lgp":true,"q0":"WSJT-X: QSO HRD Logbook'a ulaşmadı.","q1":"WSJT-X: QSO HRD Logbook'a bir kez girdi.","won":"{}","lgpM4":false} errs [] sw 1240
+en {"lgp":true,"q0":"WSJT-X: the QSO never reached HRD Logbook.","q1":"WSJT-X: the QSO entered HRD Logbook once.","won":"{}","lgpM4":false} errs [] sw 390
+## p6/tbug.js (hata bildir penceresi)
+open true
+closed true
+errs []
+## p6/tnew.js (yeni telsiz/anten, bant, SWR)
+a_7300_btv tx           "SW-102HF: 100 W, SWR 1,4."
+a_7300_btv errs [] sw 1240
+b_7300_gp9 tx           "SW-102HF: SWR 9,9. GP-9, 20m bandına uymuyor: güç antene gitmez, geri döner. Başka bir anten ya da başka bir bant seç."
+b_7300_gp9 errs [] sw 1240
+c_v71_gp9 tx           "SW-102: 50 W, SWR 1.3."
+c_v71_gp9 errs [] sw 1240
+d_705_gp9 tx           "No transmission: the IC-705 is not connected to an antenna. Never transmit without an antenna; the power comes back. Build the antenna chain first."
+d_705_gp9 errs [] sw 390
+## p6/tpick.js (başlangıç seçimi)
+tr card shown true buttons 10
+ after go shown false pick { r: 'ic7300', a: 'btv' }
+ errs []
+en card shown true buttons 10
+ after go shown false pick { r: 'ic7300', a: 'btv' }
+ errs []
+## p6/t7.js (Görev 7: duplexer/triplexer)
+dup tx 7300    ["IC-7300 20m bandında yayında: MX-62M LOW soketinden geçirdi, kayıp 0,2 dB, SWR 1,4.","ddddddc-"]
+dup tx v71 2m  ["TM-V71A 2m bandında yayında: MX-62M HIGH soketinden geçirdi, kayıp 0,3 dB, SWR 1,4.","dddddddc"]
+dup tx v71 70  ["Tek anten, iki telsiz! MX-62M: IC-7300 HF'yi, TM-V71A 2 m ve 70 cm'yi aynı antene verdi, biri yayındayken öbürü bölücüde ayrılıyor. Triplexer'da iki bantlı telsizin tek soketinden 2 m ya da 70 cm kaybolurdu: bu iş için doğru olan ","dddddddd"]
+dup errs [] sw 1240
+tri tx 7300    ["The IC-7300 is on air on 20m: the MX-2000 passed it through LOW, loss 0.15 dB, SWR 1.4.","ddddddc-"]
+tri tx v71 2m  ["The TM-V71A is on air on 2m: the MX-2000 passed it through MID, loss 0.2 dB, SWR 1.4.","dddddddc"]
+tri tx v71 70  ["The TM-V71A is on 70cm (432.174 MHz) and plugged into MID, but the MX-2000 passes only 110–170 MHz there: the signal stops in the splitter and the power comes back. ","dddddddc"]
+tri errs [] sw 390
+## p5/g.js (günlük, nadir arızalı günler dahil)
+2026-12-05 ft891 small,mrev,drv,baud ["Bugün 4 arıza var. Nereden başlayacağın sende.","dcd-"]
+  end ["Hepsi bulundu! 4 arıza, 15 hamle, 0:05. FT-891 100 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2027-01-27 ft891 small,feed,ptt,din ["Today there are 4 faults. Where you start is up to you.","dcd-"]
+  end ["All found! 4 faults, 13 moves, 0:04. The FT-891 is on air with 100 W, SWR 1.4. New faults tomorrow.","dddd"]
+  errs [] sw 390
+2027-01-04 ft891 dc,mvu,din,jack ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 12 hamle, 0:08. FT-891 100 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2026-12-07 ft891 mains,mrev,port,din ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 9 hamle, 0:03. FT-891 100 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2027-01-08 ft891 mains,moff,ptt,jack ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 7 hamle, 0:05. FT-891 100 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2026-12-09 ic705 rev,mvu,dmod,rig ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 14 hamle, 0:07. IC-705 10 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2026-12-10 ic705 rev,mrev,ptt,ain ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 11 hamle, 0:02. IC-705 10 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2026-12-11 ic705 dc,feed,drv,aout ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 7 hamle, 0:01. IC-705 10 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+faults seen {"small":2,"mrev":3,"drv":2,"baud":1,"feed":2,"ptt":3,"din":3,"dc":2,"mvu":2,"jack":2,"mains":2,"port":1,"moff":1,"rev":2,"dmod":1,"rig":1,"ain":1,"aout":1}

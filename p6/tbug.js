@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:420,height:800}});const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+await p.route('http://qso.test/',r=>r.fulfill({contentType:'text/html',body:fs.readFileSync('../qsoready/qso-ready.html','utf8')}));
+await p.goto('http://qso.test/');await p.waitForTimeout(500);
+await p.click('#bug');await p.waitForTimeout(200);
+console.log('open',await p.evaluate(()=>document.getElementById('bugd').open));
+await p.selectOption('#bugk','ui');await p.fill('#bugx','deneme');
+const pre=await p.evaluate(()=>document.querySelector('#bugd pre').textContent);console.log('ctx',pre.slice(0,160));
+await p.click('[data-bg=cp]');await p.waitForTimeout(300);console.log('msg',await p.textContent('#bugm'));
+await p.screenshot({path:'bug.png'});
+await p.click('#bugd .row .btn:last-child');console.log('closed',!(await p.evaluate(()=>document.getElementById('bugd').open)));
+console.log('snd',await p.textContent('#snd'));
+console.log('errs',JSON.stringify(errs));await b.close()})();

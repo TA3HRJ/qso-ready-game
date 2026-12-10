@@ -1,0 +1,44 @@
+J='qsoready/src/head.js'
+def sub(path,old,new,cnt=1):
+    s=open(path).read();assert s.count(old)==cnt,(path,old[:70],s.count(old));open(path,'w').write(s.replace(old,new))
+# drawing: splitter in the accessory slot
+sub(J,"function drawMeter(mk,r,E,rp){","""function drawMux(mk,r,E,rp){const d=IT[mk].d,w=Math.min(r.w,230),x0=r.x+(r.w-w)/2,y0=r.y+22,h=r.h-30,ps=d.ports.filter(p=>p.id!=='ant'),a=d.ports.find(p=>p.id==='ant');let s='';
+ s+=`<text class="lb" x="${r.x+4}" y="${r.y+14}" font-size="13" font-weight="700" fill="var(--ink)">${esc(itemName(mk))}</text>`;
+ s+=`<g data-drag="dev:${mk}" tabindex="0" role="button" aria-label="${esc(itemName(mk))}"><rect x="${x0+3}" y="${y0+4}" width="${w}" height="${h}" rx="8" fill="var(--d-sh)"/><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="8" fill="var(--d-body)" stroke="var(--d-ol)" stroke-width="1.5"/></g>`;
+ const put=(p,x,y,lab,al)=>{s+=sockG(p.conn,x,y);rp[mk+'.'+p.id]={x,y};G.socks.push({id:mk+'.'+p.id,x,y,r:13});s+=`<text class="lb" x="${al==='end'?x-16:x}" y="${al==='end'?y+4:y+28}" text-anchor="${al}" font-size="12" font-weight="800" fill="#fff" pointer-events="none">${esc(lab)}</text>`};
+ put(a,x0+w*.16,y0+h/2,'ANT','middle');
+ ps.forEach((p,i)=>{const q=p.range_mhz[0];put(p,x0+w*.86,y0+h*(i+1)/(ps.length+1),p.id.toUpperCase()+' '+nf(q[0])+'–'+nf(q[1]),'end')});
+ return s}
+function drawMeter(mk,r,E,rp){""")
+sub(J,"const mtr=S.place.acc?drawMeter(S.place.acc,o.slots.acc,E,rp):'';","const mtr=S.place.acc?(IT[S.place.acc].d.type==='multiplexer'?drawMux:drawMeter)(S.place.acc,o.slots.acc,E,rp):'';")
+# info text, rows, icon
+sub(J," if(i.kind==='acc'){const r=d.rf.range_mhz[0];return fill(L.itemMtr,"," if(i.kind==='acc'&&d.type==='multiplexer')return d.ports.filter(p=>p.id!=='ant').map(p=>p.id.toUpperCase()+' '+nf(p.range_mhz[0][0])+'–'+nf(p.range_mhz[0][1])).join(' · ')+' MHz · '+L.itemMux.replace('{w}',d.rf.max_w_cw||d.rf.max_w);\n if(i.kind==='acc'){const r=d.rf.range_mhz[0];return fill(L.itemMtr,")
+sub(J," its.filter(k=>IT[k].kind==='acc').forEach(k=>"," its.filter(k=>IT[k].kind==='acc'&&IT[k].d.type==='meter').forEach(k=>")
+sub(J," if(i.kind==='acc'){const hf=/HF/.test(i.d.model);"," if(i.kind==='acc'&&i.d.type==='multiplexer')return`<svg viewBox=\"0 0 52 36\"><rect x=\"8\" y=\"6\" width=\"36\" height=\"24\" rx=\"4\" fill=\"#8a9099\" stroke=\"#30343b\"/><circle cx=\"8\" cy=\"18\" r=\"4\" fill=\"#c9ced6\"/><circle cx=\"44\" cy=\"12\" r=\"4\" fill=\"#c9ced6\"/><circle cx=\"44\" cy=\"24\" r=\"4\" fill=\"#c9ced6\"/></svg>`;\n if(i.kind==='acc'){const hf=/HF/.test(i.d.model);")
+# band chips: every radio's bands
+sub(J,"""function renderBand(L){const el=document.getElementById('bandp'),rk=R1(),show=!!(M().band&&rk);el.hidden=!show;if(!show)return;const b=BAND(),Lb=L.band;
+ el.innerHTML=`<div class="row"><b>${esc(Lb.t)}</b>${radioBands(rk).map(x=>`<button type="button" class="btn sm${x===b?' on':''}" data-bd="${x}" aria-pressed="${x===b}">${x}</button>`).join('')}<span class="mono">${esc(fill(Lb.f,{f:nf(GAME.mhz)}))}</span></div><p class="note">${esc(Lb.h)}</p>`}""","""function renderBand(L){const el=document.getElementById('bandp'),rk=R1(),show=!!(M().band&&rk);el.hidden=!show;if(!show)return;const rs=radios(),Lb=L.band,all=Object.keys(BANDS).filter(x=>rs.some(r=>radioBands(r).includes(x))),act=x=>rs.some(r=>bandOf(r)===x);
+ el.innerHTML=`<div class="row"><b>${esc(Lb.t)}</b>${all.map(x=>`<button type="button" class="btn sm${act(x)?' on':''}" data-bd="${x}" aria-pressed="${act(x)}">${x}</button>`).join('')}<span class="mono">${rs.map(r=>esc(fill(Lb.f,{f:nf(BANDS[bandOf(r)][0])}))).join(' · ')}</span></div><p class="note">${esc(Lb.h)}</p>`}""")
+# texts
+sub(J,"itemMtr:'{lo}–{hi} MHz · en çok {w} W · {c} soket.',","itemMtr:'{lo}–{hi} MHz · en çok {w} W · {c} soket.',itemMux:'kapı başına {w} W. Ortak ANT soketi antene gider.',")
+sub(J,"itemMtr:'{lo}–{hi} MHz · up to {w} W · {c} sockets.',","itemMtr:'{lo}–{hi} MHz · up to {w} W · {c} sockets.',itemMux:'{w} W per port. The common ANT socket goes to the antenna.',")
+tr="""  m7:{name:'Tek anten',lv:'Görev 7 · Duplexer ve triplexer',h1:'İki telsiz, tek anten',goal:()=>`Masada iki telsiz var: HF için IC-7300, 2 m / 70 cm için TM-V71A. Dışarıda tek bir CP-VU8. İkisini aynı antene bölücüyle bağla: çekmecede duplexer ve triplexer var, ikisinden biri bu iş için doğru. Bant çiplerinden bandı seç, her bantta kısa yayın yap.`,
+   how:['Anteni ve bölücüyü yerine koy','Antenden bölücünün ANT soketine besleme kablosu','Her telsizi bölücünün kendi bandını geçiren soketine bağla'],
+   steps:()=>[['Anteni yerine koy','Çekmeceden pencerenin dışındaki Anten yerine.'],['Bölücüyü masaya koy','Duplexer ya da triplexer: Aksesuar yerine.'],['Besleme kablosunu bağla','Antenin FEED soketi → bölücünün ANT soketi.'],
+    ['VHF/UHF telsizi bağla','TM-V71A anten soketi → bölücünün 2 m ve 70 cm\\'yi geçiren soketi.'],['HF telsizi bağla','IC-7300 anten soketi → bölücünün HF soketi (LOW).'],['IC-7300 ile yayın yap','HF bandında (20 m) PTT.'],['TM-V71A 2 m\\'de yayın yap','Bant çiplerinden 2 m, sonra PTT.'],['TM-V71A 70 cm\\'de yayın yap','Bant çiplerinden 70 cm, sonra PTT.']],
+   win:o=>`Tek anten, iki telsiz! ${o.m}: ${o.a} HF'yi, ${o.b} 2 m ve 70 cm'yi aynı antene verdi, biri yayındayken öbürü bölücüde ayrılıyor. Triplexer'da iki bantlı telsizin tek soketinden 2 m ya da 70 cm kaybolurdu: bu iş için doğru olan duplexer.`},
+"""
+en="""  m7:{name:'One antenna',lv:'Mission 7 · Duplexer and triplexer',h1:'Two radios, one antenna',goal:()=>`Two radios sit on the bench: the IC-7300 for HF and the TM-V71A for 2 m / 70 cm. Outside there is one CP-VU8. Join both to that one antenna with a splitter: the drawer holds a duplexer and a triplexer, and only one is right for the job. Pick the band with the band chips and make a short transmission on each band.`,
+   how:['Put the antenna and the splitter in place','Feed line from the antenna to the splitter ANT socket','Plug each radio into the splitter socket that passes its band'],
+   steps:()=>[['Put the antenna up','From the drawer to the Antenna spot outside the window.'],['Put the splitter on the bench','Duplexer or triplexer: into the Accessory slot.'],['Connect the feed line','Antenna FEED socket → splitter ANT socket.'],
+    ['Connect the VHF/UHF radio','TM-V71A antenna socket → the splitter socket that passes 2 m and 70 cm.'],['Connect the HF radio','IC-7300 antenna socket → the splitter HF socket (LOW).'],['Transmit with the IC-7300','On an HF band (20 m), PTT.'],['Transmit on 2 m with the TM-V71A','Pick 2 m in the band chips, then PTT.'],['Transmit on 70 cm with the TM-V71A','Pick 70 cm in the band chips, then PTT.']],
+   win:o=>`One antenna, two radios! ${o.m}: the ${o.a} carries HF and the ${o.b} carries 2 m and 70 cm to the same antenna, and each signal is split off inside the box. A triplexer would have cut either 2 m or 70 cm from the dual-band radio's single socket: the duplexer is the right tool here.`},
+"""
+s=open(J).read()
+a="  m3:{name:'Anten',lv:";assert s.count(a)==1
+s=s.replace(a,tr+a)
+a="  m3:{name:'Antenna',lv:";assert s.count(a)==1
+s=s.replace(a,en+a);open(J,'w').write(s)
+# messages
+sub(J,"swrBad:'{m}: SWR {s}. {a}, {b} bandına","mxNoAnt:'{r} yayında, ama bölücünün ANT soketinden antene yol yok. Besleme kablosunu antenin FEED soketinden bölücünün ANT soketine tak.',mxNoPort:'{r} bölücüye bağlı değil. Telsizin anten soketinden bölücünün bir soketine kısa koaks tak.',mxBlock:'{r} {b} bandında ({f} MHz) {p} soketine bağlı, ama {m} bu soketten yalnız {lo}–{hi} MHz geçirir: yayın bölücüde takılır, güç geri döner. {tip}',tip2:'Bu bandı geçiren soketi bul.',tip3:'İki bantlı telsizin tek anten soketi var: iki bandı da aynı soketten geçiren bölücü gerekir.',mxHot:'{r} {p} soketine fazla güç veriyor: kapı başına {w} W sınırı var.',mxOk:'{r} {b} bandında yayında: {m} {p} soketinden geçirdi, kayıp {il} dB, SWR {s}.',swrBad:'{m}: SWR {s}. {a}, {b} bandına")
+sub(J,"swrBad:'{m}: SWR {s}. The {a} does not suit","mxNoAnt:'The {r} is on air, but there is no path from the splitter ANT socket to the antenna. Run the feed line from the antenna FEED socket to the splitter ANT socket.',mxNoPort:'The {r} is not connected to the splitter. Run a short coax from the radio antenna socket to a splitter socket.',mxBlock:'The {r} is on {b} ({f} MHz) and plugged into {p}, but the {m} passes only {lo}–{hi} MHz there: the signal stops in the splitter and the power comes back. {tip}',tip2:'Find the socket that passes this band.',tip3:'A dual-band radio has one antenna socket: it needs a splitter that passes both bands through the same socket.',mxHot:'The {r} puts too much power into {p}: the limit is {w} W per port.',mxOk:'The {r} is on air on {b}: the {m} passed it through {p}, loss {il} dB, SWR {s}.',swrBad:'{m}: SWR {s}. The {a} does not suit")

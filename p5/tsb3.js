@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const html=fs.readFileSync('../qsoready/qso-ready.html','utf8');
+for(const [W,dark,lang] of [[1240,false,'tr'],[390,true,'en']]){const p=await b.newPage({viewport:{width:W,height:900},colorScheme:dark?'dark':'light'});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('http://qso.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body>'+html+'</body></html>'}));
+await p.goto('http://qso.test/');if(lang==='en')await p.click('#lang button[data-l="en"]');await p.$eval('#mbar button[data-m="sb"]',b=>b.click());await p.waitForTimeout(200);
+const tap=async s=>{await p.locator(s).first().scrollIntoViewIfNeeded();await p.locator(s).first().click();await p.waitForTimeout(60)};
+const r={lgp:await p.evaluate(()=>!document.getElementById('lgp').hidden)};
+await tap('[data-lga="q:wsjtx"]');r.q0=await p.evaluate(()=>document.getElementById('msg').textContent.slice(0,60));
+await tap('input[data-lg="src:wsjtx:hrd"]');await tap('[data-lga="q:wsjtx"]');r.q1=await p.evaluate(()=>document.getElementById('msg').textContent.slice(0,60));
+r.won=await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('qsor-p4')).won));
+await p.$eval('#mbar button[data-m="m4"]',b=>b.click());r.lgpM4=await p.evaluate(()=>!document.getElementById('lgp').hidden);
+console.log(lang,JSON.stringify(r),'errs',errs,'sw',await p.evaluate(()=>document.documentElement.scrollWidth));await p.close()}await b.close()})();

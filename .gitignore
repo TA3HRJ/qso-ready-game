@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/qsoready/
+!/shackvault/
+!/p4/
+!/p5/
+!/AUDIT/
+*.png
+node_modules/
+!p6/
+p6/*.png
+!/docs/
+!/.github/
+!/LICENSE
+!/README.md
+!/CONTRIBUTING.md

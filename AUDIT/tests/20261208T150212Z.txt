@@ -1,0 +1,36 @@
+# 20261208T150212Z  
+## build
+qso-ready.html 406886 bytes; 69 records; 45 connectors; schema 2.2
+## sha256 qso-ready.html
+926e0d4f9d91b1ec703ea6b60637b4444769e050e73415d62bbb60fe45abe817  ./qsoready/qso-ready.html
+## chk (metin taraması)
+tr m1 ok
+tr m2 ok
+tr m3 ok
+tr m4 ok
+tr m5 ok
+tr m6 ok
+tr m7 ok
+tr m8 ok
+tr m9 ok
+tr m10 ok
+tr m11 ok
+tr m12 ok
+tr sb ok
+tr gun ok
+en m1 ok
+en m2 ok
+en m3 ok
+en m4 ok
+en m5 ok
+en m6 ok
+en m7 ok
+en m8 ok
+en m9 ok
+en m10 ok
+en m11 ok
+en m12 ok
+en sb ok
+en gun ok
+## p4/t.js (M1-M3)
+d m1 win         ["İlk ışık! FT-891 açıldı, kaynak 2 A gösteriyor. QSO Ready panelinde Güç lambası yandı. Sıradaki görevde masaya ikinci telsiz geliyor.","dddddd"]

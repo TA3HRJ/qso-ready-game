@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const html=fs.readFileSync('../qsoready/qso-ready.html','utf8');
+for(const [W,dark,lang] of [[1240,false,'tr'],[390,true,'en']]){const p=await b.newPage({viewport:{width:W,height:900},colorScheme:dark?'dark':'light'});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('http://qso.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body>'+html+'</body></html>'}));
+await p.goto('http://qso.test/');if(lang==='en')await p.click('#lang button[data-l="en"]');await p.$eval('#mbar button[data-m="sb"]',b=>b.click());await p.waitForTimeout(200);
+const info=await p.evaluate(()=>({items:document.querySelectorAll('#drawer .item').length,steps:document.querySelectorAll('#tasks li').length,won:JSON.parse(localStorage.getItem('qsor-p4')).save?JSON.stringify(Object.keys(JSON.parse(localStorage.getItem('qsor-p4')).won)):null,pcp:document.getElementById('pcp').hidden,bar:[...document.querySelectorAll('#mbar button')].map(b=>b.textContent).join(' | ')}));
+console.log(lang,JSON.stringify(info));
+await p.locator('[data-drag="item:ic705"]').first().click();await p.locator('[data-tgt="slot:r1"]').first().click();await p.waitForTimeout(100);
+console.log(' placed',await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('qsor-p4')).save.sb.place)),'won',await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('qsor-p4')).save.sb.won)),'msg',await p.evaluate(()=>document.getElementById('msg').textContent.slice(0,80)));
+console.log(' errs',errs,'sw',await p.evaluate(()=>document.documentElement.scrollWidth));await p.screenshot({path:'sb_'+lang+'.png'});await p.close()}await b.close()})();

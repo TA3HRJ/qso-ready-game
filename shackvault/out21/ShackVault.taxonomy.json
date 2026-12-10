@@ -1,0 +1,1113 @@
+{
+  "schema_version": "2.1",
+  "ordering": "Items in ShackVault.json are sorted by category order, then brand, then model.",
+  "types": [
+    {
+      "order": 1,
+      "code": "transceiver",
+      "en": "Transceiver",
+      "tr": "Telsiz (Verici-Alıcı)"
+    },
+    {
+      "order": 2,
+      "code": "data_modem",
+      "en": "Data Modem / APRS Tracker",
+      "tr": "Veri Modemi / APRS Tracker"
+    },
+    {
+      "order": 3,
+      "code": "antenna",
+      "en": "Antenna",
+      "tr": "Anten"
+    },
+    {
+      "order": 4,
+      "code": "power_supply",
+      "en": "Power Supply",
+      "tr": "Güç Kaynağı"
+    },
+    {
+      "order": 5,
+      "code": "rotator",
+      "en": "Rotator",
+      "tr": "Rotatör"
+    },
+    {
+      "order": 6,
+      "code": "tuner",
+      "en": "Antenna Tuner",
+      "tr": "Anten Tuner'ı"
+    },
+    {
+      "order": 7,
+      "code": "meter",
+      "en": "SWR / Power Meter",
+      "tr": "SWR / Güç Metresi"
+    },
+    {
+      "order": 8,
+      "code": "multiplexer",
+      "en": "Diplexer / Triplexer",
+      "tr": "Diplexer / Triplexer"
+    },
+    {
+      "order": 9,
+      "code": "interface",
+      "en": "Radio Interface (audio / CAT)",
+      "tr": "Telsiz Arayüzü (ses / CAT)"
+    },
+    {
+      "order": 10,
+      "code": "amplifier",
+      "en": "RF Amplifier",
+      "tr": "RF Amplifikatör"
+    },
+    {
+      "order": 11,
+      "code": "switch",
+      "en": "Coax Switch",
+      "tr": "Koaksiyel Anahtar"
+    },
+    {
+      "order": 12,
+      "code": "cable",
+      "en": "Cable",
+      "tr": "Kablo"
+    },
+    {
+      "order": 13,
+      "code": "adapter",
+      "en": "Adapter",
+      "tr": "Adaptör"
+    }
+  ],
+  "categories": [
+    {
+      "order": 1,
+      "code": "TRX-HF-BASE",
+      "type": "transceiver",
+      "en": "HF/50 MHz Base Transceiver",
+      "tr": "HF/50 MHz Sabit Telsiz"
+    },
+    {
+      "order": 2,
+      "code": "TRX-HF-MOBILE",
+      "type": "transceiver",
+      "en": "HF-and-Above Mobile Transceiver",
+      "tr": "HF ve Üzeri Mobil Telsiz"
+    },
+    {
+      "order": 3,
+      "code": "TRX-HF-PORTABLE",
+      "type": "transceiver",
+      "en": "HF-and-Above Portable Transceiver",
+      "tr": "HF ve Üzeri Portatif Telsiz"
+    },
+    {
+      "order": 4,
+      "code": "TRX-MB-BASE",
+      "type": "transceiver",
+      "en": "Multiband All-Mode Base (HF/VHF/UHF or VHF/UHF)",
+      "tr": "Çok Bantlı Tüm Modlu Sabit Telsiz (HF/VHF/UHF veya VHF/UHF)"
+    },
+    {
+      "order": 5,
+      "code": "TRX-VUS-MOBILE",
+      "type": "transceiver",
+      "en": "VHF/UHF Mobile Transceiver (single or multi band)",
+      "tr": "VHF/UHF Mobil Telsiz (tek veya çok bantlı)"
+    },
+    {
+      "order": 6,
+      "code": "TRX-VUS-HANDHELD",
+      "type": "transceiver",
+      "en": "VHF/UHF Handheld Transceiver (single or multi band)",
+      "tr": "VHF/UHF El Telsizi (tek veya çok bantlı)"
+    },
+    {
+      "order": 7,
+      "code": "DAT-TNC",
+      "type": "data_modem",
+      "en": "KISS TNC / Packet Modem",
+      "tr": "KISS TNC / Paket Modem"
+    },
+    {
+      "order": 8,
+      "code": "DAT-APRS",
+      "type": "data_modem",
+      "en": "APRS Tracker / Digipeater",
+      "tr": "APRS Tracker / Digipeater"
+    },
+    {
+      "order": 9,
+      "code": "ANT-BASE-VUS",
+      "type": "antenna",
+      "en": "VHF/UHF Base Antenna",
+      "tr": "VHF/UHF Baz Anteni"
+    },
+    {
+      "order": 10,
+      "code": "ANT-HH-VUS",
+      "type": "antenna",
+      "en": "VHF/UHF Handheld Antenna",
+      "tr": "VHF/UHF El Telsizi Anteni"
+    },
+    {
+      "order": 11,
+      "code": "ANT-HF-VERT",
+      "type": "antenna",
+      "en": "HF Vertical Antenna",
+      "tr": "HF Dikey Anten"
+    },
+    {
+      "order": 12,
+      "code": "ANT-PORT-YAGI",
+      "type": "antenna",
+      "en": "Portable Yagi Antenna",
+      "tr": "Portatif Yagi Anten"
+    },
+    {
+      "order": 13,
+      "code": "PSU-SWITCHING",
+      "type": "power_supply",
+      "en": "Switching Power Supply",
+      "tr": "Anahtarlamalı Güç Kaynağı"
+    },
+    {
+      "order": 14,
+      "code": "PSU-LINEAR",
+      "type": "power_supply",
+      "en": "Linear Power Supply",
+      "tr": "Lineer Güç Kaynağı"
+    },
+    {
+      "order": 15,
+      "code": "ROT-LIGHT",
+      "type": "rotator",
+      "en": "Light/Medium-Duty Azimuth Rotator",
+      "tr": "Hafif/Orta Yük Azimuth Rotatör"
+    },
+    {
+      "order": 16,
+      "code": "ROT-SAT",
+      "type": "rotator",
+      "en": "Satellite/EME Az-El Rotator",
+      "tr": "Uydu/EME Azimuth-Elevation Rotatör"
+    },
+    {
+      "order": 17,
+      "code": "ROT-HEAVY",
+      "type": "rotator",
+      "en": "Heavy-Duty Azimuth Rotator",
+      "tr": "Ağır Yük Azimuth Rotatör"
+    },
+    {
+      "order": 18,
+      "code": "TUN-AUTO-EXT",
+      "type": "tuner",
+      "en": "External Automatic Tuner",
+      "tr": "Harici Otomatik Tuner"
+    },
+    {
+      "order": 19,
+      "code": "TUN-MANUAL",
+      "type": "tuner",
+      "en": "Manual Tuner",
+      "tr": "Manuel Tuner"
+    },
+    {
+      "order": 20,
+      "code": "MTR-SWR",
+      "type": "meter",
+      "en": "SWR / Power Meter",
+      "tr": "SWR / Güç Metresi"
+    },
+    {
+      "order": 21,
+      "code": "MUX-DIPLEXER",
+      "type": "multiplexer",
+      "en": "Diplexer",
+      "tr": "Diplexer"
+    },
+    {
+      "order": 22,
+      "code": "MUX-TRIPLEXER",
+      "type": "multiplexer",
+      "en": "Triplexer",
+      "tr": "Triplexer"
+    },
+    {
+      "order": 23,
+      "code": "IFC-AUDIO-CAT",
+      "type": "interface",
+      "en": "Audio / CAT Interface",
+      "tr": "Ses / CAT Arayüzü"
+    },
+    {
+      "order": 24,
+      "code": "AMP-HF",
+      "type": "amplifier",
+      "en": "HF Amplifier",
+      "tr": "HF Amplifikatör"
+    },
+    {
+      "order": 25,
+      "code": "AMP-VUS",
+      "type": "amplifier",
+      "en": "VHF/UHF Amplifier",
+      "tr": "VHF/UHF Amplifikatör"
+    },
+    {
+      "order": 26,
+      "code": "SW-COAX",
+      "type": "switch",
+      "en": "Coax Antenna Switch",
+      "tr": "Koaksiyel Anten Anahtarı"
+    },
+    {
+      "order": 27,
+      "code": "CBL-COAX",
+      "type": "cable",
+      "en": "Coaxial Cable",
+      "tr": "Koaksiyel Kablo"
+    },
+    {
+      "order": 28,
+      "code": "CBL-DC",
+      "type": "cable",
+      "en": "DC Power Cable",
+      "tr": "DC Güç Kablosu"
+    },
+    {
+      "order": 29,
+      "code": "CBL-CTL",
+      "type": "cable",
+      "en": "Control / Data Cable",
+      "tr": "Kontrol / Veri Kablosu"
+    },
+    {
+      "order": 30,
+      "code": "ADP-RF",
+      "type": "adapter",
+      "en": "RF Adapter",
+      "tr": "RF Adaptör"
+    }
+  ],
+  "enums": {
+    "status": {
+      "active": "Aktif",
+      "discontinued": "Üretimden Kalktı",
+      "announced": "Duyuruldu"
+    },
+    "segment": [
+      "amateur",
+      "professional"
+    ],
+    "form_factor": [
+      "base",
+      "mobile",
+      "portable",
+      "handheld"
+    ],
+    "data_confidence": {
+      "partial": "Some fields not verified from an official source",
+      "preliminary": "Announced model; specifications may change"
+    }
+  },
+  "features": {
+    "note": "Optional per-record 'features' object; keys are omitted when unknown (never null). 'features_verified' lists the keys whose value was confirmed against the manufacturer's official page text. Keys not listed there come from model knowledge and are unverified.",
+    "keys": {
+      "architecture": "Receiver architecture",
+      "spectrum_scope": "Built-in spectrum scope/waterfall",
+      "atu_built_in": "Built-in antenna tuner",
+      "dual_receive": "Dual receive / dual watch",
+      "cross_band_repeat": "Cross-band repeat",
+      "gps_built_in": "Built-in GPS/GNSS",
+      "bluetooth": "Bluetooth (true or text if optional)",
+      "wifi": "Wi-Fi",
+      "usb": "USB port type",
+      "lan": "Ethernet port",
+      "hdmi_output": "HDMI display output",
+      "cw_decoder": "Built-in CW decoder",
+      "sd_card": "SD card slot",
+      "separate_rx_antenna_ports": "Separate RX antenna in/out ports",
+      "built_in_tnc": "Built-in packet TNC",
+      "ip_rating": "Ingress protection rating",
+      "display": "Display type",
+      "fm_broadcast_rx": "FM broadcast reception",
+      "public_address": "Public-address function"
+    }
+  },
+  "images": "links.image_url is an image URL; links.image_source is 'manufacturer' (official site) or 'rigpix.com' (third-party image archive, see image_source_page). URLs returned HTTP 200 image content when checked; hotlinking may be restricted by the host.",
+  "connectors": {
+    "note": "Gender follows the centre contact: male = pin, female = socket. 'conn' in a record's ports is the connector ON THAT DEVICE; a cable or antenna that fits carries the 'mates' code.",
+    "items": [
+      {
+        "code": "uhf-f",
+        "family": "UHF",
+        "gender": "female",
+        "mates": "uhf-m",
+        "en": "SO-239 (UHF female)",
+        "tr": "SO-239 (UHF dişi)",
+        "shape": "hex",
+        "signal": "rf"
+      },
+      {
+        "code": "uhf-m",
+        "family": "UHF",
+        "gender": "male",
+        "mates": "uhf-f",
+        "en": "PL-259 (UHF male)",
+        "tr": "PL-259 (UHF erkek)",
+        "shape": "hex",
+        "signal": "rf"
+      },
+      {
+        "code": "bnc-f",
+        "family": "BNC",
+        "gender": "female",
+        "mates": "bnc-m",
+        "en": "BNC female",
+        "tr": "BNC dişi",
+        "shape": "bayonet",
+        "signal": "rf"
+      },
+      {
+        "code": "bnc-m",
+        "family": "BNC",
+        "gender": "male",
+        "mates": "bnc-f",
+        "en": "BNC male",
+        "tr": "BNC erkek",
+        "shape": "bayonet",
+        "signal": "rf"
+      },
+      {
+        "code": "n-f",
+        "family": "N",
+        "gender": "female",
+        "mates": "n-m",
+        "en": "N female",
+        "tr": "N dişi",
+        "shape": "threaded-slim",
+        "signal": "rf"
+      },
+      {
+        "code": "n-m",
+        "family": "N",
+        "gender": "male",
+        "mates": "n-f",
+        "en": "N male",
+        "tr": "N erkek",
+        "shape": "threaded-slim",
+        "signal": "rf"
+      },
+      {
+        "code": "sma-f",
+        "family": "SMA",
+        "gender": "female",
+        "mates": "sma-m",
+        "en": "SMA female",
+        "tr": "SMA dişi",
+        "shape": "sma",
+        "signal": "rf"
+      },
+      {
+        "code": "sma-m",
+        "family": "SMA",
+        "gender": "male",
+        "mates": "sma-f",
+        "en": "SMA male",
+        "tr": "SMA erkek",
+        "shape": "sma",
+        "signal": "rf"
+      },
+      {
+        "code": "moto-sma-m",
+        "family": "Motorola SMA",
+        "gender": "male",
+        "mates": "moto-sma-f",
+        "en": "Motorola SMA male (pin in centre)",
+        "tr": "Motorola SMA erkek (ortada pin)",
+        "shape": "sma",
+        "signal": "rf"
+      },
+      {
+        "code": "moto-sma-f",
+        "family": "Motorola SMA",
+        "gender": "female",
+        "mates": "moto-sma-m",
+        "en": "Motorola SMA female",
+        "tr": "Motorola SMA dişi",
+        "shape": "sma",
+        "signal": "rf"
+      },
+      {
+        "code": "moto-mx-m",
+        "family": "Motorola MX",
+        "gender": "male",
+        "mates": "moto-mx-f",
+        "en": "Motorola MX threaded (radio side)",
+        "tr": "Motorola MX dişli (telsiz tarafı)",
+        "shape": "threaded-slim",
+        "signal": "rf"
+      },
+      {
+        "code": "moto-mx-f",
+        "family": "Motorola MX",
+        "gender": "female",
+        "mates": "moto-mx-m",
+        "en": "Motorola MX female",
+        "tr": "Motorola MX dişi",
+        "shape": "threaded-slim",
+        "signal": "rf"
+      },
+      {
+        "code": "rca-f",
+        "family": "RCA",
+        "gender": "female",
+        "mates": "rca-m",
+        "en": "RCA female",
+        "tr": "RCA dişi",
+        "shape": "round",
+        "signal": "rf"
+      },
+      {
+        "code": "rca-m",
+        "family": "RCA",
+        "gender": "male",
+        "mates": "rca-f",
+        "en": "RCA male",
+        "tr": "RCA erkek",
+        "shape": "round",
+        "signal": "rf"
+      },
+      {
+        "code": "dc-pp",
+        "family": "Powerpole",
+        "gender": "genderless",
+        "mates": "dc-pp",
+        "en": "Anderson Powerpole",
+        "tr": "Anderson Powerpole",
+        "shape": "square-2",
+        "signal": "dc"
+      },
+      {
+        "code": "dc-2pin",
+        "family": "DC 2-pin",
+        "gender": "female",
+        "mates": "dc-2pin-m",
+        "en": "2-pin DC socket (radio side)",
+        "tr": "2 pinli DC soket (telsiz tarafı)",
+        "shape": "square-2",
+        "signal": "dc"
+      },
+      {
+        "code": "dc-2pin-m",
+        "family": "DC 2-pin",
+        "gender": "male",
+        "mates": "dc-2pin",
+        "en": "2-pin DC plug",
+        "tr": "2 pinli DC fiş",
+        "shape": "square-2",
+        "signal": "dc"
+      },
+      {
+        "code": "dc-4pin",
+        "family": "DC 4-pin",
+        "gender": "female",
+        "mates": "dc-4pin-m",
+        "en": "4-pin DC socket (radio side)",
+        "tr": "4 pinli DC soket (telsiz tarafı)",
+        "shape": "square-4",
+        "signal": "dc"
+      },
+      {
+        "code": "dc-4pin-m",
+        "family": "DC 4-pin",
+        "gender": "male",
+        "mates": "dc-4pin",
+        "en": "4-pin DC plug",
+        "tr": "4 pinli DC fiş",
+        "shape": "square-4",
+        "signal": "dc"
+      },
+      {
+        "code": "dc-barrel",
+        "family": "DC barrel",
+        "gender": "female",
+        "mates": "dc-barrel-m",
+        "en": "DC barrel socket",
+        "tr": "DC jak soket",
+        "shape": "round",
+        "signal": "dc"
+      },
+      {
+        "code": "dc-barrel-m",
+        "family": "DC barrel",
+        "gender": "male",
+        "mates": "dc-barrel",
+        "en": "DC barrel plug",
+        "tr": "DC jak fiş",
+        "shape": "round",
+        "signal": "dc"
+      },
+      {
+        "code": "dc-term",
+        "family": "Terminal",
+        "gender": "genderless",
+        "mates": "dc-term",
+        "en": "Screw / binding-post terminal",
+        "tr": "Vidalı / bağlama terminali",
+        "shape": "post",
+        "signal": "dc"
+      },
+      {
+        "code": "usb-b",
+        "family": "USB",
+        "gender": "female",
+        "mates": "usb-b-m",
+        "en": "USB-B socket",
+        "tr": "USB-B soket",
+        "shape": "rect",
+        "signal": "usb"
+      },
+      {
+        "code": "usb-c",
+        "family": "USB",
+        "gender": "female",
+        "mates": "usb-c-m",
+        "en": "USB-C socket",
+        "tr": "USB-C soket",
+        "shape": "rect",
+        "signal": "usb"
+      },
+      {
+        "code": "usb-micro",
+        "family": "USB",
+        "gender": "female",
+        "mates": "usb-micro-m",
+        "en": "Micro-USB socket",
+        "tr": "Micro-USB soket",
+        "shape": "rect",
+        "signal": "usb"
+      },
+      {
+        "code": "mdin6",
+        "family": "Mini-DIN",
+        "gender": "female",
+        "mates": "mdin6-m",
+        "en": "6-pin mini-DIN socket",
+        "tr": "6 pinli mini-DIN soket",
+        "shape": "round-pins",
+        "signal": "aud"
+      },
+      {
+        "code": "mdin8",
+        "family": "Mini-DIN",
+        "gender": "female",
+        "mates": "mdin8-m",
+        "en": "8-pin mini-DIN socket",
+        "tr": "8 pinli mini-DIN soket",
+        "shape": "round-pins",
+        "signal": "cat"
+      },
+      {
+        "code": "din13",
+        "family": "DIN",
+        "gender": "female",
+        "mates": "din13-m",
+        "en": "13-pin DIN socket",
+        "tr": "13 pinli DIN soket",
+        "shape": "round-pins",
+        "signal": "aud"
+      },
+      {
+        "code": "rj45",
+        "family": "Modular",
+        "gender": "female",
+        "mates": "rj45-m",
+        "en": "8-pin modular (RJ45) socket",
+        "tr": "8 pinli modüler (RJ45) soket",
+        "shape": "rect",
+        "signal": "aud"
+      },
+      {
+        "code": "db15",
+        "family": "D-sub",
+        "gender": "female",
+        "mates": "db15-m",
+        "en": "DB-15 socket",
+        "tr": "DB-15 soket",
+        "shape": "trapezoid",
+        "signal": "aud"
+      },
+      {
+        "code": "jack35",
+        "family": "Jack",
+        "gender": "female",
+        "mates": "jack35-m",
+        "en": "3.5 mm jack socket",
+        "tr": "3,5 mm jak soket",
+        "shape": "round",
+        "signal": "aud"
+      },
+      {
+        "code": "jack25",
+        "family": "Jack",
+        "gender": "female",
+        "mates": "jack25-m",
+        "en": "2.5 mm jack socket",
+        "tr": "2,5 mm jak soket",
+        "shape": "round",
+        "signal": "aud"
+      },
+      {
+        "code": "ctl-tuner",
+        "family": "Tuner control",
+        "gender": "female",
+        "mates": "ctl-tuner-m",
+        "en": "Tuner control socket",
+        "tr": "Tuner kontrol soketi",
+        "shape": "round-pins",
+        "signal": "ctl"
+      },
+      {
+        "code": "rj45-lan",
+        "family": "Ethernet",
+        "gender": "female",
+        "mates": "rj45-lan-m",
+        "en": "Ethernet (RJ45) socket",
+        "tr": "Ethernet (RJ45) soket",
+        "shape": "rect",
+        "signal": "net"
+      },
+      {
+        "code": "dc-oem",
+        "family": "DC (maker-specific)",
+        "gender": "female",
+        "mates": "dc-oem-m",
+        "en": "Maker-specific DC socket (use the supplied cable)",
+        "tr": "Üreticiye özel DC soket (kutudan çıkan kablo)",
+        "shape": "square-2",
+        "signal": "dc"
+      },
+      {
+        "code": "dc-oem-m",
+        "family": "DC (maker-specific)",
+        "gender": "male",
+        "mates": "dc-oem",
+        "en": "Maker-specific DC plug",
+        "tr": "Üreticiye özel DC fiş",
+        "shape": "square-2",
+        "signal": "dc"
+      },
+      {
+        "code": "moto-acc16",
+        "family": "Motorola accessory",
+        "gender": "female",
+        "mates": "moto-acc16-m",
+        "en": "Motorola 16-pin rear accessory connector",
+        "tr": "Motorola 16 pinli arka aksesuar soketi",
+        "shape": "trapezoid",
+        "signal": "aud"
+      },
+      {
+        "code": "wlan",
+        "family": "Wireless",
+        "gender": "genderless",
+        "mates": "wlan",
+        "en": "Wi-Fi (wireless)",
+        "tr": "Wi-Fi (kablosuz)",
+        "shape": "wave",
+        "signal": "net"
+      },
+      {
+        "code": "bt",
+        "family": "Wireless",
+        "gender": "genderless",
+        "mates": "bt",
+        "en": "Bluetooth (wireless)",
+        "tr": "Bluetooth (kablosuz)",
+        "shape": "wave",
+        "signal": "aud"
+      },
+      {
+        "code": "mdin6-m",
+        "family": "Mini-DIN",
+        "gender": "male",
+        "mates": "mdin6",
+        "en": "6-pin mini-DIN plug",
+        "tr": "6 pinli mini-DIN fiş",
+        "shape": "round-pins",
+        "signal": "aud"
+      },
+      {
+        "code": "mdin8-m",
+        "family": "Mini-DIN",
+        "gender": "male",
+        "mates": "mdin8",
+        "en": "8-pin mini-DIN plug",
+        "tr": "8 pinli mini-DIN fiş",
+        "shape": "round-pins",
+        "signal": "ctl"
+      },
+      {
+        "code": "jack35-m",
+        "family": "Jack",
+        "gender": "male",
+        "mates": "jack35",
+        "en": "3.5 mm jack plug",
+        "tr": "3,5 mm jak fiş",
+        "shape": "round",
+        "signal": "aud"
+      },
+      {
+        "code": "jack25-m",
+        "family": "Jack",
+        "gender": "male",
+        "mates": "jack25",
+        "en": "2.5 mm jack plug",
+        "tr": "2,5 mm jak fiş",
+        "shape": "round",
+        "signal": "aud"
+      },
+      {
+        "code": "ctl-tuner-m",
+        "family": "Tuner control",
+        "gender": "male",
+        "mates": "ctl-tuner",
+        "en": "Tuner control plug",
+        "tr": "Tuner kontrol fişi",
+        "shape": "round-pins",
+        "signal": "ctl"
+      },
+      {
+        "code": "usb-b-m",
+        "family": "USB",
+        "gender": "male",
+        "mates": "usb-b",
+        "en": "USB-B plug",
+        "tr": "USB-B fiş",
+        "shape": "rect",
+        "signal": "usb"
+      },
+      {
+        "code": "usb-c-m",
+        "family": "USB",
+        "gender": "male",
+        "mates": "usb-c",
+        "en": "USB-C plug",
+        "tr": "USB-C fiş",
+        "shape": "rect",
+        "signal": "usb"
+      },
+      {
+        "code": "usb-a-m",
+        "family": "USB",
+        "gender": "male",
+        "mates": "usb-a",
+        "en": "USB-A plug",
+        "tr": "USB-A fiş",
+        "shape": "rect",
+        "signal": "usb"
+      },
+      {
+        "code": "usb-a",
+        "family": "USB",
+        "gender": "female",
+        "mates": "usb-a-m",
+        "en": "USB-A socket (computer, charger)",
+        "tr": "USB-A soket (bilgisayar, şarj aleti)",
+        "shape": "rect",
+        "signal": "usb"
+      },
+      {
+        "code": "usb-micro-m",
+        "family": "USB",
+        "gender": "male",
+        "mates": "usb-micro",
+        "en": "Micro-USB plug",
+        "tr": "Micro-USB fiş",
+        "shape": "rect",
+        "signal": "usb"
+      },
+      {
+        "code": "wire-post",
+        "family": "Terminal",
+        "gender": "genderless",
+        "mates": "wire-post",
+        "en": "Binding post / wire terminal",
+        "tr": "Bağlantı vidası / tel terminali",
+        "shape": "post",
+        "signal": "rf"
+      },
+      {
+        "code": "gnd-post",
+        "family": "Terminal",
+        "gender": "genderless",
+        "mates": "gnd-post",
+        "en": "Ground terminal",
+        "tr": "Topraklama terminali",
+        "shape": "post",
+        "signal": "dc"
+      },
+      {
+        "code": "din13-m",
+        "family": "DIN",
+        "gender": "male",
+        "mates": "din13",
+        "en": "13-pin DIN plug",
+        "tr": "13 pinli DIN fiş",
+        "shape": "round-pins",
+        "signal": "aud"
+      },
+      {
+        "code": "rj45-m",
+        "family": "Modular",
+        "gender": "male",
+        "mates": "rj45",
+        "en": "8-pin modular (RJ45) plug",
+        "tr": "8 pinli modüler (RJ45) fiş",
+        "shape": "rect",
+        "signal": "aud"
+      },
+      {
+        "code": "db15-m",
+        "family": "D-sub",
+        "gender": "male",
+        "mates": "db15",
+        "en": "DB-15 plug",
+        "tr": "DB-15 fiş",
+        "shape": "trapezoid",
+        "signal": "aud"
+      },
+      {
+        "code": "rj45-lan-m",
+        "family": "Ethernet",
+        "gender": "male",
+        "mates": "rj45-lan",
+        "en": "Ethernet (RJ45) plug",
+        "tr": "Ethernet (RJ45) fiş",
+        "shape": "rect",
+        "signal": "net"
+      },
+      {
+        "code": "moto-acc16-m",
+        "family": "Motorola accessory",
+        "gender": "male",
+        "mates": "moto-acc16",
+        "en": "Motorola 16-pin rear accessory plug",
+        "tr": "Motorola 16 pinli arka aksesuar fişi",
+        "shape": "trapezoid",
+        "signal": "aud"
+      }
+    ]
+  },
+  "bands": {
+    "note": "IARU Region 1 edges in MHz. National allocations differ; region notes mark bands that are not available everywhere. 'HF' is the 1.8-30 MHz group.",
+    "items": [
+      {
+        "code": "160m",
+        "lo": 1.81,
+        "hi": 2.0
+      },
+      {
+        "code": "80m",
+        "lo": 3.5,
+        "hi": 3.8
+      },
+      {
+        "code": "60m",
+        "lo": 5.3515,
+        "hi": 5.3665
+      },
+      {
+        "code": "40m",
+        "lo": 7.0,
+        "hi": 7.2
+      },
+      {
+        "code": "30m",
+        "lo": 10.1,
+        "hi": 10.15
+      },
+      {
+        "code": "20m",
+        "lo": 14.0,
+        "hi": 14.35
+      },
+      {
+        "code": "17m",
+        "lo": 18.068,
+        "hi": 18.168
+      },
+      {
+        "code": "15m",
+        "lo": 21.0,
+        "hi": 21.45
+      },
+      {
+        "code": "12m",
+        "lo": 24.89,
+        "hi": 24.99
+      },
+      {
+        "code": "10m",
+        "lo": 28.0,
+        "hi": 29.7
+      },
+      {
+        "code": "HF",
+        "lo": 1.8,
+        "hi": 30.0,
+        "group": true
+      },
+      {
+        "code": "6m",
+        "lo": 50.0,
+        "hi": 52.0,
+        "note": "Region 1 typical; some countries 50-54"
+      },
+      {
+        "code": "4m",
+        "lo": 70.0,
+        "hi": 70.5,
+        "note": "Some European countries only"
+      },
+      {
+        "code": "2m",
+        "lo": 144.0,
+        "hi": 146.0
+      },
+      {
+        "code": "1.25m",
+        "lo": 222.0,
+        "hi": 225.0,
+        "note": "Region 2 only"
+      },
+      {
+        "code": "70cm",
+        "lo": 430.0,
+        "hi": 440.0
+      },
+      {
+        "code": "23cm",
+        "lo": 1240.0,
+        "hi": 1300.0
+      },
+      {
+        "code": "GPS",
+        "lo": 1575.42,
+        "hi": 1575.42,
+        "note": "GPS L1 receive only"
+      }
+    ]
+  },
+  "signals": {
+    "rf": {
+      "en": "RF (coax)",
+      "tr": "RF (koaksiyel)"
+    },
+    "dc": {
+      "en": "DC power",
+      "tr": "DC güç"
+    },
+    "ctl": {
+      "en": "Tuner / accessory control",
+      "tr": "Tuner / aksesuar kontrolü"
+    },
+    "usb": {
+      "en": "USB",
+      "tr": "USB"
+    },
+    "aud": {
+      "en": "Audio / data",
+      "tr": "Ses / veri"
+    },
+    "cat": {
+      "en": "Radio control (CAT)",
+      "tr": "Telsiz kontrolü (CAT)"
+    },
+    "net": {
+      "en": "Network",
+      "tr": "Ağ"
+    },
+    "key": {
+      "en": "Morse key / keyer",
+      "tr": "Mors anahtarı / keyer"
+    }
+  },
+  "look_templates": {
+    "base-wide": {
+      "en": "Base, wide front",
+      "tr": "Sabit, geniş ön panel"
+    },
+    "base-square": {
+      "en": "Base, compact",
+      "tr": "Sabit, kompakt"
+    },
+    "mobile-flat": {
+      "en": "Mobile, flat body",
+      "tr": "Mobil, yassı gövde"
+    },
+    "mobile-detach": {
+      "en": "Mobile, detachable head",
+      "tr": "Mobil, ayrılabilir panel"
+    },
+    "portable-box": {
+      "en": "Portable box",
+      "tr": "Portatif kutu"
+    },
+    "handheld": {
+      "en": "Handheld",
+      "tr": "El telsizi"
+    },
+    "psu-box": {
+      "en": "Power supply box",
+      "tr": "Güç kaynağı kutusu"
+    },
+    "tuner-box": {
+      "en": "Tuner box",
+      "tr": "Tuner kutusu"
+    },
+    "meter-box": {
+      "en": "Meter box",
+      "tr": "Metre kutusu"
+    },
+    "mux-small": {
+      "en": "Small filter box",
+      "tr": "Küçük filtre kutusu"
+    },
+    "modem-small": {
+      "en": "Small modem",
+      "tr": "Küçük modem"
+    },
+    "antenna-vertical": {
+      "en": "Vertical antenna",
+      "tr": "Dikey anten"
+    },
+    "antenna-whip": {
+      "en": "Handheld whip",
+      "tr": "El telsizi anteni"
+    },
+    "antenna-yagi": {
+      "en": "Yagi",
+      "tr": "Yagi"
+    },
+    "rotator": {
+      "en": "Rotator",
+      "tr": "Rotatör"
+    }
+  },
+  "schema_2_1": {
+    "note": "Optional blocks added in 2.1. Every block or entry carries 'verified' (bool) and 'src' (where the value came from). Unknown values are omitted, never null.",
+    "ports": "Array. {id, label, conn (connectors.items.code), sig (signals), bands (band codes), face (front|rear|top|bottom|left|right|internal = wireless, no socket), pos [x,y] 0-1 on that face, max_w, verified, src, verify (open question)} Optional range_mhz [[lo,hi],...] for non-amateur ranges (professional radios, filters, meters).",
+    "power_in": "Object. {v_nom, v_min, v_max, tol_text, tx_a_max, rx_a, conn, battery {model, cells, v_nom, w_out}, standby_a, tune_a, estimates {...}, verified, src}",
+    "tx_power": "Array. {bands, w_max, levels [W...], cond, verified, src}. Parsed from tx_power_text, which is kept.",
+    "output": "Power supplies. {v_nom, v_adj [min,max], a_cont, a_peak, verified, src}",
+    "rf": "Antennas, tuners, meters, filters. {bands, range_mhz [[lo,hi]], max_w, max_w_cw, max_w_fm, gain_dbi {band: dBi}, impedance_ohm, insertion_loss_db, isolation_db, tune_w [min,max], verified, src}",
+    "look": "Drawing data. {dims_mm [w,h,d], weight_g, verified, src, layout {template, color, display {kind, size_in, rect [x,y,w,h] 0-1 of the front}, knobs [{role, pos [x,y], d}], keys, speaker, verified, src}}. dims/weight come from spec sheets; layout is drawn from manufacturer images and is approximate unless verified. layout.keyrows [{y, x0, x1, n}] rows of keys on the front (0-1); layout.rear_fins [x0, x1] heatsink span on the rear.",
+    "cable": "Cables and adapters. {kind (coax|control|audio|usb|dc|adapter), ends [conn, conn], len_m, od_mm, loss_db_100m [[MHz, dB]], verified, src}. A cable type without len_m is a type, not a specific cut."
+  }
+}

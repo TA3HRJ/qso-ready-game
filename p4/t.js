@@ -1,0 +1,68 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const html=fs.readFileSync('../qsoready/qso-ready.html','utf8');
+const run=async(w,sch,tag,lang,flow)=>{const p=await b.newPage({viewport:{width:w,height:900},colorScheme:sch});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+ await p.setContent('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body>'+html+'</body></html>');await p.waitForTimeout(400);
+ if(lang)await p.click('#lang button[data-l="en"]');
+ const msg=async()=>p.evaluate(()=>[document.getElementById('msg').textContent.slice(0,150),[...document.querySelectorAll('#tasks li')].map(l=>l.className[0]||'-').join('')]);
+ const ctr=async sel=>{const bb=await p.locator(sel).first().boundingBox();if(!bb)throw new Error('no box '+sel);return [bb.x+bb.width/2,bb.y+bb.height/2]};
+ const mid=async s=>p.locator(s).first().evaluate(e=>e.scrollIntoView({block:'center'}));
+ const tap=async s=>{await mid(s);const [x,y]=await ctr(s);await p.mouse.click(x,y);await p.waitForTimeout(60)};
+ const dnd=async(a,bsel)=>{await mid(a);const [x1,y1]=await ctr(a);const [x2,y2]=await ctr(bsel);if(y2<0||y2>900){await tap(a);await tap(bsel);return}await p.mouse.move(x1,y1);await p.mouse.down();await p.mouse.move(x1+20,y1+20,{steps:3});await p.mouse.move(x2,y2,{steps:8});await p.mouse.up();await p.waitForTimeout(80)};
+ const hold=async(s,ms)=>{await mid(s);const [x,y]=await ctr(s);await p.mouse.move(x,y);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();await p.waitForTimeout(80)};
+ const view=async v=>tap(`button[data-v="${v}"]`);
+ const L=async(k)=>console.log(tag,k.padEnd(14),JSON.stringify(await msg()));
+ const shot=async n=>p.screenshot({path:tag+n+'.png',fullPage:true});
+ await flow({p,tap,dnd,hold,view,L,shot});
+ console.log(tag,'errs',errs,'sw',await p.evaluate(()=>document.documentElement.scrollWidth));await p.close()};
+
+// desktop: FT-891 + 25 A in mission 1
+await run(1240,'light','d',0,async({tap,dnd,hold,view,L,shot})=>{
+ await dnd('[data-drag="item:ic705"]','[data-tgt="slot:r2"]');await L('m1 r2 locked');
+ await dnd('[data-drag="item:psu25"]','[data-tgt="slot:pw"]');await dnd('[data-drag="item:ft891"]','[data-tgt="slot:r1"]');await L('m1 ft');
+ await dnd('[data-drag="end:cord"]','[data-tgt="sock:wall"]');
+ await tap('[data-drag="item:ppc"]');await dnd('[data-drag="end:ppc.0"]','[data-tgt="sock:ft891.dc"]');await L('m1 ppc');
+ await dnd('[data-drag="end:ppc.0"]','#drawerCard');await L('m1 ppc back');
+ await tap('[data-drag="item:ftdc"]');await dnd('[data-drag="end:ftdc.0"]','[data-tgt="sock:ft891.dc"]');await dnd('[data-drag="end:ftdc.1"]','[data-tgt="sock:psu25.pos"]');await dnd('[data-drag="end:ftdc.2"]','[data-tgt="sock:psu25.neg"]');await L('m1 wired');
+ await shot(1);
+ await tap('[data-act="psuSw"]');await view('front');await hold('[data-act="pwr:ft891"]',1200);await L('m1 win');
+ await tap('#next');await L('m2 start');
+ await dnd('[data-drag="item:ic705"]','[data-tgt="slot:r2"]');await tap('[data-drag="item:opc"]');
+ await dnd('[data-drag="end:opc.0"]','[data-tgt="sock:ic705.dc"]');await dnd('[data-drag="end:opc.1"]','[data-tgt="sock:psu25.pos"]');await dnd('[data-drag="end:opc.2"]','[data-tgt="sock:psu25.neg"]');await L('m2 wired');
+ await view('front');await tap('[data-act="pwr:ic705"]');await tap('[data-act="tx:ic705"]');await L('m2 tx ic');await tap('[data-act="tx:ft891"]');await L('m2 both');
+ await tap('#next');await L('m3 start');await shot(2);
+ await dnd('[data-drag="item:cpvu8"]','[data-tgt="slot:ant"]');await L('m3 ant');
+ await tap('[data-drag="item:jpp"]');await L('m3 jpp out');
+ await dnd('[data-drag="end:jpp.0"]','[data-tgt="sock:cpvu8.feed"]');await L('m3 short');
+ await tap('[data-drag="item:feed"]');await dnd('[data-drag="end:feed.0"]','[data-tgt="sock:cpvu8.feed"]');await L('m3 feed');
+ await dnd('[data-drag="item:sw102"]','[data-tgt="slot:acc"]');await view('sock');
+ await dnd('[data-drag="end:jpp.0"]','[data-tgt="sock:ft891.ant"]');await dnd('[data-drag="end:jpp.1"]','[data-tgt="sock:sw102.tx"]');await dnd('[data-drag="end:feed.1"]','[data-tgt="sock:sw102.ant"]');await L('m3 chain');
+ await hold('[data-act="pwr:sw102"]',2300);await L('m3 meter on');
+ await view('front');await tap('[data-act="tx:ft891"]');await L('m3 range');await shot(3);
+ await tap('[data-act="tx:ft891"]');await hold('[data-act="pwr:sw102"]',2300);await dnd('[data-drag="dev:sw102"]','#drawerCard');await L('m3 sw back');
+ await dnd('[data-drag="item:sw102hf"]','[data-tgt="slot:acc"]');
+ await dnd('[data-drag="end:jpp.1"]','[data-tgt="sock:sw102hf.ant"]');await dnd('[data-drag="end:feed.1"]','[data-tgt="sock:sw102hf.tx"]');await hold('[data-act="pwr:sw102hf"]',2300);
+ await tap('[data-act="tx:ft891"]');await L('m3 reversed');await tap('[data-act="tx:ft891"]');
+ await dnd('[data-drag="end:jpp.1"]','[data-tgt="tray"]');await dnd('[data-drag="end:feed.1"]','[data-tgt="sock:sw102hf.ant"]');await dnd('[data-drag="end:jpp.1"]','[data-tgt="sock:sw102hf.tx"]');
+ await tap('[data-act="tx:ft891"]');await L('m3 win');await shot(4);
+});
+// phone: IC-705 + 10 A in mission 1
+await run(390,'dark','m',1,async({tap,dnd,hold,view,L,shot})=>{
+ await dnd('[data-drag="item:psu10"]','[data-tgt="slot:pw"]');await tap('[data-drag="item:ic705"]');await tap('[data-tgt="slot:r1"]');await dnd('[data-drag="end:cord"]','[data-tgt="sock:wall"]');
+ await tap('[data-drag="item:opc"]');await dnd('[data-drag="end:opc.0"]','[data-tgt="sock:ic705.dc"]');await dnd('[data-drag="end:opc.1"]','[data-tgt="sock:psu10.pos"]');await dnd('[data-drag="end:opc.2"]','[data-tgt="sock:psu10.neg"]');
+ await tap('[data-act="psuSw"]');await view('front');await tap('[data-act="pwr:ic705"]');await L('m1 win');await shot(1);
+ await tap('#next');await dnd('[data-drag="item:ft891"]','[data-tgt="slot:r2"]');await tap('[data-drag="item:ftdc"]');
+ await dnd('[data-drag="end:ftdc.0"]','[data-tgt="sock:ft891.dc"]');await dnd('[data-drag="end:ftdc.1"]','[data-tgt="sock:psu10.pos"]');await dnd('[data-drag="end:ftdc.2"]','[data-tgt="sock:psu10.neg"]');
+ await view('front');await hold('[data-act="pwr:ft891"]',1200);await tap('[data-act="tx:ft891"]');await L('m2 trip');await shot(2);
+ await tap('[data-act="psuSw"]');await dnd('[data-drag="dev:psu10"]','#drawerCard');await dnd('[data-drag="item:psu25"]','[data-tgt="slot:pw"]');await dnd('[data-drag="end:cord"]','[data-tgt="sock:wall"]');await view('sock');
+ for(const [e,s] of [['opc.1','pos'],['opc.2','neg'],['ftdc.1','pos'],['ftdc.2','neg']])await dnd(`[data-drag="end:${e}"]`,`[data-tgt="sock:psu25.${s}"]`);
+ await tap('[data-act="psuSw"]');await view('front');await tap('[data-act="pwr:ic705"]');await hold('[data-act="pwr:ft891"]',1200);
+ await tap('[data-act="tx:ft891"]');await tap('[data-act="tx:ic705"]');await L('m2 win');
+ await tap('#next');await L('m3 start');
+ await view('front');await tap('[data-act="tx:ic705"]');await L('m3 noAnt');
+ await tap('[data-drag="item:cpvu8"]');await tap('[data-tgt="slot:ant"]');await tap('[data-drag="item:feed"]');await dnd('[data-drag="end:feed.0"]','[data-tgt="sock:cpvu8.feed"]');
+ await tap('[data-drag="item:sw102hf"]');await tap('[data-tgt="slot:acc"]');await tap('[data-drag="item:jbp"]');await L('m3 jbp');
+ await dnd('[data-drag="end:jbp.0"]','[data-tgt="sock:ic705.ant"]');await dnd('[data-drag="end:jbp.1"]','[data-tgt="sock:sw102hf.tx"]');await dnd('[data-drag="end:feed.1"]','[data-tgt="sock:sw102hf.ant"]');await L('m3 chain');
+ await shot(3);
+ await hold('[data-act="pwr:sw102hf"]',2300);await view('front');await tap('[data-act="tx:ic705"]');await L('m3 win');await shot(4);
+});
+await b.close()})();
