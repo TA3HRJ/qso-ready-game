@@ -3,7 +3,7 @@
 Amaç: daha hızlı/ucuz bir modelle yapılan işin, sonra daha güçlü bir modelle satır satır denetlenebilmesi.
 
 ## Kayıt yerleri
-- Depo: github.com/TA3HRJ/qso-ready-game (dal `main`). İzlenenler `.gitignore`'da: `qsoready/`, `shackvault/`, `p4/`–`p6/`, `AUDIT/`, `docs/`, README/LICENSE/CONTRIBUTING (PNG'ler hariç). 2026-12-10 öncesi geçmiş eski gizli `qso-ready` deposunda.
+- Depo: github.com/TA3HRJ/qso-ready-game (dal `main`). İzlenenler `.gitignore`'da: `qsoready/`, `shackvault/`, `p4/`–`p6/`, `AUDIT/`, `docs/`, README/LICENSE/CONTRIBUTING (PNG'ler hariç). 2026-12-10 öncesi geçmiş saklanmadı.
 - `AUDIT/LOG.md`: her iş adımı için bir kayıt (şablon aşağıda). En yeni kayıt en altta.
 - `AUDIT/tests/<UTC-zaman>.txt`: `AUDIT/test-all.sh "not"` çıktısı; yayınlanan dosyanın sha256'sı dahil.
 - `AUDIT/TASARIM-NOTLARI.md`: kullanıcının tasarım geri bildirimi ve esneklik kuralları.
