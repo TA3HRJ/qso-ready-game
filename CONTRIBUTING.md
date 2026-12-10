@@ -7,7 +7,7 @@ Thanks for helping with QSO Ready Game. By contributing you agree that your work
 1. Fork and clone the repository.
 2. Edit the sources in `qsoready/src/` (`head.html`, `head.js`, `tail.js`), never the generated `qso-ready.html`, `src/game.js` or `docs/index.html`.
 3. Build: `cat src/head.js src/tail.js > src/game.js && python3 build.py ../shackvault/out` (from `qsoready/`).
-4. Run `AUDIT/test-all.sh "short note"`. It must end with `hata yok` (no errors). It needs Node, Playwright with Chromium, and Python 3.
+4. Run `AUDIT/test-all.sh "short note"`. It must end with `hata yok` (no errors). It needs Node, Playwright with Chromium, and Python 3. Install Playwright from the repo root with `npm install && npx playwright install chromium`.
 5. Add a line to `AUDIT/LOG.md` for a user-visible change, including any limit you know about.
 6. Open a pull request. Keep it focused: one change per PR.
 

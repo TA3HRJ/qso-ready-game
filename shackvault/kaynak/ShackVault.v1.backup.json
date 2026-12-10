@@ -1,0 +1,2635 @@
+[
+  {
+    "id": "yaesu-ft-891",
+    "brand": "Yaesu",
+    "model": "FT-891",
+    "category": "Mobil HF",
+    "bands": ["HF", "6m"],
+    "tx_power": "100W",
+    "modes": ["SSB", "CW", "AM", "FM", "DATA"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 / Mini-DIN 8-pin / CAT USB",
+    "hamlib": { "model_id": 1036, "cat_protocol": "Yaesu New CAT", "default_baud": 38400, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ft891",
+      "memory_channels": 99,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://static.dxengineering.com/global/images/instructions/ysu-ft-891_it.pdf"
+  },
+  {
+    "id": "yaesu-ft-857d",
+    "brand": "Yaesu",
+    "model": "FT-857D",
+    "category": "Mobil HF",
+    "bands": ["HF", "6m", "2m", "70cm"],
+    "tx_power": "100W (HF/6m) / 50W (2m) / 20W (70cm)",
+    "modes": ["SSB", "CW", "AM", "FM", "DIGI"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "HF/50MHz", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "144/430MHz", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 / Mini-DIN 6-pin / CAT Mini-DIN 8-pin",
+    "hamlib": { "model_id": 1022, "cat_protocol": "Yaesu FT-857", "default_baud": 9600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ft857",
+      "memory_channels": 200,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS"]
+    },
+    "release_year": 2003,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://www.yaesu.com/downloadFile.cfm?FileID=6393&FileCatID=158&FileName=FT%2D857D%5FOM%5FENG%5FEH016H201.pdf&FileContentType=application%2Fpdf"
+  },
+  {
+    "id": "icom-ic-7100",
+    "brand": "Icom",
+    "model": "IC-7100",
+    "category": "Mobil HF",
+    "bands": ["HF", "6m", "2m", "70cm"],
+    "tx_power": "100W (HF/6m) / 50W (2m) / 35W (70cm)",
+    "modes": ["SSB", "CW", "AM", "FM", "RTTY", "D-STAR"],
+    "digital_modes": ["D-STAR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "API710", "device_name": "Icom IC-7100 (D-PRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "D-PRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT1 (HF/50MHz)", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "ANT2 (144/430MHz)", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / CI-V 3.5mm / USB",
+    "hamlib": { "model_id": 3070, "cat_protocol": "Icom CI-V (0x88)", "default_baud": 19200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ic7100",
+      "memory_channels": 505,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTCS"]
+    },
+    "release_year": 2013,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/2267/"
+  },
+  {
+    "id": "icom-ic-705",
+    "brand": "Icom",
+    "model": "IC-705",
+    "category": "Mobil HF",
+    "bands": ["HF", "6m", "2m", "70cm"],
+    "tx_power": "10W (harici güç) / 5W (batarya)",
+    "modes": ["SSB", "CW", "AM", "FM", "RTTY", "D-STAR"],
+    "digital_modes": ["D-STAR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "API705", "device_name": "Icom IC-705 (D-PRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "D-PRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "BNC", "bands": ["HF", "6m", "2m", "70cm"], "mating_plug": "BNC-Male" }
+    ],
+    "accessory_socket": "3.5mm Mic/SP / Micro-USB / Bluetooth",
+    "hamlib": { "model_id": 3085, "cat_protocol": "Icom CI-V (0xA4)", "default_baud": 19200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ic705",
+      "memory_channels": 500,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTCS"]
+    },
+    "release_year": 2020,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/3405/"
+  },
+  {
+    "id": "kenwood-ts-480sat",
+    "brand": "Kenwood",
+    "model": "TS-480SAT",
+    "category": "Mobil HF",
+    "bands": ["HF", "6m"],
+    "tx_power": "100W",
+    "modes": ["SSB", "CW", "AM", "FM", "FSK"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT1", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "ANT2", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 / Mini-DIN 6-pin / ACC2 DIN 13-pin",
+    "hamlib": { "model_id": 2028, "cat_protocol": "Kenwood", "default_baud": 57600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 100,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2004,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://manual.kenwood.com/files/B62-1778-00.pdf"
+  },
+  {
+    "id": "xiegu-g90",
+    "brand": "Xiegu",
+    "model": "G90",
+    "category": "Mobil HF",
+    "bands": ["HF"],
+    "tx_power": "20W",
+    "modes": ["SSB", "CW", "AM", "FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["HF"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 / 3.5mm CW-IQ-ACC",
+    "hamlib": { "model_id": 3088, "cat_protocol": "Icom CI-V (Xiegu G90)", "default_baud": 19200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 64,
+      "tuning_steps_khz": [1, 5, 10],
+      "tone_modes": []
+    },
+    "release_year": 2019,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.radioddity.com/pages/xiegu-downloads"
+  },
+  {
+    "id": "elecraft-kx3",
+    "brand": "Elecraft",
+    "model": "KX3",
+    "category": "Mobil HF",
+    "bands": ["HF", "6m", "2m"],
+    "tx_power": "15W (HF/6m) / 3W (2m opsiyonel)",
+    "modes": ["SSB", "CW", "AM", "FM", "DATA", "RTTY", "PSK31"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT (HF/6m)", "type": "BNC", "bands": ["HF", "6m"], "mating_plug": "BNC-Male" },
+      { "port": "2M (Opsiyonel)", "type": "SMA-Female", "bands": ["2m"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "3.5mm ACC1 (Serial/CAT) / 3.5mm ACC2 / I/Q Out",
+    "hamlib": { "model_id": 2045, "cat_protocol": "Elecraft KX3", "default_baud": 38400, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 100,
+      "tuning_steps_khz": [0.1, 1, 5, 10],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2012,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://elecraft.com/pages/kx3-support"
+  },
+  {
+    "id": "elecraft-kx2",
+    "brand": "Elecraft",
+    "model": "KX2",
+    "category": "Mobil HF",
+    "bands": ["HF"],
+    "tx_power": "12W",
+    "modes": ["SSB", "CW", "AM", "FM", "DATA", "RTTY", "PSK31"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "BNC", "bands": ["HF"], "mating_plug": "BNC-Male" }
+    ],
+    "accessory_socket": "3.5mm ACC1 (Serial/CAT) / 3.5mm Key-Mic",
+    "hamlib": { "model_id": 2044, "cat_protocol": "Elecraft KX2", "default_baud": 38400, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 100,
+      "tuning_steps_khz": [0.1, 1, 5, 10],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://elecraft.com/pages/kx2-support"
+  },
+  {
+    "id": "anytone-at-6666",
+    "brand": "Anytone",
+    "model": "AT-6666",
+    "category": "Mobil HF",
+    "bands": ["10m"],
+    "tx_power": "60W (SSB) / 60W (FM) / 60W (AM)",
+    "modes": ["SSB", "CW", "AM", "FM", "PA"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["10m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "6-pin Mic / USB Programlama",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 240,
+      "tuning_steps_khz": [0.1, 1, 5, 10, 100],
+      "tone_modes": ["CTCSS", "DCS"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "icom-ic-7300",
+    "brand": "Icom",
+    "model": "IC-7300",
+    "category": "Sabit HF",
+    "bands": ["HF", "6m"],
+    "tx_power": "100W",
+    "modes": ["SSB", "CW", "AM", "FM", "RTTY"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / CI-V 3.5mm / USB / ACC",
+    "hamlib": { "model_id": 3073, "cat_protocol": "Icom CI-V (0x94)", "default_baud": 115200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ic7300",
+      "memory_channels": 101,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DTCS"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/2271/"
+  },
+  {
+    "id": "icom-ic-7610",
+    "brand": "Icom",
+    "model": "IC-7610",
+    "category": "Sabit HF",
+    "bands": ["HF", "6m"],
+    "tx_power": "100W",
+    "modes": ["SSB", "CW", "AM", "FM", "RTTY", "PSK31"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT1", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "ANT2", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "RX-ANT IN/OUT", "type": "BNC", "bands": ["HF", "6m"], "mating_plug": "BNC-Male" }
+    ],
+    "accessory_socket": "Modular 8-pin / CI-V / USB / ACC",
+    "hamlib": { "model_id": 3078, "cat_protocol": "Icom CI-V (0x98)", "default_baud": 115200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 101,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DTCS"]
+    },
+    "release_year": 2017,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/2274/"
+  },
+  {
+    "id": "yaesu-ft-710",
+    "brand": "Yaesu",
+    "model": "FT-710",
+    "category": "Sabit HF",
+    "bands": ["HF", "6m"],
+    "tx_power": "100W",
+    "modes": ["SSB", "CW", "AM", "FM", "DATA"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / USB-B / Tuner / EXT SP",
+    "hamlib": { "model_id": 1049, "cat_protocol": "Yaesu New CAT", "default_baud": 38400, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 99,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2022,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.yaesu.com/indexVS.cfm?cmd=DisplayProducts&ProdCatID=102&encProdID=D21863D67B5A5F7011641F68652F6A8C"
+  },
+  {
+    "id": "yaesu-ftdx10",
+    "brand": "Yaesu",
+    "model": "FTDX10",
+    "category": "Sabit HF",
+    "bands": ["HF", "6m"],
+    "tx_power": "100W",
+    "modes": ["SSB", "CW", "AM", "FM", "RTTY", "PSK31"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / USB / RS-232 / EXT SP",
+    "hamlib": { "model_id": 1042, "cat_protocol": "Yaesu New CAT", "default_baud": 38400, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 99,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2020,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.yaesu.com/indexVS.cfm?cmd=DisplayProducts&ProdCatID=102&encProdID=7F2F6C5D0849807B4E628E362E5D6D5E"
+  },
+  {
+    "id": "kenwood-ts-590sg",
+    "brand": "Kenwood",
+    "model": "TS-590SG",
+    "category": "Sabit HF",
+    "bands": ["HF", "6m"],
+    "tx_power": "100W",
+    "modes": ["SSB", "CW", "AM", "FM", "FSK", "PSK"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT1", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "ANT2", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "DRV", "type": "RCA", "bands": ["HF", "6m"], "mating_plug": "RCA-Male" }
+    ],
+    "accessory_socket": "Modular 8-pin / ACC2 DIN 13-pin / USB",
+    "hamlib": { "model_id": 2037, "cat_protocol": "Kenwood", "default_baud": 115200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 110,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2015,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://manual.kenwood.com/files/B5A-0595-00.pdf"
+  },
+  {
+    "id": "elecraft-k3s",
+    "brand": "Elecraft",
+    "model": "K3S",
+    "category": "Sabit HF",
+    "bands": ["HF", "6m", "2m"],
+    "tx_power": "100W (HF/6m) / 10W (2m opsiyonel)",
+    "modes": ["SSB", "CW", "AM", "FM", "DATA", "FSK", "PSK31"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT1", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "ANT2", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "RX-ANT IN/OUT", "type": "BNC", "bands": ["HF", "6m"], "mating_plug": "BNC-Male" }
+    ],
+    "accessory_socket": "8-pin Mic / DB15 ACC / USB-B / RS-232",
+    "hamlib": { "model_id": 2043, "cat_protocol": "Elecraft K3S", "default_baud": 38400, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 100,
+      "tuning_steps_khz": [0.1, 1, 5, 10],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2015,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://elecraft.com/pages/k3s-support"
+  },
+  {
+    "id": "alinco-dx-sr8t",
+    "brand": "Alinco",
+    "model": "DX-SR8T",
+    "category": "Sabit HF",
+    "bands": ["HF"],
+    "tx_power": "100W",
+    "modes": ["SSB", "CW", "AM", "FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["HF"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "8-pin Round Mic / 3.5mm Clone-CAT / 3.5mm EXT SP",
+    "hamlib": { "model_id": 1509, "cat_protocol": "Alinco DX-SR8", "default_baud": 9600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 600,
+      "tuning_steps_khz": [1, 5, 10, 12.5, 20, 25],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2010,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "kenwood-tm-281a",
+    "brand": "Kenwood",
+    "model": "TM-281A",
+    "category": "Mono Band VHF Mobil",
+    "bands": ["2m"],
+    "tx_power": "65W / 25W / 5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / 3.5mm EXT SP",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "tm281",
+      "memory_channels": 200,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 15, 20, 25, 30, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2011,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://manual.kenwood.com/files/B62-2381-00.pdf"
+  },
+  {
+    "id": "yaesu-ft-2980r",
+    "brand": "Yaesu",
+    "model": "FT-2980R",
+    "category": "Mono Band VHF Mobil",
+    "bands": ["2m"],
+    "tx_power": "80W / 30W / 10W / 5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 6-pin / 3.5mm EXT SP",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ft2980",
+      "memory_channels": 221,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2014,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "icom-ic-2300h",
+    "brand": "Icom",
+    "model": "IC-2300H",
+    "category": "Mono Band VHF Mobil",
+    "bands": ["2m"],
+    "tx_power": "65W / 25W / 10W / 5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / 3.5mm EXT SP",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ic2300",
+      "memory_channels": 207,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 30, 50],
+      "tone_modes": ["CTCSS", "DTCS", "DTMF"]
+    },
+    "release_year": 2012,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/1918/"
+  },
+  {
+    "id": "alinco-dr-135t",
+    "brand": "Alinco",
+    "model": "DR-135T",
+    "category": "Mono Band VHF Mobil",
+    "bands": ["2m"],
+    "tx_power": "50W / 20W / 5W",
+    "modes": ["FM", "PACKET"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APAL13", "device_name": "Alinco DR-135TP (EJ-41U TNC)" },
+      "analog": { "rx": true, "tx": true, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "8-pin Round Mic / DB9 DATA (EJ-41U TNC yuvası)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "dr135",
+      "memory_channels": 100,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 30, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2001,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "icom-ic-v86",
+    "brand": "Icom",
+    "model": "IC-V86",
+    "category": "Mono Band VHF El",
+    "bands": ["2m"],
+    "tx_power": "7W / 5.5W / 2.5W / 0.5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "BNC", "bands": ["2m"], "mating_plug": "BNC-Male" }
+    ],
+    "accessory_socket": "Icom 2-pin (3.5mm / 2.5mm)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "icv86",
+      "memory_channels": 207,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 30, 50],
+      "tone_modes": ["CTCSS", "DTCS", "DTMF"]
+    },
+    "release_year": 2019,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/3225/"
+  },
+  {
+    "id": "yaesu-ft-4vr",
+    "brand": "Yaesu",
+    "model": "FT-4VR",
+    "category": "Mono Band VHF El",
+    "bands": ["2m"],
+    "tx_power": "5W / 2.5W / 0.5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Male", "bands": ["2m"], "mating_plug": "SMA-Female" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (3.5mm / 2.5mm)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ft4xr",
+      "memory_channels": 223,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2018,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "motorola-gp340",
+    "brand": "Motorola",
+    "model": "GP340",
+    "category": "Mono Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W (VHF) / 4W (UHF)",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "Motorola MX (Threaded)", "bands": ["2m", "70cm"], "mating_plug": "MX-Female" }
+    ],
+    "accessory_socket": "Motorola Waris Multi-pin Side Connector",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 16,
+      "tuning_steps_khz": [12.5, 20, 25],
+      "tone_modes": ["CTCSS", "DCS", "5Tone"]
+    },
+    "release_year": 2000,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "anytone-at-d578uv-iii-plus",
+    "brand": "Anytone",
+    "model": "AT-D578UV III Plus",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 25W / 10W / 1W (2m) - 40W / 25W / 10W / 1W (70cm)",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APAT51", "device_name": "AnyTone AT-D578UV" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": "DMR-APRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": true, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT (VHF/UHF)", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" },
+      { "port": "GPS", "type": "SMA-Female", "bands": ["GPS"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "RJ45 / USB / 3.5mm EXT SP / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 4000,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DMR Color Code"]
+    },
+    "release_year": 2020,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "anytone-at-778uv",
+    "brand": "Anytone",
+    "model": "AT-778UV",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "25W / 10W / 5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 / USB Programlama",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "at778uv",
+      "memory_channels": 200,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 15, 20, 25, 30, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "2Tone", "5Tone"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "tyt-md-9600",
+    "brand": "TYT",
+    "model": "MD-9600",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 25W / 10W (2m) - 45W / 25W / 10W (70cm)",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APTYT", "device_name": "TYT MD-9600 (GPS/DMR-APRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "DMR-APRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 Mic/Programlama / 3.5mm EXT SP",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 3000,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DMR Color Code"]
+    },
+    "release_year": 2017,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "tyt-th-9800",
+    "brand": "TYT",
+    "model": "TH-9800",
+    "category": "Quad Band 10m/6m/2m/70cm Mobil",
+    "bands": ["10m", "6m", "2m", "70cm"],
+    "tx_power": "50W (10m/6m/2m) / 40W (70cm)",
+    "modes": ["FM", "AM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["10m", "6m", "2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 6-pin Mic / Mini-DIN 6-pin DATA / 3.5mm EXT SP",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "th9800",
+      "memory_channels": 809,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2014,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "wouxun-kg-uv920p-a",
+    "brand": "Wouxun",
+    "model": "KG-UV920P-A",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 20W / 5W (2m) - 40W / 20W / 5W (70cm)",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 / 3.5mm EXT SP",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "kguv920pa",
+      "memory_channels": 999,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2013,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "qyt-kt-8900d",
+    "brand": "QYT",
+    "model": "KT-8900D",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "25W / 10W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 / 3.5mm Programlama-EXT SP",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "kt8900d",
+      "memory_channels": 200,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "2Tone", "5Tone"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "qyt-kt-7900d",
+    "brand": "QYT",
+    "model": "KT-7900D",
+    "category": "Tri Band VHF/220MHz/UHF Mobil",
+    "bands": ["2m", "1.25m", "70cm"],
+    "tx_power": "25W / 10W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "1.25m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "RJ45 / 3.5mm Programlama-EXT SP",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "kt8900d",
+      "memory_channels": 200,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2017,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "motorola-dm4601e",
+    "brand": "Motorola",
+    "model": "DM4601e",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "45W / 25W (VHF) - 40W / 25W (UHF)",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APMOT", "device_name": "Motorola MOTOTRBO (DMR-APRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "DMR-APRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "BNC", "bands": ["2m", "70cm"], "mating_plug": "BNC-Male" },
+      { "port": "GPS", "type": "SMA-Female", "bands": ["GPS"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Motorola 10-pin Front Mic / Rear 26-pin MAP / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 1000,
+      "tuning_steps_khz": [12.5, 20, 25],
+      "tone_modes": ["CTCSS", "DCS", "DMR Color Code"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "icom-ic-f5330d",
+    "brand": "Icom",
+    "model": "IC-F5330D",
+    "category": "Mono Band VHF NXDN Mobil",
+    "bands": ["2m"],
+    "tx_power": "50W / 25W / 5W",
+    "modes": ["FM", "NXDN"],
+    "digital_modes": ["NXDN"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / D-SUB 25-pin ACC",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 1024,
+      "tuning_steps_khz": [6.25, 12.5, 25],
+      "tone_modes": ["CTCSS", "DTCS", "NXDN RAN"]
+    },
+    "release_year": 2019,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "icom-ic-2730a",
+    "brand": "Icom",
+    "model": "IC-2730A",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 15W / 5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / 3.5mm EXT SP",
+    "hamlib": { "model_id": 3074, "cat_protocol": "Icom CI-V (0x90)", "default_baud": 19200, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ic2730",
+      "memory_channels": 1000,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 30, 50],
+      "tone_modes": ["CTCSS", "DTCS", "DTMF"]
+    },
+    "release_year": 2015,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/2264/"
+  },
+  {
+    "id": "yaesu-ftm-6000r",
+    "brand": "Yaesu",
+    "model": "FTM-6000R",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 25W / 5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 6-pin / 3.5mm DATA / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ftm6000",
+      "memory_channels": 1104,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2021,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "kenwood-tm-v71a",
+    "brand": "Kenwood",
+    "model": "TM-V71A",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 10W / 5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / Mini-DIN 6-pin (9600/1200bps)",
+    "hamlib": { "model_id": 2029, "cat_protocol": "Kenwood", "default_baud": 9600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "tmv71",
+      "memory_channels": 1000,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 30, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2006,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://manual.kenwood.com/files/B62-1940-00.pdf"
+  },
+  {
+    "id": "yaesu-ftm-300dr",
+    "brand": "Yaesu",
+    "model": "FTM-300DR",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 25W / 5W",
+    "modes": ["FM", "C4FM"],
+    "digital_modes": ["C4FM"],
+    "wires_x": "pdn_capable",
+    "aprs": {
+      "tocall": { "prefix": "APY300", "device_name": "Yaesu FTM-300D" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": "C4FM-APRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 6-pin / Mini-DIN 10-pin DATA / 3.5mm EXT SP / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 999,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DG-ID"]
+    },
+    "release_year": 2020,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "yaesu-ftm-500dr",
+    "brand": "Yaesu",
+    "model": "FTM-500DR",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 25W / 5W",
+    "modes": ["FM", "C4FM"],
+    "digital_modes": ["C4FM"],
+    "wires_x": "pdn_capable",
+    "aprs": {
+      "tocall": { "prefix": "APY500", "device_name": "Yaesu FTM-500D" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": "C4FM-APRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 6-pin / Mini-DIN 10-pin DATA / 3.5mm EXT SP / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 1000,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DG-ID"]
+    },
+    "release_year": 2023,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://static.dxengineering.com/global/images/technicalarticles/ysu-ftm-500dr_np.pdf"
+  },
+  {
+    "id": "anytone-at-d878uv-ii-plus",
+    "brand": "Anytone",
+    "model": "AT-D878UV II Plus",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "7W / 5W / 2.5W / 1W",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APAT81", "device_name": "AnyTone AT-D878UV" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": "DMR-APRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": true, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (3.5mm / 2.5mm) / Micro-USB / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 4000,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DMR Color Code"]
+    },
+    "release_year": 2021,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "tyt-md-uv380",
+    "brand": "TYT",
+    "model": "MD-UV380",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 1W",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APTYT", "device_name": "TYT MD-UV380/390 (GPS/OpenGD77 APRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "DMR-APRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (3.5mm / 2.5mm)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 3000,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DMR Color Code"]
+    },
+    "release_year": 2018,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "tyt-md-uv390",
+    "brand": "TYT",
+    "model": "MD-UV390",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 1W (10W Plus versiyonu mevcut)",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APTYT", "device_name": "TYT MD-UV380/390 (GPS/OpenGD77 APRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "DMR-APRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Motorola Multi-pin (MD-390/UV390 Su Geçirmez Konnektör)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 3000,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DMR Color Code"]
+    },
+    "release_year": 2018,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "kenwood-nx-5200",
+    "brand": "Kenwood",
+    "model": "NX-5200",
+    "category": "Mono Band VHF NXDN/P25 El",
+    "bands": ["2m"],
+    "tx_power": "6W / 1W",
+    "modes": ["FM", "NXDN", "P25", "DMR"],
+    "digital_modes": ["NXDN", "P25", "DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APKW", "device_name": "Kenwood (Harici/FleetSync GPS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Kenwood 14-pin Universal Connector / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 1024,
+      "tuning_steps_khz": [2.5, 5, 6.25, 12.5, 25],
+      "tone_modes": ["CTCSS", "DCS", "NXDN RAN", "P25 NAC"]
+    },
+    "release_year": 2014,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "icom-ic-f3400d",
+    "brand": "Icom",
+    "model": "IC-F3400D",
+    "category": "Mono Band VHF NXDN El",
+    "bands": ["2m"],
+    "tx_power": "5W / 2W / 1W",
+    "modes": ["FM", "NXDN"],
+    "digital_modes": ["NXDN"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Icom 14-pin Multi-connector / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 1024,
+      "tuning_steps_khz": [6.25, 12.5, 25],
+      "tone_modes": ["CTCSS", "DTCS", "NXDN RAN"]
+    },
+    "release_year": 2017,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "baofeng-uv-5r",
+    "brand": "Baofeng",
+    "model": "UV-5R",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 1W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (3.5mm / 2.5mm)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "uv5r",
+      "memory_channels": 128,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2012,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "baofeng-uv-82",
+    "brand": "Baofeng",
+    "model": "UV-82",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 1W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (Dual PTT)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "uv82",
+      "memory_channels": 128,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2013,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "baofeng-dm-1701",
+    "brand": "Baofeng",
+    "model": "DM-1701",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 1W",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APOG77", "device_name": "OpenGD77 Firmware (DMR-APRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "DMR-APRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (3.5mm / 2.5mm)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 3000,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25],
+      "tone_modes": ["CTCSS", "DCS", "DMR Color Code"]
+    },
+    "release_year": 2020,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "wouxun-kg-uv9d-plus",
+    "brand": "Wouxun",
+    "model": "KG-UV9D Plus",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 2W / 1W (VHF) - 4W / 2W / 1W (UHF)",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Male", "bands": ["2m", "70cm"], "mating_plug": "SMA-Female" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (3.5mm / 2.5mm)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "kguv9dplus",
+      "memory_channels": 999,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "wouxun-kg-uvn1",
+    "brand": "Wouxun",
+    "model": "KG-UVN1",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 1W (VHF) - 4W / 1W (UHF)",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "DMR-APRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Male", "bands": ["2m", "70cm"], "mating_plug": "SMA-Female" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (3.5mm / 2.5mm)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 3000,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DMR Color Code"]
+    },
+    "release_year": 2020,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "alinco-dj-md5xeg",
+    "brand": "Alinco",
+    "model": "DJ-MD5XEG",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 2.5W / 1W / 0.2W",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APAL5", "device_name": "Alinco DJ-MD5" },
+      "analog": { "rx": false, "tx": true, "message": false },
+      "digital": { "protocol": "DMR-APRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Kenwood 2-pin (3.5mm / 2.5mm) / Micro-USB",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 4000,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DMR Color Code"]
+    },
+    "release_year": 2019,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "motorola-dp4801e",
+    "brand": "Motorola",
+    "model": "DP4801e",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W (VHF) / 4W (UHF)",
+    "modes": ["FM", "DMR"],
+    "digital_modes": ["DMR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APMOT", "device_name": "Motorola MOTOTRBO (DMR-APRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "DMR-APRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "Motorola SMA-Male (Pin-in-center)", "bands": ["2m", "70cm"], "mating_plug": "Motorola-SMA-Female" }
+    ],
+    "accessory_socket": "Motorola GCAI Multi-pin / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 1000,
+      "tuning_steps_khz": [12.5, 20, 25],
+      "tone_modes": ["CTCSS", "DCS", "DMR Color Code"]
+    },
+    "release_year": 2016,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "yaesu-ft-60r",
+    "brand": "Yaesu",
+    "model": "FT-60R",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 2W / 0.5W",
+    "modes": ["FM"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Male", "bands": ["2m", "70cm"], "mating_plug": "SMA-Female" }
+    ],
+    "accessory_socket": "Yaesu 1-pin 3.5mm 4-iletkenli (SP/Mic/PTT/Clone)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ft60",
+      "memory_channels": 1000,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2004,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.yaesu.com/downloadFile.cfm?FileID=6398&FileCatID=158&FileName=FT%2D60R%5FOM%5FENG%5FEH017M201.pdf&FileContentType=application%2Fpdf"
+  },
+  {
+    "id": "yaesu-ft-70dr",
+    "brand": "Yaesu",
+    "model": "FT-70DR",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 2W / 0.5W",
+    "modes": ["FM", "C4FM"],
+    "digital_modes": ["C4FM"],
+    "wires_x": "node_room_access",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Male", "bands": ["2m", "70cm"], "mating_plug": "SMA-Female" }
+    ],
+    "accessory_socket": "Yaesu 1-pin 3.5mm 4-iletkenli / Micro-USB",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ft70",
+      "memory_channels": 1105,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DG-ID"]
+    },
+    "release_year": 2017,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "yaesu-ft-5dr",
+    "brand": "Yaesu",
+    "model": "FT-5DR",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 2.5W / 1W / 0.3W",
+    "modes": ["FM", "C4FM"],
+    "digital_modes": ["C4FM"],
+    "wires_x": "pdn_capable",
+    "aprs": {
+      "tocall": { "prefix": "APY05D", "device_name": "Yaesu FT5D" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": "C4FM-APRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Male", "bands": ["2m", "70cm"], "mating_plug": "SMA-Female" }
+    ],
+    "accessory_socket": "Yaesu 1-pin 3.5mm 4-iletkenli / Micro-USB / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 900,
+      "tuning_steps_khz": [5, 6.25, 8.33, 9, 10, 12.5, 15, 20, 25, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF", "DG-ID"]
+    },
+    "release_year": 2021,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "icom-id-52a",
+    "brand": "Icom",
+    "model": "ID-52A",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 2.5W / 1W / 0.5W",
+    "modes": ["FM", "D-STAR"],
+    "digital_modes": ["D-STAR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "API52", "device_name": "Icom ID-52 (D-PRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "D-PRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Icom 2-pin (3.5mm / 2.5mm) / Micro-USB / Bluetooth",
+    "hamlib": { "model_id": 3087, "cat_protocol": "Icom CI-V (0xA6)", "default_baud": 19200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 1000,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 30, 50],
+      "tone_modes": ["CTCSS", "DTCS", "DTMF"]
+    },
+    "release_year": 2021,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/3571/"
+  },
+  {
+    "id": "kenwood-th-d74a",
+    "brand": "Kenwood",
+    "model": "TH-D74A",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "5W / 2W / 0.5W",
+    "modes": ["FM", "D-STAR"],
+    "digital_modes": ["D-STAR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APK004", "device_name": "Kenwood TH-D74" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": "D-PRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": true, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Male", "bands": ["2m", "70cm"], "mating_plug": "SMA-Female" }
+    ],
+    "accessory_socket": "Kenwood 2-pin / Micro-USB / Bluetooth",
+    "hamlib": { "model_id": 2039, "cat_protocol": "Kenwood", "default_baud": 9600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "thd74",
+      "memory_channels": 1000,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 30, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2016,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://www.kenwood.com/i/products/info/amateur/pdf/TH-D74AE_IDM.pdf"
+  },
+  {
+    "id": "kenwood-th-d75a",
+    "brand": "Kenwood",
+    "model": "TH-D75A",
+    "category": "Tri Band VHF/UHF/220MHz El",
+    "bands": ["2m", "1.25m", "70cm"],
+    "tx_power": "5W / 2W / 0.5W / 0.05W",
+    "modes": ["FM", "D-STAR"],
+    "digital_modes": ["D-STAR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APK005", "device_name": "Kenwood TH-D75" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": "D-PRS", "rx": true, "tx": true, "message": true }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": true, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Male", "bands": ["2m", "1.25m", "70cm"], "mating_plug": "SMA-Female" }
+    ],
+    "accessory_socket": "Kenwood 2-pin / USB Type-C / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": "Kenwood", "default_baud": 9600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 1000,
+      "tuning_steps_khz": [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 30, 50, 100],
+      "tone_modes": ["CTCSS", "DCS", "DTMF"]
+    },
+    "release_year": 2023,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://kasc.kenwood.com/files/prod/3692/5/THD75E_User_manuals_English.pdf"
+  },
+  {
+    "id": "btech-uv-pro",
+    "brand": "BTECH",
+    "model": "UV-PRO",
+    "category": "Dual Band VHF/UHF El",
+    "bands": ["2m", "70cm"],
+    "tx_power": "7W / 5W / 2W / 0.5W",
+    "modes": ["FM", "PACKET"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APUVP", "device_name": "BTECH UV-PRO" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": true, "ble": true },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "UV-PRO K1 Adapter / USB-C / Bluetooth",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 256,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25, 50],
+      "tone_modes": ["CTCSS", "DCS"]
+    },
+    "release_year": 2024,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://baofengtech.com/wp-content/uploads/2024/08/BTECHpackaging_UVPRO_Manual_Rev3.pdf"
+  },
+  {
+    "id": "vero-vr-n7600",
+    "brand": "Vero",
+    "model": "VR-N7600",
+    "category": "Dual Band VHF/UHF Mobil",
+    "bands": ["2m", "70cm"],
+    "tx_power": "50W / 25W / 8W",
+    "modes": ["FM", "PACKET"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APVRN", "device_name": "Vero VR-N7600 / VGC N7600" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": true, "ble": true },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Command Mic / Bluetooth 5.0 (HFP/SPP/LE)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 192,
+      "tuning_steps_khz": [2.5, 5, 6.25, 10, 12.5, 25, 50],
+      "tone_modes": ["CTCSS", "DCS"]
+    },
+    "release_year": 2024,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.vgc-tech.com/VERO-VR-N7600-50W-Dual-Band-Mobile-Radio-With-APP-Programming-p28223840.html"
+  },
+  {
+    "id": "mobilinkd-tnc4",
+    "brand": "Mobilinkd",
+    "model": "TNC4",
+    "category": "Harici KISS TNC Modem",
+    "bands": [],
+    "tx_power": null,
+    "modes": ["PACKET", "AFSK", "GFSK", "4-FSK", "M17"],
+    "digital_modes": ["M17"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APMOB", "device_name": "Mobilinkd TNC" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": true, "ble": true },
+    "antenna_connectors": [],
+    "accessory_socket": "3.5mm TRRS Audio/PTT / USB-C / Bluetooth 4.2 (EDR/LE)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": null,
+      "tuning_steps_khz": [],
+      "tone_modes": []
+    },
+    "release_year": 2022,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://mobilinkd.s3.amazonaws.com/TNC4/MobilinkdTNC4.pdf"
+  },
+  {
+    "id": "byonics-tinytrak4",
+    "brand": "Byonics",
+    "model": "TinyTrak4",
+    "category": "APRS Cihaz / Tracker & Digipeater",
+    "bands": ["2m", "70cm", "HF"],
+    "tx_power": null,
+    "modes": ["PACKET", "AFSK"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APTT4", "device_name": "Byonics TinyTrak4" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "DE9 Radio Port / DE9 Serial-GPS / PS/2 Keyboard",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": null,
+      "tuning_steps_khz": [],
+      "tone_modes": []
+    },
+    "release_year": 2008,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.byonics.com/downloads/TinyTrak4_Alpha_Firmware_Manual.pdf"
+  },
+  {
+    "id": "argent-data-tracker3",
+    "brand": "Argent Data Systems",
+    "model": "Tracker3 (OT3m)",
+    "category": "APRS Cihaz / Tracker & KISS TNC",
+    "bands": ["2m", "70cm"],
+    "tx_power": null,
+    "modes": ["PACKET", "AFSK"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APOT30", "device_name": "Argent Data OpenTracker 3" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "DE9 Radio Port / Mini-USB / 1-Wire Temp-Telemetry",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": null,
+      "tuning_steps_khz": [],
+      "tone_modes": []
+    },
+    "release_year": 2012,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://wiki.argentdata.com/index.php?title=Tracker3"
+  },
+  {
+    "id": "sainsonic-ap510",
+    "brand": "SainSonic",
+    "model": "AP510",
+    "category": "APRS Cihaz / Entegre Tracker Telsiz",
+    "bands": ["2m"],
+    "tx_power": "1W",
+    "modes": ["FM", "PACKET"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "AP510", "device_name": "SainSonic AP510 APRS Tracker" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": true, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "Micro-USB / Bluetooth SPP / Dahili GPS & TF Kart",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": null,
+      "tuning_steps_khz": [],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2014,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": null
+  },
+  {
+    "id": "picoaprs-v4",
+    "brand": "DB1NTO",
+    "model": "PicoAPRS V4",
+    "category": "APRS Cihaz / Mikro Alıcı-Verici Tracker",
+    "bands": ["2m"],
+    "tx_power": "1W / 0.5W",
+    "modes": ["FM", "PACKET"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "APPIC4", "device_name": "PicoAPRS v4" },
+      "analog": { "rx": true, "tx": true, "message": true },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": true, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT", "type": "SMA-Female", "bands": ["2m"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": "USB-C (KISS TNC / Şarj / Firmware) / Dahili GNSS",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": "Hardware" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": null,
+      "tuning_steps_khz": [],
+      "tone_modes": ["CTCSS"]
+    },
+    "release_year": 2022,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.picoaprs.de/PicoAPRS_V4_Manual_EN.pdf"
+  },
+  {
+    "id": "icom-ic-9700",
+    "brand": "Icom",
+    "model": "IC-9700",
+    "category": "VHF/UHF Sabit SSB",
+    "bands": ["2m", "70cm", "23cm"],
+    "tx_power": "100W (2m) / 75W (70cm) / 10W (23cm)",
+    "modes": ["SSB", "CW", "FM", "RTTY", "D-STAR", "DD"],
+    "digital_modes": ["D-STAR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "API970", "device_name": "Icom IC-9700 (D-PRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "D-PRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT1 (144MHz)", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" },
+      { "port": "ANT2 (430MHz)", "type": "SO-239", "bands": ["70cm"], "mating_plug": "PL-259" },
+      { "port": "ANT3 (1200MHz)", "type": "N-Type", "bands": ["23cm"], "mating_plug": "N-Male" }
+    ],
+    "accessory_socket": "Modular 8-pin / CI-V / USB / ACC / DATA",
+    "hamlib": { "model_id": 3081, "cat_protocol": "Icom CI-V (0xA2)", "default_baud": 115200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ic9700",
+      "memory_channels": 327,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DTCS"]
+    },
+    "release_year": 2019,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/3110/"
+  },
+  {
+    "id": "icom-ic-9100",
+    "brand": "Icom",
+    "model": "IC-9100",
+    "category": "VHF/UHF Sabit SSB",
+    "bands": ["HF", "6m", "2m", "70cm"],
+    "tx_power": "100W (HF/6m/2m) / 75W (70cm)",
+    "modes": ["SSB", "CW", "AM", "FM", "RTTY", "D-STAR"],
+    "digital_modes": ["D-STAR"],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": { "prefix": "API910", "device_name": "Icom IC-9100 (D-PRS)" },
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": "D-PRS", "rx": false, "tx": true, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT1 (HF/50MHz)", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "ANT2 (HF/50MHz)", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "144MHz", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" },
+      { "port": "430MHz", "type": "N-Type", "bands": ["70cm"], "mating_plug": "N-Male" }
+    ],
+    "accessory_socket": "Modular 8-pin / CI-V / USB / ACC",
+    "hamlib": { "model_id": 3068, "cat_protocol": "Icom CI-V (0x7C)", "default_baud": 19200, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 396,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DTCS"]
+    },
+    "release_year": 2011,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://www.icomjapan.com/support/manual/1916/"
+  },
+  {
+    "id": "kenwood-ts-2000",
+    "brand": "Kenwood",
+    "model": "TS-2000",
+    "category": "VHF/UHF Sabit SSB",
+    "bands": ["HF", "6m", "2m", "70cm"],
+    "tx_power": "100W (HF/6m/2m) / 50W (70cm)",
+    "modes": ["SSB", "CW", "AM", "FM", "FSK"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "ANT1 (HF/50MHz)", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "ANT2 (HF/50MHz)", "type": "SO-239", "bands": ["HF", "6m"], "mating_plug": "PL-259" },
+      { "port": "144MHz", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" },
+      { "port": "430MHz", "type": "N-Type", "bands": ["70cm"], "mating_plug": "N-Male" }
+    ],
+    "accessory_socket": "Modular 8-pin / ACC2 DIN 13-pin / COM",
+    "hamlib": { "model_id": 2014, "cat_protocol": "Kenwood", "default_baud": 57600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 300,
+      "tuning_steps_khz": [5, 6.25, 10, 12.5, 15, 20, 25, 30, 50, 100],
+      "tone_modes": ["CTCSS", "DCS"]
+    },
+    "release_year": 2001,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://manual.kenwood.com/files/B62-1356-00.pdf"
+  },
+  {
+    "id": "yaesu-ft-847",
+    "brand": "Yaesu",
+    "model": "FT-847",
+    "category": "VHF/UHF Sabit SSB",
+    "bands": ["HF", "6m", "2m", "70cm"],
+    "tx_power": "100W (HF/6m) / 50W (2m/70cm)",
+    "modes": ["SSB", "CW", "AM", "FM", "PACKET"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "HF", "type": "SO-239", "bands": ["HF"], "mating_plug": "PL-259" },
+      { "port": "50MHz", "type": "SO-239", "bands": ["6m"], "mating_plug": "PL-259" },
+      { "port": "144MHz", "type": "SO-239", "bands": ["2m"], "mating_plug": "PL-259" },
+      { "port": "430MHz", "type": "N-Type", "bands": ["70cm"], "mating_plug": "N-Male" }
+    ],
+    "accessory_socket": "Modular 8-pin / Mini-DIN 6-pin / CAT RS-232",
+    "hamlib": { "model_id": 1001, "cat_protocol": "Yaesu FT-847", "default_baud": 57600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": false,
+      "driver_name": null,
+      "memory_channels": 78,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS"]
+    },
+    "release_year": 1998,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://www.yaesu.com/downloadFile.cfm?FileID=6392&FileCatID=158&FileName=FT%2D847%5FOM%5FENG%5FEH006H202.pdf&FileContentType=application%2Fpdf"
+  },
+  {
+    "id": "yaesu-ft-818nd",
+    "brand": "Yaesu",
+    "model": "FT-818ND",
+    "category": "VHF/UHF Portatif SSB",
+    "bands": ["HF", "6m", "2m", "70cm"],
+    "tx_power": "6W / 5W / 2.5W / 1W",
+    "modes": ["SSB", "CW", "AM", "FM", "DIGI"],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "FRONT (Whip)", "type": "BNC", "bands": ["6m", "2m", "70cm"], "mating_plug": "BNC-Male" },
+      { "port": "REAR (Base)", "type": "SO-239", "bands": ["HF", "6m", "2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": "Modular 8-pin / Mini-DIN 6-pin / CAT Mini-DIN 8-pin",
+    "hamlib": { "model_id": 1041, "cat_protocol": "Yaesu FT-817/818", "default_baud": 9600, "ptt_type": "CAT" },
+    "chirp": {
+      "supported": true,
+      "driver_name": "ft818",
+      "memory_channels": 200,
+      "tuning_steps_khz": [5, 10, 12.5, 15, 20, 25, 50],
+      "tone_modes": ["CTCSS", "DCS"]
+    },
+    "release_year": 2018,
+    "status": "Üretimden Kalktı",
+    "image_ref": null,
+    "manual_url": "https://www.yaesu.com/downloadFile.cfm?FileID=13870&FileCatID=158&FileName=FT%2D818ND%5FOM%5FENG%5FEH060H202.pdf&FileContentType=application%2Fpdf"
+  },
+  {
+    "id": "diamond-x50n",
+    "brand": "Diamond",
+    "model": "X50N",
+    "category": "Anten / Sabit Dual Band Baz",
+    "bands": ["2m", "70cm"],
+    "tx_power": "200W Max",
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "FEED", "type": "N-Female", "bands": ["2m", "70cm"], "mating_plug": "N-Male" }
+    ],
+    "accessory_socket": null,
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "gain_dbi": "4.5 dBi (2m) / 7.2 dBi (70cm)", "length_m": 1.7, "impedance_ohm": 50 },
+    "release_year": 1995,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.diamondantenna.net/x50a.html"
+  },
+  {
+    "id": "diamond-x510n",
+    "brand": "Diamond",
+    "model": "X510N",
+    "category": "Anten / Sabit Yüksek Kazançlı Dual Band Baz",
+    "bands": ["2m", "70cm"],
+    "tx_power": "200W Max",
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "FEED", "type": "N-Female", "bands": ["2m", "70cm"], "mating_plug": "N-Male" }
+    ],
+    "accessory_socket": null,
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "gain_dbi": "8.3 dBi (2m) / 11.7 dBi (70cm)", "length_m": 5.2, "impedance_ohm": 50 },
+    "release_year": 1995,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.diamondantenna.net/x510hdn.html"
+  },
+  {
+    "id": "comet-gp-9",
+    "brand": "Comet",
+    "model": "GP-9",
+    "category": "Anten / Sabit Dual Band Baz",
+    "bands": ["2m", "70cm"],
+    "tx_power": "200W Max",
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "FEED", "type": "SO-239", "bands": ["2m", "70cm"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": null,
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "gain_dbi": "8.5 dBi (2m) / 11.9 dBi (70cm)", "length_m": 5.15, "impedance_ohm": 50 },
+    "release_year": 1998,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://cometantenna.com/amateur-radio/base-antennas/ma-dual-band/"
+  },
+  {
+    "id": "nagoya-na-771",
+    "brand": "Nagoya",
+    "model": "NA-771",
+    "category": "Anten / El Telsizi Dual Band Whip",
+    "bands": ["2m", "70cm"],
+    "tx_power": "10W Max",
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "BASE", "type": "SMA-Female", "bands": ["2m", "70cm"], "mating_plug": "SMA-Male" }
+    ],
+    "accessory_socket": null,
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "gain_dbi": "2.15 dBi (2m) / 3.0 dBi (70cm)", "length_m": 0.39, "impedance_ohm": 50 },
+    "release_year": 2010,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://baofengtech.com/product/nagoya-na-771/"
+  },
+  {
+    "id": "diamond-rh770",
+    "brand": "Diamond",
+    "model": "RH770",
+    "category": "Anten / El Telsizi Teleskopik Dual Band",
+    "bands": ["2m", "70cm"],
+    "tx_power": "20W Max",
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "BASE", "type": "BNC-Male", "bands": ["2m", "70cm"], "mating_plug": "BNC-Female" }
+    ],
+    "accessory_socket": null,
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "gain_dbi": "3.0 dBi (2m) / 5.5 dBi (70cm)", "length_m": 0.93, "impedance_ohm": 50 },
+    "release_year": 2002,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.diamondantenna.net/rh770.html"
+  },
+  {
+    "id": "hustler-6btv",
+    "brand": "Hustler",
+    "model": "6BTV",
+    "category": "Anten / HF Multiband Dikey (Vertical)",
+    "bands": ["80m", "40m", "30m", "20m", "15m", "10m"],
+    "tx_power": "1000W SSB / 500W CW",
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "FEED", "type": "SO-239", "bands": ["HF"], "mating_plug": "PL-259" }
+    ],
+    "accessory_socket": null,
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "gain_dbi": "Omnidirectional Vertical", "length_m": 7.3, "impedance_ohm": 50 },
+    "release_year": 1985,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://static.dxengineering.com/global/images/instructions/hsr-6btv.pdf"
+  },
+  {
+    "id": "arrow-ii-146-437-10wbp",
+    "brand": "Arrow Antenna",
+    "model": "146/437-10WBP",
+    "category": "Anten / Portatif Uydu & Yagi Dual Band",
+    "bands": ["2m", "70cm"],
+    "tx_power": "10W (Duplexer ile) / 150W (Doğrudan)",
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [
+      { "port": "2M / 70CM / DUPLEXER", "type": "BNC-Female", "bands": ["2m", "70cm"], "mating_plug": "BNC-Male" }
+    ],
+    "accessory_socket": null,
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "elements": "3 el. (2m) + 7 el. (70cm)", "length_m": 0.95, "impedance_ohm": 50 },
+    "release_year": 2000,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "http://www.arrowantennas.com/arrowii/146-437.html"
+  },
+  {
+    "id": "alinco-dm-330mv",
+    "brand": "Alinco",
+    "model": "DM-330MV",
+    "category": "Güç Kaynağı / Anahtarlamalı (SMPS)",
+    "bands": [],
+    "tx_power": null,
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "Ön Panel Çakmaklık (10A) / Klemens (5A) / Arka Ana Terminal (32A)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "output_voltage_vdc": "5-15V Ayarlanabilir (13.8V Sabit)", "continuous_current_a": 30, "peak_current_a": 32, "noise_offset": true },
+    "release_year": 2002,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.alinco.com/Products/ps/DM-330MV/"
+  },
+  {
+    "id": "astron-rs-35m",
+    "brand": "Astron",
+    "model": "RS-35M",
+    "category": "Güç Kaynağı / Lineer",
+    "bands": [],
+    "tx_power": null,
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "Binding Post DC Terminalleri / Analog Volt-Ampermetre",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "output_voltage_vdc": "13.8V", "continuous_current_a": 25, "peak_current_a": 35, "noise_offset": false },
+    "release_year": 1990,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.astroncorp.com/linear-desktop"
+  },
+  {
+    "id": "samlex-sec-1235m",
+    "brand": "Samlex",
+    "model": "SEC-1235M",
+    "category": "Güç Kaynağı / Anahtarlamalı (SMPS)",
+    "bands": [],
+    "tx_power": null,
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "Arka Terminal Blok / Ön Çift Analog Gösterge",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "output_voltage_vdc": "13.8V", "continuous_current_a": 30, "peak_current_a": 35, "noise_offset": false },
+    "release_year": 2005,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://samlexamerica.com/products/30-amp-switching-power-supply-sec-1235m/"
+  },
+  {
+    "id": "diamond-gzv4000",
+    "brand": "Diamond",
+    "model": "GZV4000",
+    "category": "Güç Kaynağı / Anahtarlamalı (SMPS)",
+    "bands": [],
+    "tx_power": null,
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "Ön Panel Banana Jack (6A) / Arka Yüksek Akım Terminali (40A)",
+    "hamlib": { "model_id": null, "cat_protocol": null, "default_baud": null, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "output_voltage_vdc": "5-15V Ayarlanabilir", "continuous_current_a": 40, "peak_current_a": 42, "noise_offset": false },
+    "release_year": 2004,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.diamond-ant.co.jp/english/amateur/product/compete/power/gzv4000.html"
+  },
+  {
+    "id": "yaesu-g-450adc",
+    "brand": "Yaesu",
+    "model": "G-450ADC",
+    "category": "Rotatör / Hafif-Orta Yük Azimuth",
+    "bands": [],
+    "tx_power": null,
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "6-pin Kontrol Kablosu / Harici Kontrol Portu",
+    "hamlib": { "model_id": 603, "cat_protocol": "Yaesu GS-232B (harici arayüz ile)", "default_baud": 9600, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "rotation_range_deg": 450, "wind_load_area_sqm": 1.0, "braking_torque_kgm": 30 },
+    "release_year": 2019,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.yaesu.com/indexVS.cfm?cmd=DisplayProducts&ProdCatID=104&encProdID=499B69E81E6E244F60B0E77D07D2D6AA"
+  },
+  {
+    "id": "yaesu-g-5500dc",
+    "brand": "Yaesu",
+    "model": "G-5500DC",
+    "category": "Rotatör / Uydu & EME Azimuth-Elevation",
+    "bands": [],
+    "tx_power": null,
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "DIN 8-pin Bilgisayar/Tracker Kontrol Portu (GS-232B / FoxDelta / ERC)",
+    "hamlib": { "model_id": 603, "cat_protocol": "Yaesu GS-232B", "default_baud": 9600, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "rotation_range_deg": "450 (Azimuth) / 180 (Elevation)", "wind_load_area_sqm": 1.0, "braking_torque_kgm": 40 },
+    "release_year": 2019,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://www.yaesu.com/indexVS.cfm?cmd=DisplayProducts&ProdCatID=104&encProdID=77250D38858E05C85F927278C31B9755"
+  },
+  {
+    "id": "hy-gain-ham-iv",
+    "brand": "Hy-Gain",
+    "model": "HAM-IV",
+    "category": "Rotatör / Ağır Yük HF Azimuth",
+    "bands": [],
+    "tx_power": null,
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "8-iletkenli Kontrol Kablosu / Mekanik Fren",
+    "hamlib": { "model_id": 801, "cat_protocol": "Hy-Gain DCU-1 (kontrolcü yükseltmesi ile)", "default_baud": 4800, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "rotation_range_deg": 360, "wind_load_area_sqm": 1.4, "braking_torque_kgm": 57 },
+    "release_year": 1988,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://static.dxengineering.com/global/images/instructions/hgn-ham-iv.pdf"
+  },
+  {
+    "id": "alfaspid-rak",
+    "brand": "AlfaSpid",
+    "model": "RAK",
+    "category": "Rotatör / Ağır Yük Azimuth (Dijital)",
+    "bands": [],
+    "tx_power": null,
+    "modes": [],
+    "digital_modes": [],
+    "wires_x": "none",
+    "aprs": {
+      "tocall": null,
+      "analog": { "rx": false, "tx": false, "message": false },
+      "digital": { "protocol": null, "rx": false, "tx": false, "message": false }
+    },
+    "kiss_tnc": { "wired": false, "bluetooth_classic": false, "ble": false },
+    "antenna_connectors": [],
+    "accessory_socket": "USB / RS-232 (Rot2Prog / Yaesu GS-232B Emülasyonu)",
+    "hamlib": { "model_id": 901, "cat_protocol": "SPID Rot2Prog", "default_baud": 600, "ptt_type": null },
+    "chirp": { "supported": false, "driver_name": null, "memory_channels": null, "tuning_steps_khz": [], "tone_modes": [] },
+    "specs": { "rotation_range_deg": 720, "wind_load_area_sqm": 2.5, "resolution_deg": 1.0 },
+    "release_year": 2006,
+    "status": "Aktif",
+    "image_ref": null,
+    "manual_url": "https://alfaradio.ca/wp-content/uploads/2018/05/RAK-Manual.pdf"
+  }
+]
