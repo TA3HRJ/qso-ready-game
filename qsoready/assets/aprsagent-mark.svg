@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="APRS-Agent">
+<title>APRS-Agent</title>
+<defs>
+  <pattern id="air" width="13.6" height="13.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="3.4" height="13.6" fill="#b0413e"/>
+    <rect x="6.8" width="3.4" height="13.6" fill="#24506e"/>
+  </pattern>
+</defs>
+<rect width="64" height="64" rx="15" fill="#f6f3ea"/>
+<rect width="64" height="64" rx="15" fill="url(#air)"/>
+<rect x="6" y="6" width="52" height="52" rx="10" fill="#f6f3ea"/>
+<!-- an A whose crossbar is a wave -->
+<g fill="none" stroke="#1d4560" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M19.5 49 32 17.5 44.5 49"/>
+</g>
+<path d="M24.2 39.2Q28.1 34.6 32 39.2T39.8 39.2" fill="none" stroke="#b0413e" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="32" cy="14" r="3.4" fill="#b0413e"/>
+</svg>

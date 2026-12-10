@@ -51,21 +51,17 @@ ALL=[row(D[i]) for i in sorted(USED)]# only records the game can play: half-fill
 hrd = sorted({(r['brand'] + ' ' + r['model']) for r in D.values() if r['type'] == 'transceiver'})
 CAT = {'src': 'ShackVault', 'ver': T['schema_version'], 'dev': dev, 'conn': conn, 'hrd': hrd, 'all': ALL}
 import base64
-def fonts():  # self-hosted fonts (SIL OFL 1.1, qsoready/fonts/OFL-*.txt), embedded so the page asks no third party
-    css = []
-    for f in json.load(open(H + '/fonts/faces.json', encoding='utf-8')):
-        b64 = base64.b64encode(open(H + '/fonts/' + f['file'], 'rb').read()).decode()
-        w = str(f['w'][0]) if f['w'][0] == f['w'][1] else '%d %d' % tuple(f['w'])
-        css.append("@font-face{font-family:'%s';font-style:normal;font-weight:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}" % (f['family'], w, b64, f['range']))
-    return '<style>' + ''.join(css) + '</style>'
+# aprsagent.com family look: assets/family.css (copy of _shared/aprsagent-site-standardi, standard 1.6) and the APRS-Agent mark
+# are inlined, because the server hands out index.html only and the page must ask no other host
 HEAD = open(H + '/src/head.html', encoding='utf-8').read()
-assert '<!--FONTS' in HEAD
-HEAD = HEAD[:HEAD.index('<!--FONTS')] + fonts() + HEAD[HEAD.index('-->', HEAD.index('<!--FONTS')) + 3:]
+assert '<!--FAMILY-->' in HEAD and '__MARK__' in HEAD
+HEAD = HEAD.replace('<!--FAMILY-->', open(H + '/assets/family.css', encoding='utf-8').read().strip())
+HEAD = HEAD.replace('__MARK__', 'data:image/svg+xml;base64,' + base64.b64encode(open(H + '/assets/aprsagent-mark.svg', 'rb').read()).decode())
 page = HEAD + 'const CAT=' + json.dumps(CAT, ensure_ascii=False, separators=(',', ':')) + ';\n' \
        + open(H + '/src/game.js').read() + '}\n</script>\n'
 open(H + '/qso-ready.html', 'w', encoding='utf-8', newline='\n').write(page)
 print('qso-ready.html', len(page), 'bytes;', len(dev), 'records;', len(conn), 'connectors; schema', CAT['ver'])
 # published copy (qsoready.aprsagent.com): a full document. qso-ready.html stays a fragment, its host and the tests add this wrapper themselves
 os.makedirs(H + '/../docs', exist_ok=True)
-doc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + page + '</body></html>\n'
+doc = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ea"></head><body>' + page + '</body></html>\n'
 open(H + '/../docs/index.html', 'w', encoding='utf-8', newline='\n').write(doc)

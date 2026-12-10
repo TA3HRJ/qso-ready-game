@@ -1,0 +1,358 @@
+# 20261210T232328Z  v39: aprsagent.com aile teması, web fontları kaldırıldı
+## build
+qso-ready.html 434298 bytes; 69 records; 45 connectors; schema 2.2
+## sha256 qso-ready.html
+7a9dcf041efff54d54f3980339153eba3d5e1e6ea5570fd08c7893e5f86b26eb */c/Claude Projects/qso-ready-game/qsoready/qso-ready.html
+## sha256 docs/index.html (yayınlanan sayfa)
+04a3b35de7b8d7c80b9b116491367de47ef33c5579ac53b3fd32e7b2bfd0aeef */c/Claude Projects/qso-ready-game/docs/index.html
+## p6/tdocs.js (yayınlanan sayfa: tam belge, UTF-8, telefon genişliği, web fontu yok, dış istek yok)
+phone page {"mode":"CSS1Compat","cs":"UTF-8","w":390,"over":false,"h1":"İlk ışık","webfonts":0,"theme":"#f6f3ea"}
+phone errs []
+desk page {"mode":"CSS1Compat","cs":"UTF-8","w":1240,"over":false,"h1":"İlk ışık","webfonts":0,"theme":"#f6f3ea"}
+desk errs []
+## p6/tfam.js (aprsagent.com aile görünümü: çubuk, alt bilgi, yasal bölüm, tema düğmesi, kontrast ≥ 4,5, telefonda 16 px)
+phone light {"fg/bg":14.68,"fg2/card":6.39,"fg2/bg2":5.55,"link/card":8.29,"go/accent":5.53,"bg/accent2":7.73,"bad/card":5.53,"accink/ok":5.1,"accink/bad":5.53,"accink/accent2":8.29}
+phone dark {"fg/bg":13.99,"fg2/card":7.15,"fg2/bg2":6.9,"link/card":7.69,"go/accent":4.57,"bg/accent2":7.05,"bad/card":4.88,"accink/ok":7.12,"accink/bad":5.16,"accink/accent2":7.05}
+phone look {"bar":"QSO-READY","foot":6,"legal":1176,"side":16,"barH":59,"h1font":"-apple-system, BlinkMacSystemF","en":["Ham radio tools","Trademarks"]}
+phone errs []
+desk light {"fg/bg":14.68,"fg2/card":6.39,"fg2/bg2":5.55,"link/card":8.29,"go/accent":5.53,"bg/accent2":7.73,"bad/card":5.53,"accink/ok":5.1,"accink/bad":5.53,"accink/accent2":8.29}
+desk dark {"fg/bg":13.99,"fg2/card":7.15,"fg2/bg2":6.9,"link/card":7.69,"go/accent":4.57,"bg/accent2":7.05,"bad/card":4.88,"accink/ok":7.12,"accink/bad":5.16,"accink/accent2":7.05}
+desk look {"bar":"QSO-READY","foot":6,"legal":1176,"side":144,"barH":59,"h1font":"-apple-system, BlinkMacSystemF","en":["Ham radio tools","Trademarks"]}
+desk errs []
+## chk (metin taraması)
+tr m1 ok
+tr m2 ok
+tr m3 ok
+tr m4 ok
+tr m5 ok
+tr m6 ok
+tr m7 ok
+tr m8 ok
+tr m9 ok
+tr m10 ok
+tr m11 ok
+tr m12 ok
+tr sb ok
+tr gun ok
+en m1 ok
+en m2 ok
+en m3 ok
+en m4 ok
+en m5 ok
+en m6 ok
+en m7 ok
+en m8 ok
+en m9 ok
+en m10 ok
+en m11 ok
+en m12 ok
+en sb ok
+en gun ok
+## p4/t.js (M1-M3)
+d m1 win         ["İlk ışık! FT-891 açıldı, kaynak 2 A gösteriyor. QSO Ready panelinde Güç lambası yandı. Sıradaki görevde masaya ikinci telsiz geliyor.","dddddd"]
+d m3 win         ["Anten hazır! FT-891 100 W veriyor, SW-102HF 14,074 MHz'de SWR 1,4 okuyor. SWR 1'e ne kadar yakınsa güç o kadar çok antene gider, o kadar az telsize ge","ddddddd"]
+d errs [] sw 1240
+m m1 win         ["First light! The IC-705 is on and the supply reads 0.5 A. The Power lamp on the QSO Ready board is lit. In the next mission a second radio joins the b","dddddd"]
+m m2 win         ["Two radios, one supply. The IC-705 draws 3 A on transmit, the FT-891 23 A: 26 A in all. The supply gives 25 A continuous and 27 A peak: it holds for b","dddddd"]
+m m3 win         ["Antenna ready! The IC-705 gives 10 W and the SW-102HF reads SWR 1.4 at 14.074 MHz. The closer the SWR is to 1, the more power goes into the antenna an","ddddddd"]
+m errs [] sw 390
+## p5/t.js (M4)
+d tune ok        ["Bağlantı kuruldu! WSJT-X IC-705 ile COM3 üzerinden 9600 bps konuşuyor, PTT RTS · COM4, ses Hoparlör (USB Audio CODEC) aygıtına gidiyor. Tune ile 10 W çıktı. QSO Ready pan","dddddd"]
+d errs [] sw 1240
+m tune ok        ["Link up! WSJT-X talks to the FT-891 on COM5 at 4800 bps, PTT RTS · COM7, audio goes to Speakers (USB PnP Sound Device). Tune gave 100 W. All three lamps on the QSO Ready ","dddddd"]
+m errs [] sw 390
+## p5/t5.js (Görev 5 telsiz kontrolü)
+ic705 tune           ["Tek kapı! HRD Rig Control COM3 portunu açtı; WSJT-X, DM780 ve JS8Call IC-705 telsizine ona bağlanarak ulaşıyor. Tune ile 10 W çıktı.","ddddd"]
+ errs [] sw 1240
+ft891 tune           ["One door! HRD Rig Control opened COM5; WSJT-X, DM780 and JS8Call reach the FT-891 through it. Tune gave 100 W.","ddddd"]
+ errs [] sw 390
+## p5/t6.js (Görev 6 log akışı)
+tr re-test      ["Tek kapı, tek yükleyici! Her QSO HRD Logbook'a bir kez giriyor ve her servise yalnız bir program yüklüyor. Çift kayıt yok.","ddd"]
+ errs [] sw 1240
+en re-test      ["One door, one uploader! Every QSO enters HRD Logbook once and each service gets uploads from only one program. No duplicates.","ddd"]
+ errs [] sw 390
+## p5/tsb.js (serbest mod)
+tr {"items":60,"steps":6,"won":"[]","pcp":true,"bar":"1İlk ışık | 2Telsiz |  |  | 3Anten |  |  | 4Bağlantı yuvası | 5Telsiz kontrolü | 6Log akışı | 7Ağ ve uzaktan | 8Tuner | ∞Serbest kurulum | ★Arızayı bul"}
+ placed {"r1":"ic705","r2":null,"pw":null,"ant":null,"ant2":null,"ant3":null,"acc":null,"pc":null,"ifc":null,"tun":null} won false msg Icom IC-705 masaya kondu; kutusundan çıkan DC kablosu kablo tepsisine geldi.
+ errs [] sw 1240
+en {"items":60,"steps":6,"won":"[]","pcp":true,"bar":"1First light | 2Radio |  |  | 3Antenna |  |  | 4Link slot | 5Radio control | 6Log flow | 7Network and remote | 8Tuner | ∞Sandbox | ★Find the fault"}
+ placed {"r1":"ic705","r2":null,"pw":null,"ant":null,"ant2":null,"ant3":null,"acc":null,"pc":null,"ifc":null,"tun":null} won false msg The Icom IC-705 is on the bench; its own DC cable from the box is in the cable t
+ errs [] sw 390
+## p5/tsb2.js (serbest mod: tam istasyon, 6 durum, sıfırlama)
+loaded     ["ddcd--","WSJT-X › Radio.",{}]
+cat        ["ddddc-","Test CAT yeşil: WSJT-X COM3 üzerinden IC-705 ile konuşuyor, 14,074 MHz okundu.",{}]
+tune       ["dddddd","Tune: IC-705 yayında. SW-102HF: 10 W, SWR 1,4.",{}]
+reset      ["c-----","Güç, kablo, şalter, güç tuşu.",{}]
+errs []
+## p5/tcons.js (bağlantı listesi, kablo vurgusu)
+tr before {"rows":4,"vis":true,"dim":0}
+ picked {"rows":4,"vis":true,"dim":19}
+ cleared {"rows":4,"vis":true,"dim":0} errs [] sw 1240
+en before {"rows":4,"vis":true,"dim":0}
+ picked {"rows":4,"vis":true,"dim":19}
+ cleared {"rows":4,"vis":true,"dim":0} errs [] sw 390
+## p5/tfx.js (tutma halkası, parlama, ödül geri bildirimi)
+tr {"ringDuring":false,"ringAfter":false,"flash":1,"shake":1,"pop":1,"confetti":44,"cele":1,"plug":1,"sndBtn":"","sndOff":["","0"]} errs [] sw 1240
+en {"ringDuring":true,"ringAfter":false,"flash":1,"shake":1,"pop":1,"confetti":44,"cele":1,"plug":1,"sndBtn":"","sndOff":["","0"]} errs [] sw 390
+## p5/tlight.js (otomatik adım ışığı)
+tr {"m1":0,"m5":5,"sb":0,"gun":0,"m3":0} errs [] sw 1240
+en {"m1":0,"m5":5,"sb":0,"gun":0,"m3":0} errs [] sw 390
+## p5/tsb3.js (serbest mod: log paneli)
+tr {"lgp":true,"q0":"WSJT-X: QSO HRD Logbook'a ulaşmadı.","q1":"WSJT-X: QSO HRD Logbook'a bir kez girdi.","won":"{}","lgpM4":false} errs [] sw 1240
+en {"lgp":true,"q0":"WSJT-X: the QSO never reached HRD Logbook.","q1":"WSJT-X: the QSO entered HRD Logbook once.","won":"{}","lgpM4":false} errs [] sw 390
+## p6/tbug.js (hata bildir penceresi)
+open true
+closed true
+errs []
+## p6/tnew.js (yeni telsiz/anten, bant, SWR)
+a_7300_btv tx           "SW-102HF: 100 W, SWR 1,4."
+a_7300_btv errs [] sw 1240
+b_7300_gp9 tx           "SW-102HF: SWR 19,9. GP-9, 20m bandına uymuyor: güç antene gitmez, geri döner. Başka bir anten ya da başka bir bant seç."
+b_7300_gp9 errs [] sw 1240
+c_v71_gp9 tx           "SW-102: 50 W, SWR 1.3."
+c_v71_gp9 errs [] sw 1240
+d_705_gp9 tx           "No transmission: the IC-705 is not connected to an antenna. Never transmit without an antenna; the power comes back. Build the antenna chain first."
+d_705_gp9 errs [] sw 390
+## p6/tpick.js (başlangıç seçimi)
+tr card shown true buttons 18
+ after go shown false pick { r: 'ic7300', a: 'btv' }
+ errs []
+en card shown true buttons 18
+ after go shown false pick { r: 'ic7300', a: 'btv' }
+ errs []
+## p6/t7.js (Görev 7: duplexer/triplexer)
+dup tx 7300    ["IC-7300 20m bandında yayında: MX-62M LOW soketinden geçirdi, kayıp 0,2 dB, SWR 1,4.","ddddddc-"]
+dup tx v71 2m  ["TM-V71A 2m bandında yayında: MX-62M HIGH soketinden geçirdi, kayıp 0,3 dB, SWR 1,4.","dddddddc"]
+dup tx v71 70  ["Tek anten, iki telsiz! MX-62M: IC-7300 HF'yi, TM-V71A 2 m ve 70 cm'yi aynı antene verdi, biri yayındayken öbürü bölücüde ayrılıyor. Triplexer'da iki bantlı telsizin tek soketinden 2 m ya da 70 cm kaybolurdu: bu iş için doğru olan ","dddddddd"]
+dup errs [] sw 1240
+tri tx 7300    ["The IC-7300 is on air on 20m: the MX-2000 passed it through LOW, loss 0.15 dB, SWR 1.4.","ddddddc-"]
+tri tx v71 2m  ["The TM-V71A is on air on 2m: the MX-2000 passed it through MID, loss 0.2 dB, SWR 1.4.","dddddddc"]
+tri tx v71 70  ["The TM-V71A is on 70cm (432.174 MHz) and plugged into MID, but the MX-2000 passes only 110–170 MHz there: the signal stops in the splitter and the power comes back. ","dddddddc"]
+tri errs [] sw 390
+## p6/t8.js (Görev 8: ağ, HRD ağdan, Remote Server)
+net7610 hrd up      ["HRD Icom IC-7610 telsizine 192.168.1.36:50001 üzerinden bağlandı. Kablo yok: kontrol ağdan geliyor.","dddddc-"]
+net7610 remote      ["Ağdasın! Icom IC-7610 LAN kablosuyla router'a girdi, HRD onu 192.168.1.36:50001 üzerinden yönetiyor ve Remote Server 7805'te uzak istemciye açık. Telsiz başka odada, kontrol ağdan.","ddddddd"]
+net7610 errs [] sw 1240
+net705 hrd up      ["HRD connected to the Icom IC-705 at 192.168.1.31:50001. No cable: control comes over the network.","dddddc-"]
+net705 port 7806   ["The remote client calls 7805 but the server is on 7806: no answer.","dddddc-"]
+net705 remote      ["You are on the network! The Icom IC-705 joined the router over Wi-Fi, HRD runs it at 192.168.1.31:50001, and Remote Server is open to a remote client on 7805. The radio can sit in another room: contro","ddddddd"]
+net705 errs [] sw 390
+## p6/t9.js (Görev 9: tuner, dinleme sesi modu)
+t9a listen crackle
+t9a mode1 voice
+t9a tx tuned  ["Tune oldu! Generic Auto ATU (external, 100 W), End-fed wire 20 m (9:1 unun) telini 40m bandında IC-7300 için eşleştirdi: SWR 5,5:1'den ≈1,2'ye. Cızırtı gitti, ses netleşt","dddddddd"]
+t9a errs [] sw 1240
+t9b listen crackle
+t9b mode1 voice
+t9b tx tuned  ["Tuned! The Icom AH-705 matched the End-fed wire 20 m (9:1 unun) on 40m for the IC-705: SWR from 5.5:1 to about 1.2. The crackle is gone and the sound is clear. If you cha","dddddddd"]
+t9b errs [] sw 390
+## p6/tmob.js (dual-band mobil telsizler)
+ftm300 tx FTM-300DR yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.
+ftm300 errs []
+ic2730 tx IC-2730A yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.
+ic2730 errs []
+at778 tx AT-778UV yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.
+at778 errs []
+## p6/tboth.js (Hepsi görünümü: ön+arka birlikte, seçim kalıcı)
+d ok true errs []
+m ok true errs []
+## p6/tusb.js (USB/CAT: IC-7300, IC-7610; fabrika menüsü; günlük görev tohumları)
+ic7300 bench {"live":true,"cat":true,"rx":true,"txAud":true,"key":true,"ports":"COM8"}
+ic7300 errs []
+ic7300 factory "IC-7300 yayında ama metre 0 W gösteriyor: ses Hoparlör (USB Audio CODEC) aygıtına gidiyor ama telsiz USB sesini vericiye almıyor. Menü sekmesinde DATA MOD (SET > Connectors > MOD Input > DATA MOD) değ"
+ic7300 after USB "Tune: IC-7300 yayında. SW-102HF: 100 W, SWR 1,4." errs []
+ic7610 bench {"live":true,"cat":true,"rx":true,"txAud":true,"key":true,"ports":"COM9"}
+ic7610 errs []
+ic7610 factory "IC-7610 yayında ama metre 0 W gösteriyor: ses Hoparlör (USB Audio CODEC) aygıtına gidiyor ama telsiz USB sesini vericiye almıyor. Menü sekmesinde DATA1 MOD (SET > Connectors > MOD Input > DATA1 MOD) d"
+ic705 bench {"live":true,"cat":true,"rx":true,"txAud":true,"key":true,"ports":"COM3,COM4"}
+ic7610 after USB "Tune: IC-7610 yayında. SW-102HF: 100 W, SWR 1,4." errs []
+ic705 errs []
+ft891 bench {"live":true,"cat":true,"rx":true,"txAud":true,"key":true,"ports":"COM5,COM6,COM7"}
+ft891 errs []
+## p6/t10.js (Görev 10: duplexer ile iki anten)
+d tx HF        ["IC-705 20m bandında yayında: sinyal bölücüde LOW soketinden CP-VU8 antenine gidiyor, SWR 1,4. Aynı telsiz, aynı çıkış.","dddddddc"]
+d tx 2m        ["Oldu! IC-705 tek çıkıştan iki antene gitti: MX-62M HF'yi CP-VU8 antenine, 2 m'yi GP-9 antenine yolladı. Üç anten gerekirse üçlü bölücü (triplexer) lazım: Anten sayısını 3 yap.","dddddddd"]
+d errs [] sw 1240
+m tx HF        ["IC-705 20m bandında yayında: sinyal bölücüde LOW soketinden CP-VU8 antenine gidiyor, SWR 1,4. Aynı telsiz, aynı çıkış.","dddddddc"]
+m tx 2m        ["Oldu! IC-705 tek çıkıştan iki antene gitti: MX-62M HF'yi CP-VU8 antenine, 2 m'yi GP-9 antenine yolladı. Üç anten gerekirse üçlü bölücü (triplexer) lazım: Anten sayısını 3 yap.","dddddddd"]
+m errs [] sw 390
+## p6/t11.js (Görev 11: triplexer ile üç anten)
+d tx swapped   ["MX-2000: SWR 19,9. V-2M, 70cm bandına uymuyor: güç antene gitmez, geri döner. Başka bir anten ya da başka bir bant seç.","ddddc----"]
+d tx HF        ["IC-705 20m bandında yayında: sinyal bölücüde LOW soketinden 6BTV antenine gidiyor, SWR 1,4. Aynı telsiz, aynı çıkış.","dddddddc-"]
+d tx 2m        ["IC-705 2m bandında yayında: sinyal bölücüde MID soketinden V-2M antenine gidiyor, SWR 1,3. Aynı telsiz, aynı çıkış.","ddddddddc"]
+d tx 70cm      ["Oldu! IC-705 tek çıkıştan üç antene gitti: MX-2000 HF'yi 6BTV antenine, 2 m'yi V-2M antenine, 70 cm'yi V-70CM antenine yolladı.","ddddddddd"]
+d errs [] sw 1240
+m tx swapped   ["MX-2000: SWR 19,9. V-2M, 70cm bandına uymuyor: güç antene gitmez, geri döner. Başka bir anten ya da başka bir bant seç.","ddddc----"]
+m tx HF        ["IC-705 20m bandında yayında: sinyal bölücüde LOW soketinden 6BTV antenine gidiyor, SWR 1,4. Aynı telsiz, aynı çıkış.","dddddddc-"]
+m tx 2m        ["IC-705 2m bandında yayında: sinyal bölücüde MID soketinden V-2M antenine gidiyor, SWR 1,3. Aynı telsiz, aynı çıkış.","ddddddddc"]
+m tx 70cm      ["Oldu! IC-705 tek çıkıştan üç antene gitti: MX-2000 HF'yi 6BTV antenine, 2 m'yi V-2M antenine, 70 cm'yi V-70CM antenine yolladı.","ddddddddd"]
+m errs [] sw 390
+## p6/tsb4.js (serbest kurulum: ikinci telsiz, etkin telsiz seçimi)
+d chips IC-705 | IC-7300*
+d chips after IC-705 | IC-7300*
+d tx 7300      ["Yayın yok: IC-7300 antene bağlı değil. Antensiz yayın yapma; güç geri döner. Önce anten zincirini kur.","dc----"]
+d chips back IC-705* | IC-7300
+d tx 705       ["Yayın yok: IC-705 antene bağlı değil. Antensiz yayın yapma; güç geri döner. Önce anten zincirini kur.","dc----"]
+d 705 no ant   ["Yayın yok: IC-705 antene bağlı değil. Antensiz yayın yapma; güç geri döner. Önce anten zincirini kur.","dc----"]
+d 7300 ant     ["IC-7300 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddc---"]
+d chips end IC-705 | IC-7300*
+d errs [] sw 1240
+m chips IC-705 | IC-7300*
+m chips after IC-705 | IC-7300*
+m tx 7300      ["Yayın yok: IC-7300 antene bağlı değil. Antensiz yayın yapma; güç geri döner. Önce anten zincirini kur.","dc----"]
+m chips back IC-705* | IC-7300
+m tx 705       ["Yayın yok: IC-705 antene bağlı değil. Antensiz yayın yapma; güç geri döner. Önce anten zincirini kur.","dc----"]
+m 705 no ant   ["Yayın yok: IC-705 antene bağlı değil. Antensiz yayın yapma; güç geri döner. Önce anten zincirini kur.","dc----"]
+m 7300 ant     ["IC-7300 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddc---"]
+m chips end IC-705 | IC-7300*
+m errs [] sw 390
+## p6/tgzv.js (Diamond GZV4000: arka terminal, serbest kurulum)
+d wired        ["Güç kaynağı açıldı: 13,8 V.","c-----"]
+d on           ["IC-7300 açıldı, alışta 0,9 A çekiyor.","dc----"]
+d errs [] sw 1240
+m wired        ["Güç kaynağı açıldı: 13,8 V.","c-----"]
+m on           ["IC-7300 açıldı, alışta 0,9 A çekiyor.","dc----"]
+m errs [] sw 390
+## p6/t12.js (Görev 12: koaks anahtarı, bir anten iki telsiz)
+d tx 705 (pos 1) ["IC-705 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddddddc"]
+d tx 7300 wrong pos ["IC-7300 yayında ama anahtar öbür konumda: anahtar 1. konumda, IC-7300 ise 2. sokete bağlı. Anahtarı çevir.","ddddddc"]
+d knob         ["Anahtar 2. konumda: ortak (COM) soket 2. numaralı sokete bağlandı.","ddddddc"]
+d tx 7300 pos 2 ["Oldu! Tek anten, iki telsiz: IC-705 ve IC-7300 CX-210A ile aynı CP-VU8 antenini sırayla kullandı. Anahtar aynı anda yalnız birini bağlar: iki telsiz birlikte yayın yaparsa biri ötekinin gücü","ddddddd"]
+d errs [] sw 1240
+m tx 705 (pos 1) ["IC-705 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddddddc"]
+m tx 7300 wrong pos ["IC-7300 yayında ama anahtar öbür konumda: anahtar 1. konumda, IC-7300 ise 2. sokete bağlı. Anahtarı çevir.","ddddddc"]
+m knob         ["Anahtar 2. konumda: ortak (COM) soket 2. numaralı sokete bağlandı.","ddddddc"]
+m tx 7300 pos 2 ["Oldu! Tek anten, iki telsiz: IC-705 ve IC-7300 CX-210A ile aynı CP-VU8 antenini sırayla kullandı. Anahtar aynı anda yalnız birini bağlar: iki telsiz birlikte yayın yaparsa biri ötekinin gücü","ddddddd"]
+m errs [] sw 390
+## p6/tcat.js (katalog penceresi: oynanabilir kayıtlar, arama, tür süzgeci)
+60 69 kayıt · İlk 60 gösteriliyor, aramayı daralt. [] 0 []
+## p6/t17.js (serbest kurulum: ＋/－ ile telsiz ve anten yuvası)
+m start ant,r1,pc,ifc,pw,acc,tun | Telsiz＋Anten (1/3) ＋－
+m +radio ant,r1,r2,pc,ifc,pw,acc,tun
+m +ant+ant ant,ant2,ant3,r1,r2,pc,ifc,pw,acc,tun | Telsiz－Anten (3/3) ＋－
+m add:ant disabled at 3 true
+m -ant -radio ant,ant2,r1,pc,ifc,pw,acc,tun | Telsiz＋Anten (2/3) ＋－
+m errs []
+d start ant,r1,pc,ifc,pw,acc,tun | Telsiz＋Anten (1/3) ＋－
+d +radio ant,r1,r2,pc,ifc,pw,acc,tun
+d +ant+ant ant,ant2,ant3,r1,r2,pc,ifc,pw,acc,tun | Telsiz－Anten (3/3) ＋－
+d add:ant disabled at 3 true
+d -ant -radio ant,ant2,r1,pc,ifc,pw,acc,tun | Telsiz＋Anten (2/3) ＋－
+d errs []
+## p6/t18.js (görev çubuğu: tek Anten/Telsiz düğmesi + etiketli seçici)
+start 1İlk ışık* | 2Telsiz | 3Anten | 4Bağlantı yuvası | 5Telsiz kontrolü | 6Log akışı | 7Ağ ve uzaktan | 8Tuner | ∞Serbest kurulum | ★Arızayı bul | vsel:  => 
+m3 Anten sayısı:123 => 1* 2 3 Anten bağla, SWR oku
+3 antenna Anten sayısı:123 => 1 2 3* Tek telsiz, üç anten 1İlk ışık | 2Telsiz | 3Anten* | 4Bağlantı yuvası | 5Telsiz kontrolü | 6Log akışı | 7Ağ ve uzaktan | 8Tuner | ∞Serbest kurulum | ★Arızayı bul
+1 antenna Anten bağla, SWR oku
+share Telsiz görevi:Güç bütçesiBölücüKoaks anahtarı => Güç bütçesi* Bölücü Koaks anahtarı İki telsiz, bir kaynak
+switch Bir anten, iki telsiz
+m1 vsel empty: ""
+errs []
+## p6/t16.js (çekmece haznesi: sürükleyince beliren hazne, dokunarak da)
+m ghost true dock while dragging true [] <button id="dock" type="button" aria-label="Çekmece"><span aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" strok
+m after drop placed false dock hidden true msg Icom IC-705 çekmeceye döndü.
+m after dock tap placed false dock hidden true
+m errs []
+d ghost true dock while dragging true [] <button id="dock" type="button" aria-label="Çekmece"><span aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" strok
+d after drop placed false dock hidden true msg Icom IC-705 çekmeceye döndü.
+d after dock tap placed false dock hidden true
+d errs []
+## p6/t15.js (IC-7300MK2: güç, yayın, USB-C)
+d placed       ["Icom IC-7300MK2 masaya kondu; kutusundan çıkan DC kablosu kablo tepsisine geldi.","c-----"]
+d wired        ["Güç kaynağı açıldı: 13,8 V.","c-----"]
+d power on     ["IC-7300MK2 açıldı, alışta 0,7 A çekiyor.","dc----"]
+d tx on 20m    ["IC-7300MK2 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddc---"]
+d usb-c to radio ["USB-C · 1 m → IC-7300MK2 USB: oturdu.","ddc---"]
+d usb-a to pc  ["USB-A · 1 m → Bilgisayar USB 1: oturdu.","ddc---"]
+d errs []
+m placed       ["Icom IC-7300MK2 masaya kondu; kutusundan çıkan DC kablosu kablo tepsisine geldi.","c-----"]
+m wired        ["Güç kaynağı açıldı: 13,8 V.","c-----"]
+m power on     ["IC-7300MK2 açıldı, alışta 0,7 A çekiyor.","dc----"]
+m tx on 20m    ["IC-7300MK2 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddc---"]
+m usb-c to radio ["USB-C · 1 m → IC-7300MK2 USB: oturdu.","ddc---"]
+m usb-a to pc  ["USB-A · 1 m → Bilgisayar USB 1: oturdu.","ddc---"]
+m errs []
+## p6/t14.js (adaptörler: N ve BNC adaptörle IC-705 + X50N yayını)
+d x50 placed   ["Diamond X50N yerine oturdu.","dc----"]
+d feed on N no adapter ["Olmaz: PL-259 · 15 m · 1 bu sokete girmez (N dişi).","dc----"]
+d adapter on   ["Generic N male → SO-239 sokete takıldı. Kablo ucu artık \"SO-239 (UHF dişi)\" ister.","dc----"]
+d feed on adapter ["PL-259 · 15 m · 1 → X50N FEED: oturdu.","dc----"]
+d feed to BNC radio, no adapter ["Olmaz: PL-259 · 15 m · 2 bu sokete girmez (BNC dişi).","dc----"]
+d adapter on radio ["Generic SO-239 → BNC male sokete takıldı. Kablo ucu artık \"SO-239 (UHF dişi)\" ister.","dc----"]
+d feed to radio ["PL-259 · 15 m · 2 → IC-705 ANT: oturdu.","dc----"]
+d tx 705 via adapter ["IC-705 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddc---"]
+d adapter on busy ["PL-259 · 15 m · 1 elinde: şimdi bir sokete dokun.","ddc---"]
+d errs []
+m x50 placed   ["Diamond X50N yerine oturdu.","dc----"]
+m feed on N no adapter ["Olmaz: PL-259 · 15 m · 1 bu sokete girmez (N dişi).","dc----"]
+m adapter on   ["Generic N male → SO-239 sokete takıldı. Kablo ucu artık \"SO-239 (UHF dişi)\" ister.","dc----"]
+m feed on adapter ["PL-259 · 15 m · 1 → X50N FEED: oturdu.","dc----"]
+m feed to BNC radio, no adapter ["Olmaz: PL-259 · 15 m · 2 bu sokete girmez (BNC dişi).","dc----"]
+m adapter on radio ["Generic SO-239 → BNC male sokete takıldı. Kablo ucu artık \"SO-239 (UHF dişi)\" ister.","dc----"]
+m feed to radio ["PL-259 · 15 m · 2 → IC-705 ANT: oturdu.","dc----"]
+m tx 705 via adapter ["IC-705 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddc---"]
+m adapter on busy ["PL-259 · 15 m · 1 elinde: şimdi bir sokete dokun.","ddc---"]
+m errs []
+## p6/t13.js (hasar modeli: T yakar, koaks anahtarı ve duplexer korur)
+d T wired      ["PL-259 · 15 m · 2 → UHF T adapter (SO-239 x3) COM: oturdu.","dcddd--"]
+d tx 705 via T ["IC-705 yayın yaptı; aynı hatta filtre olmadığı için 5 W IC-7300 telsizinin anten girişine geçti. IC-7300 yandı. Alıcı girişi yalnız yaklaşık 1 W taşır (oyun varsayımı). Duplexer/triplexer ya","dcdddd-"]
+d chips IC-705,IC-7300 ✖
+d switch tx 705 ["IC-705 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddddddc"]
+d chips IC-705,IC-7300
+d duplexer tx 7300 ["IC-7300 20m bandında yayında: MX-62M LOW soketinden geçirdi, kayıp 0,2 dB, SWR 1,4.","dc----"]
+d chips duplexer IC-705,IC-7300
+d errs []
+m T wired      ["PL-259 · 15 m · 2 → UHF T adapter (SO-239 x3) COM: oturdu.","dcddd--"]
+m tx 705 via T ["IC-705 yayın yaptı; aynı hatta filtre olmadığı için 5 W IC-7300 telsizinin anten girişine geçti. IC-7300 yandı. Alıcı girişi yalnız yaklaşık 1 W taşır (oyun varsayımı). Duplexer/triplexer ya","dcdddd-"]
+m chips IC-705,IC-7300 ✖
+m switch tx 705 ["IC-705 yayında, doğrudan antene. Arada metre yok: SWR okunmuyor.","ddddddc"]
+m chips IC-705,IC-7300
+m duplexer tx 7300 ["IC-7300 20m bandında yayında: MX-62M LOW soketinden geçirdi, kayıp 0,2 dB, SWR 1,4.","dc----"]
+m chips duplexer IC-705,IC-7300
+m errs []
+## p6/scan.js (tr/en anahtar eşliği, her görev ve dil için metin taraması)
+PARITY 0
+errs []
+## p6/fuzz.js (rastgele dokunma ve sürükleme, 2 ekran, 3 tohum)
+phone errs []
+desk errs []
+phone errs []
+desk errs []
+phone errs []
+desk errs []
+## p6/t19.js (ters kutup: telsiz açılmaz, uçlar düzelince açılır)
+rev blocked true
+after fix radio on true
+errs []
+## p5/gpng.js (günlük kart: PNG kaydet, sahte downloads ile)
+  save btn 1
+  saved {"name":"qso-ready-2026-12-05.png","size":81095,"type":"image/png","hdr":[137,80,78,71,13,10,26,10]} msg ["Kart kaydedildi.","dddd"]
+  errs [] sw 1240
+## p5/g.js (günlük, nadir arızalı günler dahil)
+2026-12-05 ic7300 small,mrev,drv,baud ["Bugün 4 arıza var. Nereden başlayacağın sende.","dcd-"]
+  end ["Hepsi bulundu! 4 arıza, 15 hamle, 0:09. IC-7300 100 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2027-01-27 ic7610 small,feed,ptt,dmod ["Today there are 4 faults. Where you start is up to you.","dcd-"]
+  end ["All found! 4 faults, 13 moves, 0:07. The IC-7610 is on air with 100 W, SWR 1.4. New faults tomorrow.","dddd"]
+  errs [] sw 390
+2027-01-04 ic7610 dc,mvu,dmod,ain ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 12 hamle, 0:10. IC-7610 100 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2026-12-07 ic7300 mains,mrev,port,dmod ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 9 hamle, 0:05. IC-7300 100 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2027-01-08 ic7300 mains,moff,ptt,ain ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Hepsi bulundu! 4 arıza, 7 hamle, 0:06. IC-7300 100 W ile yayında, SWR 1,4. Yarın yeni arızalar.","dddd"]
+  errs [] sw 1240
+2026-12-09 ic705 rev,mvu,dmod,rig ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Kutuplar ters! Kırmızı uç + terminale, siyah uç − terminale. Kılavuz: DC kablonun kutuplarını asla ters bağlama. Şalteri kapat, uçları değiş","c---"]
+  errs [] sw 1240
+2026-12-10 ft891 rev,mrev,ptt,ain ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Kutuplar ters! Kırmızı uç + terminale, siyah uç − terminale. Kılavuz: DC kablonun kutuplarını asla ters bağlama. Şalteri kapat, uçları değiş","c---"]
+  errs [] sw 1240
+2026-12-11 ic705 dc,feed,drv,aout ["Bugün 4 arıza var. Nereden başlayacağın sende.","c---"]
+  end ["Tune çalışmadı: WSJT-X Icom IC-705 ile CAT bağlantısı kuramadı (Rig control error).","c---"]
+  errs [] sw 1240
+faults seen {"small":2,"mrev":3,"drv":2,"baud":1,"feed":2,"ptt":3,"dmod":4,"dc":2,"mvu":2,"ain":3,"mains":2,"port":1,"moff":1,"rev":2,"rig":1,"aout":1}
+## sonuç
+hata yok

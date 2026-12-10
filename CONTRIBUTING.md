@@ -21,4 +21,4 @@ Thanks for helping with QSO Ready Game. By contributing you agree that your work
 
 ## Bugs and ideas
 
-Open an issue with the mission, the steps and a screenshot. The 🐞 button in the game copies the context for you.
+Open an issue with the mission, the steps and a screenshot. The report button (bug icon) in the game copies the context for you.

@@ -5,7 +5,8 @@ R=$(cd "$(dirname "$0")/.." && pwd); T=$(date -u +%Y%m%dT%H%M%SZ); O="$R/AUDIT/t
 { echo "# $T  $1"; echo "## build"; (cd "$R/qsoready" && cat src/head.js src/tail.js > src/game.js && python3 build.py ../shackvault/out)
   echo "## sha256 qso-ready.html"; sha256sum "$R/qsoready/qso-ready.html"
   echo "## sha256 docs/index.html (yayınlanan sayfa)"; sha256sum "$R/docs/index.html"
-  echo "## p6/tdocs.js (yayınlanan sayfa: tam belge, UTF-8, telefon genişliği, gömülü yazı tipi, dış istek yok)"; (cd "$R/p6" && timeout 100 node tdocs.js 2>&1 | grep -E " page | errs")
+  echo "## p6/tdocs.js (yayınlanan sayfa: tam belge, UTF-8, telefon genişliği, web fontu yok, dış istek yok)"; (cd "$R/p6" && timeout 100 node tdocs.js 2>&1 | grep -E " page | errs")
+  echo "## p6/tfam.js (aprsagent.com aile görünümü: çubuk, alt bilgi, yasal bölüm, tema düğmesi, kontrast ≥ 4,5, telefonda 16 px)"; (cd "$R/p6" && timeout 100 node tfam.js 2>&1 | grep -E " light | dark | look | errs")
   echo "## chk (metin taraması)"; (cd "$R/p5" && timeout 200 node chk.js 2>&1 | grep -E "^(tr|en) ")
   echo "## p4/t.js (M1-M3)"; (cd "$R/p4" && timeout 300 node t.js 2>&1 | grep -E "errs| win ")
   echo "## p5/t.js (M4)"; (cd "$R/p5" && timeout 300 node t.js 2>&1 | grep -E "errs|tune ok")
