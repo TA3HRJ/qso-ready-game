@@ -34,9 +34,9 @@ python3 build.py ../shackvault/out
 
 `AUDIT/test-all.sh` runs the whole regression suite (Playwright, Node) and writes a timestamped log to `AUDIT/tests/`. It fails loudly if a section crashes. `AUDIT/LOG.md` records every change and every known limit; `AUDIT/PROTOKOL.md` is the working protocol.
 
-## Data: ShackVault
+## Data: TA3HX ShackVault
 
-`shackvault/out/ShackVault.json` is the device database (radios, supplies, antennas, cables, adapters). The honesty rule: a value that is not read from a real source is stored as `verified: false` with a `verify` note, and the game and `AUDIT/LOG.md` say so. Please do not "fix" a value without a source.
+`shackvault/out/ShackVault.json` (TA3HX ShackVault) is the device database (radios, supplies, antennas, cables, adapters). The honesty rule: a value that is not read from a real source is stored as `verified: false` with a `verify` note, and the game and `AUDIT/LOG.md` say so. Please do not "fix" a value without a source.
 
 ## Contribute / Katkı
 
@@ -57,8 +57,11 @@ Code and data structure: [MIT](LICENSE). The page uses system fonts only and mak
 
 ## Trademarks and disclaimer
 
-Brand, product, organisation and company names in this game (e.g. Icom, Yaesu, Kenwood, AnyTone, Diamond, Comet, Digirig) may be trademarks or registered trademarks of their respective owners and are used only for identification. This project is not affiliated with, endorsed, approved or sponsored by any organisation or manufacturer named. The licence grants no rights in these names.
+Brand, product, organisation and company names in this game (e.g. Icom, Yaesu, Kenwood, AnyTone, Diamond, Comet, Digirig) may be trademarks or registered trademarks of their respective owners and are used only for identification.
 
+Names shown with ® in their owner's own documents (checked 2026-12-11): Icom® (Icom Incorporated, Japan), AnyTone® (Qixiang Electron Science & Technology Co., Ltd.), Powerpole® (Anderson Power Products, Inc.), Ham Radio Deluxe® (HRD Software, LLC). Other names carry no sign here because no such evidence was found, not because they are unregistered. This project is not affiliated with, endorsed, approved or sponsored by any organisation or manufacturer named. The licence grants no rights in these names.
+
+- Setting up an amateur radio station and transmitting requires a licence: in Türkiye the Amateur Radio Certificate and callsign issued by the Directorate General of Coastal Safety (Kıyı Emniyeti Genel Müdürlüğü, KEGM), elsewhere a licence from your country's authority. Listening alone needs no licence. This game is an educational simulation and does not replace a licence. For a real installation, follow the regulations in force and the manufacturer's instructions. Exam prep (Türkiye): https://sinav.aprsagent.com/
 - This is a game, not an installation manual for a real station. Device values are compiled from the ShackVault catalogue and manufacturer documents; unverified values are marked as such. Transcription errors are possible; check the device manual before you build.
 - Electrical and antenna work carries real danger. Staying within your licence, the band plan and safety rules (fuse, polarity) is your responsibility.
 - Device drawings are representative, not product photographs.
