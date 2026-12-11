@@ -456,7 +456,9 @@ const isCoax=c=>IT[c].d.cable.kind==='coax';
 // a radio's own DC cable comes out of its box with it (free bench only; mission 1 still teaches choosing the cable)
 function SUP(rk){const c=cabFor(rk);return c&&/supplied/.test(IT[c].d.model)?c:null}
 function SUPSET(){return RADIOS.map(SUP).filter(Boolean)}
-function shownItems(){return M().free?M().items.filter(k=>!SUPSET().includes(k)):M().items}
+// v45: devices the mission starts with on the bench (e.g. both radios in mission 12) also live in the drawer, so a burnt one taken off can be replaced
+function startOwn(m){try{const st=m.start?m.start():{};return Object.values(st.place||{}).filter(k=>k&&IT[k])}catch(e){return[]}}
+function shownItems(){const m=M();if(m.free)return m.items.filter(k=>!SUPSET().includes(k));const ex=startOwn(m).filter(k=>!m.items.includes(k));return ex.length?[...ex,...m.items]:m.items}
 // the drawer is a cabinet: one labelled drawer per kind of part. A drawer the player opened or shut stays so (qsor-drw);
 // otherwise it opens by itself when it holds a part the current step needs. DWL is what is on screen, so a change slides.
 const TMR=[['Icom','Icom Incorporated (Japan)'],['AnyTone','Qixiang Electron Science & Technology Co., Ltd.'],['Anytone','Qixiang Electron Science & Technology Co., Ltd.'],['Powerpole','Anderson Power Products, Inc.'],['Ham Radio Deluxe','HRD Software, LLC']];
@@ -1620,7 +1622,7 @@ function ambSync(E){const rk=R1(),on=!!(rk&&S.on[rk]),m=SND&&!LST&&on?ambKind(on
  if(m!==AMBM){if(AMBN){AMBN.stop();AMBN=null}AMBM=m;
  if(m!=='off')try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();AMBN=ambBuild(m)}catch(e){AMBM=''}}
  document.documentElement.dataset.amb=AMBN?AMBM:m==='off'?'off':'fail'}
-const VER='44';
+const VER='45';
 // bug report: a dialog that gathers non-personal context; copy, save as file, or send to the artifact's own store when the page has one
 let DB=null;try{const u=window.claude&&window.claude.use;if(u)u('db').then(d=>{DB=d}).catch(()=>{})}catch(e){}
 function bugCtx(){const E=ev(),st=curStep(E),m=M(),on=Object.keys(S.on).filter(k=>S.on[k]);

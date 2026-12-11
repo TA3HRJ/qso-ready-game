@@ -306,3 +306,9 @@ Kurallar: AUDIT/PROTOKOL.md · Tasarım notları: AUDIT/TASARIM-NOTLARI.md
 - Düzeltme: geniş ekranda her cihaz kendi sırasında (telsiz 160, dizüstü 120, diğer 130 px); telefonda telsiz sırası 230 px, böylece IC-705'in iki yan yüzü alt alta, etiketleri ayrı. İnce yüzler (dizüstü yanları) en az 30 px yüksekliğinde çiziliyor; soket konumları oranla aynı.
 - Test: yeni p6/trear.js (görev 4, 390/1000/1280 px): farklı cihazların panelleri üst üste binmiyor, dizüstü yan yüzü en az 30 px. v43 derlemesinde çalıştırıldığında 390 px'te 16, 1280 px'te 9 px buldu (yakalıyor). Sınır: test panel dikdörtgenlerine bakıyor; etiket yazılarının çakışmasını ölçmüyor, onlara 390 ve 1280 px ekran görüntüsüyle bakıldı.
 - Test: `AUDIT/tests/20261211T153143Z.txt` → hata yok (günlük görev 8/8).
+
+## Yanan telsizin yerine yenisi (sürüm 45)
+- İstek: TA3HX ekran görüntüsüyle bildirdi (görev 12, "Bir anten, iki telsiz"): telsiz yandı, çekmecede başka telsiz yok. Neden: görev 12 (ve 7, 9 gibi) telsizleri ve güç kaynağını masada hazır başlatıyor, ama bu parçalar görevin çekmece listesinde yoktu. Yanan telsizi masadan çıkarınca oyun "yerine yenisi konabilir" diyordu, ama koyacak telsiz çekmecede görünmüyordu.
+- Düzeltme: görevin masada başlattığı cihazlar artık kendi çekmecesinde de duruyor ("masada" diye soluk). Kapatılıp çekmeceye bırakılan cihaz geri parça olur ve yeniden takılabilir; yanmış telsizde yanık işareti çıkarınca silinir, takılan "yenisi" çalışır (bu mantık eskiden de vardı, yalnız çekmecede görünmüyordu).
+- Test: yeni p6/tswap.js (görev 12): başta Telsizler çekmecesinde iki telsiz "masada"; IC-7300 kapatılıp çekmeceye bırakılınca çekmecede parça olarak görünüyor; yerine takılınca oturuyor. Yanma senaryosu otomatik olarak üretilmedi (iki telsizi tee ile bağlayıp yayın yapmak gerekiyor); çıkarma kodu yanık işaretini sildiği için aynı yoldan geçiyor.
+- Test: `AUDIT/tests/20261211T163110Z.txt` → hata yok (günlük görev 8/8).
