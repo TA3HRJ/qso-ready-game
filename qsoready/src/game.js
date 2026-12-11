@@ -86,6 +86,7 @@ function bench(nu){const s=SAVE.m1;let r=PICK&&PICK.r&&(!nu||PCR.includes(PICK.r
  const c=cabFor(r),att={cord:'wall'};CAB[c].forEach(e=>{const n=END[e];if(!n.leg)att[e]=r+'.'+dcPort(IT[r].d).id;else att[e]=p+'.'+IT[p].d.ports.find(q=>q.dir==='out'&&q.pol===n.leg.pol&&mates(n.conn,q.conn)).id});
  return{place:{r1:r,pw:p},out:{[c]:true},att,on:{[p]:true,[r]:true}}}
 const A2=()=>S.meta.a,B2=()=>S.meta.b;
+const ADPK=Object.keys(IT).filter(k=>IT[k].kind==='adp');// every coax mission gets the adapter drawer (v43)
 const MISSIONS=[
  {id:'m1',items:DCN,open:['r1','pw'],
   steps:[{ok:E=>!!E.pk,h:()=>({slot:'pw',items:PSUS})},{ok:()=>!!R1(),h:()=>({slot:'r1',items:pickR()})},{ok:E=>E.mains,h:()=>({cord:1})},
@@ -97,31 +98,31 @@ const MISSIONS=[
    {ok:()=>!!S.flags['tx_'+B2()],h:E=>needOn(B2(),E)||{act:'tx:'+B2(),view:'front'}},{ok:()=>!!S.flags['tx_'+A2()],h:E=>needOn(A2(),E)||{act:'tx:'+A2(),view:'front'}},
    {ok:()=>!!S.flags.both,h:E=>needOn(A2(),E)||needOn(B2(),E)||{act:S.tx[B2()]?'tx:'+A2():'tx:'+B2(),view:'front'}}],
   winO:E=>{const a=IT[A2()].d,b=IT[B2()].d,P=E.P.output,t=a.power_in.tx_a_max+b.power_in.tx_a_max;return{a:a.model,b:b.model,ta:nf(a.power_in.tx_a_max),tb:nf(b.power_in.tx_a_max),t:nf(t),c:P.a_cont,p:P.a_peak,v:t<=P.a_cont?'ok':'peak'}}},
- {id:'m3',band:1,items:[...DCN,'cpvu8','gp9','btv','sw102','sw102hf','jpp','jbp','feed','wire','atu','ah705','ahc'],open:['r1','pw','ant','acc','tun'],ptt:1,
+ {id:'m3',band:1,items:[...DCN,'cpvu8','gp9','btv','sw102','sw102hf','jpp','jpp2','jbp','feed','wire','atu','ah705','ahc',...ADPK],open:['r1','pw','ant','acc','tun'],ptt:1,
   start:bench,
   steps:[{ok:()=>!!S.place.ant,h:()=>({slot:'ant',items:pickA()})},{ok:E=>E.rf.feedAt,h:()=>({items:COAX,socks:[S.place.ant+'.feed'],view:'front'})},
    {ok:()=>!!S.place.acc,h:()=>({slot:'acc',items:METERS})},
    {ok:E=>E.rf.r2m,h:E=>({items:COAX,socks:[E.rf.ra,E.rf.mt],view:'sock'})},{ok:E=>E.rf.m2a,h:E=>({socks:[E.rf.ma,E.rf.af]})},
    {ok:()=>!!S.on[S.place.acc],h:()=>({act:'pwr:'+S.place.acc})},{ok:()=>!!S.flags.swr,h:E=>needOn(R1(),E)||{act:'tx:'+R1(),view:'front'}}],
   winO:E=>{const r=IT[R1()].d;return{r:r.model,w:r.tx_power_max_w,s:nf(swrSeen(S.place.ant)),f:nf(GAME.mhz),m:IT[S.place.acc].d.model}}},
- {id:'m4',items:[...DCU,'cpvu8','sw102','sw102hf','jpp','jbp','feed','pc','dgr','umb','umc','ub','uc','dr891'],open:['r1','pw','ant','acc','pc','ifc'],
+ {id:'m4',items:[...DCU,'cpvu8','sw102','sw102hf','jpp','jbp','feed','pc','dgr','umb','umc','ub','uc','dr891',...ADPK],open:['r1','pw','ant','acc','pc','ifc'],
   start:m4start,
   steps:[{ok:()=>!!S.place.pc,h:()=>({slot:'pc',items:ofKind('pc')})},{ok:E=>!!E.pc&&E.pc.seen.includes(R1()),h:E=>!R1()?nR(E):{items:USBS,view:'sock'}},
    {ok:E=>!!E.pc&&E.pc.ports.some(p=>p.dk===R1()),h:()=>({pc:'dev',pcEl:'drv'})},
    {ok:E=>S.pc.cat==='ok'&&!!E.pc&&E.pc.cat,h:E=>nR(E)||{pc:'wsjt',pcEl:'cat'}},{ok:E=>!!E.pc&&E.pc.rx,h:E=>nR(E)||{pc:'wsjt',pcEl:'ain'}},
    {ok:()=>!!S.flags.tune,h:E=>nR(E)||{pc:'wsjt',pcEl:'tune'}}],
   winO:E=>{const r=IT[R1()].d,pc=S.pc,P=E.pc;return{r:r.model,p:pc.port,b:pc.baud,t:pc.ptt+(pc.ptt==='RTS'||pc.ptt==='DTR'?' · '+pc.pport:''),o:audName(pc.aout,'out'),w:r.tx_power_max_w}}},
- {id:'m5',hrd:1,items:[...DCU,'cpvu8','sw102','sw102hf','jpp','jbp','feed','pc','dgr','umb','umc','ub','uc','dr891'],open:['r1','pw','ant','acc','pc','ifc'],
+ {id:'m5',hrd:1,items:[...DCU,'cpvu8','sw102','sw102hf','jpp','jbp','feed','pc','dgr','umb','umc','ub','uc','dr891',...ADPK],open:['r1','pw','ant','acc','pc','ifc'],
   start:m5start,
   steps:[{ok:E=>!!E.pc&&E.pc.hrdUp,h:()=>({pc:'prg'})},{ok:E=>S.pc.cat==='ok'&&S.pc.rig===HRDR&&!!E.pc&&E.pc.hrdUp,h:()=>({pc:'wsjt',pcEl:'rig'})},
    {ok:E=>S.pc.dmok==='ok'&&S.pc.dm==='hrd'&&!!E.pc&&E.pc.hrdUp,h:()=>({pc:'prg'})},{ok:E=>S.pc.jsok==='ok'&&S.pc.js==='hrd'&&!!E.pc&&E.pc.hrdUp,h:()=>({pc:'prg'})},
    {ok:()=>!!S.flags.tuneH,h:E=>nR(E)||{pc:'wsjt',pcEl:'tune'}}],
   winO:E=>{const r=IT[R1()].d;return{r:r.model,p:S.pc.hrd.port,w:r.tx_power_max_w}}},
- {id:'m6',log:1,items:[...DCU,'cpvu8','sw102','sw102hf','jpp','jbp','feed','pc','dgr','umb','umc','ub','uc','dr891'],open:['r1','pw','ant','acc','pc','ifc'],
+ {id:'m6',log:1,items:[...DCU,'cpvu8','sw102','sw102hf','jpp','jbp','feed','pc','dgr','umb','umc','ub','uc','dr891',...ADPK],open:['r1','pw','ant','acc','pc','ifc'],
   start:m6start,
   steps:[{ok:E=>lgOk('wsjtx')&&lgOk('js8'),h:()=>({})},{ok:E=>lgOk('dm')&&lgOk('sdrc'),h:()=>({})},{ok:()=>!!S.log.tested.up&&lgEv().upOk,h:()=>({})}],
   winO:E=>({})},
- {id:'m7',mux:1,band:1,ptt:1,items:['cpvu8','mx62','mx2000','jpp','jpp2','feed'],open:['r1','r2','pw','ant','acc'],
+ {id:'m7',mux:1,band:1,ptt:1,items:['cpvu8','mx62','mx2000','jpp','jpp2','feed',...ADPK],open:['r1','r2','pw','ant','acc'],
   start:m7start,
   steps:[{ok:()=>!!S.place.ant,h:()=>({slot:'ant',items:['cpvu8']})},{ok:()=>!!S.place.acc,h:()=>({slot:'acc',items:MUXS})},
    {ok:E=>!!E.mx&&E.mx.feed,h:E=>({items:COAX,socks:[S.place.acc+'.ant',S.place.ant+'.feed'],view:'front'})},
@@ -138,7 +139,7 @@ const MISSIONS=[
    {ok:E=>!!E.net&&E.net.srvUp,h:()=>({pc:'net'})},
    {ok:()=>!!S.flags.remote,h:()=>({pc:'net'})}],
   winO:E=>({r:rFull(E.net.nr),v:E.net.dev[E.net.nr].via,ip:S.net.hrd.ip,p:S.net.hrd.port})},
- {id:'m9',band:1,ptt:1,items:['wire','atu','ah705','jpp','jbp','ahc','feed'],open:['r1','pw','ant','tun'],
+ {id:'m9',band:1,ptt:1,items:['wire','atu','ah705','jpp','jpp2','jbp','ahc','feed',...ADPK],open:['r1','pw','ant','tun'],
   start:m9start,
   steps:[{ok:()=>S.place.ant==='wire',h:()=>({slot:'ant',items:['wire']})},{ok:()=>!!S.place.tun,h:()=>({slot:'tun',items:TUNERS})},
    {ok:E=>!!E.rf.tun&&!!E.rf.af&&E.rf.tun.ant===E.rf.af,h:E=>({items:COAX,socks:[S.place.ant+'.feed',S.place.tun+'.ant'],view:'front'})},
@@ -146,14 +147,14 @@ const MISSIONS=[
    {ok:()=>!!S.flags.heardBad,h:()=>({})},{ok:()=>!!S.flags.tuned,h:E=>needOn(R1(),E)||{act:'atu:'+S.place.tun}},
    {ok:()=>!!S.flags.heardClear,h:()=>({})},{ok:()=>!!S.flags.tunTx,h:E=>needOn(R1(),E)||{act:'tx:'+R1(),view:'front'}}],
   winO:E=>({r:rName(R1()),a:IT.wire.d.model,t:itemName(S.place.tun),b:BAND(),s:nf(swrOf('wire'))})},
- {id:'m10',dx:1,band:1,ptt:1,items:['cpvu8','btv','gp9','mx62','mx2000','jbp','feed','feed2'],open:['r1','pw','ant','ant2','acc'],
+ {id:'m10',dx:1,band:1,ptt:1,items:['cpvu8','btv','gp9','mx62','mx2000','jbp','feed','feed2',...ADPK],open:['r1','pw','ant','ant2','acc'],
   start:m10start,
   steps:[{ok:()=>!!S.place.ant,h:()=>({slot:'ant',items:['cpvu8','btv']})},{ok:()=>!!S.place.ant2,h:()=>({slot:'ant2',items:['gp9','cpvu8']})},{ok:()=>!!S.place.acc,h:()=>({slot:'acc',items:MUXS})},
    {ok:E=>!!E.dx&&E.dx.com,h:E=>({items:['jbp'],socks:[E.dx?E.dx.rk&&E.dx.rk+'.'+antPort(IT[E.dx.rk].d).id:'',S.place.acc+'.ant']})},
    {ok:E=>dxOk(E,14.1,'20m'),h:()=>({items:['feed','feed2'],socks:dxSocks(14.1,S.place.ant)})},{ok:E=>dxOk(E,145,'2m'),h:()=>({items:['feed','feed2'],socks:dxSocks(145,S.place.ant2)})},
    {ok:()=>!!S.flags.dxHF,h:E=>needOn(R1(),E)||{act:'tx:'+R1(),view:'front'}},{ok:()=>!!S.flags.dxVHF,h:()=>({})}],
   winO:E=>{const X=E.dx,p=n=>X&&X.on[(mxPass(X.mk,n)[0]||{}).id];return{r:rName(R1()),m:IT[S.place.acc].d.model,a:IT[p(14.1)||S.place.ant].d.model,b:IT[p(145)||S.place.ant2].d.model}}},
- {id:'m11',dx:1,band:1,ptt:1,items:['btv','cpvu8','v2m','v70','gp9','mx62','mx2000','jbp','feed','feed2','feed3'],open:['r1','pw','ant','ant2','ant3','acc'],
+ {id:'m11',dx:1,band:1,ptt:1,items:['btv','cpvu8','v2m','v70','gp9','mx62','mx2000','jbp','feed','feed2','feed3',...ADPK],open:['r1','pw','ant','ant2','ant3','acc'],
   start:m10start,
   steps:[{ok:()=>!!S.place.ant&&!!S.place.ant2&&!!S.place.ant3,h:()=>{const k=['ant','ant2','ant3'].find(z=>!S.place[z]);return{slot:k,items:{ant:['btv','cpvu8'],ant2:['v2m','gp9'],ant3:['v70','gp9']}[k]}}},
    {ok:()=>!!S.place.acc&&IT[S.place.acc].d.ports.length>=4,h:()=>({slot:'acc',items:['mx2000']})},
@@ -161,7 +162,7 @@ const MISSIONS=[
    {ok:E=>dxOk(E,14.1,'20m'),h:()=>({items:['feed','feed2','feed3'],socks:dxSocks(14.1,S.place.ant)})},{ok:E=>dxOk(E,145,'2m'),h:()=>({items:['feed','feed2','feed3'],socks:dxSocks(145,S.place.ant2)})},{ok:E=>dxOk(E,433,'70cm'),h:()=>({items:['feed','feed2','feed3'],socks:dxSocks(433,S.place.ant3)})},
    {ok:()=>!!S.flags.dxHF,h:E=>needOn(R1(),E)||{act:'tx:'+R1(),view:'front'}},{ok:()=>!!S.flags.dxVHF,h:()=>({})},{ok:()=>!!S.flags.dxUHF,h:()=>({})}],
   winO:E=>{const X=E.dx,p=n=>X&&X.on[(mxPass(X.mk,n)[0]||{}).id];return{r:rName(R1()),m:IT[S.place.acc].d.model,a:IT[p(14.1)||S.place.ant].d.model,b:IT[p(145)||S.place.ant2].d.model,c:IT[p(433)||S.place.ant3].d.model}}},
- {id:'m12',sh:1,band:1,ptt:1,items:['cpvu8','btv','cx','tee','jbp','jpp2','feed'],open:['r1','r2','pw','ant','acc'],
+ {id:'m12',sh:1,band:1,ptt:1,items:['cpvu8','btv','cx','tee','jbp','jpp2','feed',...ADPK],open:['r1','r2','pw','ant','acc'],
   start:m12start,
   steps:[{ok:()=>!!S.place.ant,h:()=>({slot:'ant',items:['cpvu8','btv']})},{ok:()=>!!S.place.acc&&IT[S.place.acc].d.type==='coax_switch',h:()=>({slot:'acc',items:['cx']})},
    {ok:E=>!!E.rf.sw&&!!E.rf.sw.by.ic705,h:E=>({items:['jbp'],socks:['ic705.'+antPort(IT.ic705.d).id,S.place.acc+'.p1']})},{ok:E=>!!E.rf.sw&&!!E.rf.sw.by.ic7300,h:E=>({items:['jpp2'],socks:['ic7300.'+antPort(IT.ic7300.d).id,S.place.acc+'.p2']})},
@@ -172,7 +173,7 @@ const MISSIONS=[
   start:()=>({}),
   steps:[{ok:()=>!!R1()&&!!S.on[R1()],h:()=>({})},{ok:E=>E.rf.ok,h:()=>({})},{ok:E=>S.pc.cat==='ok'&&!!E.pc&&E.pc.cat,h:()=>({})},{ok:E=>!!E.pc&&E.pc.rx,h:()=>({})},{ok:()=>!!S.flags.tune,h:()=>({})},{ok:()=>!!S.flags.swr,h:()=>({})}],
   winO:E=>({})},
- {id:'gun',daily:1,items:[...DCU,'cpvu8','sw102','sw102hf','jpp','jbp','feed','pc','dgr','umb','umc','ub','uc','dr891'],open:['r1','pw','ant','acc','pc','ifc'],
+ {id:'gun',daily:1,items:[...DCU,'cpvu8','sw102','sw102hf','jpp','jbp','feed','pc','dgr','umb','umc','ub','uc','dr891',...ADPK],open:['r1','pw','ant','acc','pc','ifc'],
   start:()=>gunStart(),
   steps:[{ok:()=>!!R1()&&!!S.on[R1()],h:()=>({})},{ok:E=>S.pc.cat==='ok'&&!!E.pc&&E.pc.cat,h:()=>({})},{ok:E=>!!E.pc&&E.pc.rx,h:()=>({})},{ok:()=>!!S.flags.swr,h:()=>({})}],
   winO:E=>{const r=IT[R1()].d,m=S.meta;return{n:m.f.length,mv:m.mv||0,tm:fmtT((m.t1||Date.now())-(m.t0||Date.now())),r:r.model,w:r.tx_power_max_w,s:nf(swrOf('cpvu8')),no:dayNo(m.day)}}}];
@@ -411,7 +412,7 @@ const T={tr:{tap:'Dokunarak da olur: önce parça, sonra yer.',vBoth:'Hepsi',vFr
  rowPow:'{r} harici besleme',rowPowV:'{v} V; kaynak en az {a} A. Alışta {rx} A, yayında en çok {tx} A.',rowSock:'{r} soketleri',rowSockOk:'Yerler kılavuz çiziminden ölçüldü.',rowSockAp:'Yerler yaklaşık.',
  rowKey:'{r} {k} tuşu',keyV:{push:'Basınca açılır',hold:'{s} sn basılı tutunca açılır'},offV:{push:'basınca kapanır.',hold:'{s} sn basılı tutunca kapanır.'},onTop:' Tuş gövdenin üstünde.',rowPsuV:'{v} V · {a} A sürekli, {p} A tepe; markasız tip',len:' · {m} m',unv:' (doğrulanmadı)',
  rowAnt:'{b}; {w} W\'a kadar; besleme {c}.',rowMtr:'{lo}–{hi} MHz, {w} W\'a kadar, en az {mn} W. TX sol yanda, ANT sağ yanda.',rowGame:'Oyun değerleri',rowGameV:'Telsiz ekranı {f} MHz; antenin SWR\'ı {s}. Gerçek SWR kuruluma bağlıdır. Metre tuşu oyunda {k} sn basılı tutulur.',rowDummy:'Yapay yük',rowDummyV:'Görev 2\'de telsizler yapay yüke bağlı sayılır: antensiz yayın yapılmaz.',
- data:'Değerler TA3HX ShackVault {v} kataloğundan okunur. TA3HX ShackVault, bu oyun için TA3HX tarafından tutulan amatör telsiz ekipman kataloğudur: her değer üreticinin kılavuzundan ya da ürün sayfasından, çoğunda sayfa numarasıyla, aktarılır ve kaynağı tabloda yazar; kaynağı bulunamayan değer "doğrulanmadı" diye işaretlenir. Katalog ve oyun Claude (Anthropic) yardımıyla hazırlanıyor; her değişiklik depodaki AUDIT/LOG.md dosyasında kayıtlı.',srcS:'Kaynakları ve oyundaki karşılıklarını görmek için aç.',srcN:'{n} değer, alfabetik',dw:{radio:'Telsizler',power:'Güç kaynakları',ant:'Antenler',tun:'Tunerler',pc:'Bilgisayar ve ağ',dccab:'Güç kabloları',coax:'Anten kabloları',cable:'Diğer kablolar',adp:'Adaptör ve konnektör',misc:'Diğer'},
+ data:'Değerler TA3HX ShackVault {v} kataloğundan okunur. TA3HX ShackVault, bu oyun için TA3HX tarafından tutulan amatör telsiz ekipman kataloğudur: her değer üreticinin kılavuzundan ya da ürün sayfasından, çoğunda sayfa numarasıyla, aktarılır ve kaynağı tabloda yazar; kaynağı bulunamayan değer "doğrulanmadı" diye işaretlenir. Katalog ve oyun Claude (Anthropic) yardımıyla hazırlanıyor; her değişiklik depodaki AUDIT/LOG.md dosyasında kayıtlı.',srcS:'Kaynakları ve oyundaki karşılıklarını görmek için aç.',srcN:'{n} değer, alfabetik',dwE:'Bu görevde bu çekmece boş.',dw:{radio:'Telsizler',power:'Güç kaynakları',ant:'Antenler',tun:'Tunerler',pc:'Bilgisayar ve ağ',dccab:'Güç kabloları',coax:'Anten kabloları',cable:'Diğer kablolar',adp:'Adaptör ve konnektör',misc:'Diğer'},
  beta:['Oyun henüz beta sürümünde: bilinen sorunlar var.','Sorun bildir'],
  fam:{tools:'Telsizci araçları',coax:'Kablo veritabanı',rep:'Röleler',exam:'Sınav hazırlık',contacts:'AnyTone rehber',line:'Kod MIT · veri TA3HX ShackVault',src:'Kullanılan değerler',op:'İşleten:',legal:'Marka ve ürün adları sahiplerinindir; bu site hiçbir kurum ya da üreticiyle bağlantılı değildir. Bilgiler bilgi amaçlıdır, garanti verilmez.',legalLink:'Ticari markalar ve sorumluluk reddi'},
  legal:{tmH:'Ticari markalar',reg:'Sahibinin kendi belgesinde ® ile gösterilen adlar:',tm:['Bu oyunda geçen marka, ürün, kurum ve şirket adları (ör. Icom, Yaesu, Kenwood, AnyTone, Diamond, Comet, Digirig) sahiplerinin ticari markaları ya da tescilli ticari markaları olabilir ve yalnızca tanımlama amacıyla kullanılır.','Bu proje adı geçen hiçbir kurum ya da üreticiyle bağlantılı değildir; onlar tarafından desteklenmez, onaylanmaz ya da sponsor edilmez. Lisans bu adlar üzerinde herhangi bir hak vermez.'],dH:'Sorumluluk reddi',lic:['Amatör telsiz istasyonu kurup yayın yapmak lisans gerektirir: Türkiye\'de Kıyı Emniyeti Genel Müdürlüğü\'nün (KEGM) verdiği Amatör Telsizcilik Belgesi ve çağrı işareti, başka ülkelerde o ülkenin yetkili kurumunun lisansı. Bu oyun eğitim amaçlı bir simülasyondur ve lisans yerine geçmez. Gerçek bir kurulumda yürürlükteki mevzuata ve üreticinin talimatlarına uyun.','Sınava hazırlık: sinav.aprsagent.com'],d:['Bu bir oyundur, gerçek bir istasyonun kurulum kılavuzu değildir. Cihaz değerleri TA3HX ShackVault kataloğundan ve üretici belgelerinden derlenmiştir; doğrulanmamış değerler oyunda ve tabloda öyle işaretlidir. Aktarım hatası olabilir; kurulumdan önce cihazın kendi kılavuzuna bakın.','Elektrik ve anten işleri gerçek tehlike taşır. Lisans koşullarına, band planına ve güvenlik kurallarına uymak kullanıcının sorumluluğudur.','Cihaz çizimleri temsilîdir, ürün fotoğrafı değildir.','Dış bağlantılar üçüncü taraf sitelere gider; içeriklerinden bu site sorumlu değildir.','Bilgiler "olduğu gibi" sunulur. Doğruluk, eksiksizlik ya da belirli bir amaca uygunluk konusunda hiçbir garanti verilmez ve kullanımdan doğabilecek zararlardan sorumluluk kabul edilmez.']},
@@ -552,7 +553,7 @@ en:{tap:'Tapping works too: part first, then place.',vBoth:'All',vFront:'Front',
  rowPow:'{r} external power',rowPowV:'{v} V; supply of at least {a} A. {rx} A receiving, up to {tx} A transmitting.',rowSock:'{r} sockets',rowSockOk:'Positions measured from the manual drawing.',rowSockAp:'Positions approximate.',
  rowKey:'{r} {k} key',keyV:{push:'Push to switch on',hold:'Hold {s} s to switch on'},offV:{push:'push to switch off.',hold:'hold {s} s to switch off.'},onTop:' The key is on top of the body.',rowPsuV:'{v} V · {a} A continuous, {p} A peak; unbranded type',len:' · {m} m',unv:' (not verified)',
  rowAnt:'{b}; up to {w} W; feed {c}.',rowMtr:'{lo}–{hi} MHz, up to {w} W, at least {mn} W. TX on the left side, ANT on the right side.',rowGame:'Game values',rowGameV:'Radio display {f} MHz; antenna SWR {s}. Real SWR depends on the installation. In the game the meter key is held for {k} s.',rowDummy:'Dummy load',rowDummyV:'In Mission 2 the radios count as connected to a dummy load: never transmit without an antenna.',
- data:'Values are read from the TA3HX ShackVault {v} catalogue. TA3HX ShackVault is the amateur radio equipment catalogue TA3HX keeps for this game: every value is taken from the maker\'s manual or product page, most with a page number, and the source is shown in the table; a value without a source is marked "unverified". The catalogue and the game are made with the help of Claude (Anthropic); every change is recorded in AUDIT/LOG.md in the repository.',srcS:'Open to see the sources and what each value does in the game.',srcN:'{n} values, A–Z',dw:{radio:'Radios',power:'Power supplies',ant:'Antennas',tun:'Tuners',pc:'Computer & network',dccab:'Power cables',coax:'Antenna cables',cable:'Other cables',adp:'Adapters & connectors',misc:'Other'},
+ data:'Values are read from the TA3HX ShackVault {v} catalogue. TA3HX ShackVault is the amateur radio equipment catalogue TA3HX keeps for this game: every value is taken from the maker\'s manual or product page, most with a page number, and the source is shown in the table; a value without a source is marked "unverified". The catalogue and the game are made with the help of Claude (Anthropic); every change is recorded in AUDIT/LOG.md in the repository.',srcS:'Open to see the sources and what each value does in the game.',srcN:'{n} values, A–Z',dwE:'This drawer is empty in this mission.',dw:{radio:'Radios',power:'Power supplies',ant:'Antennas',tun:'Tuners',pc:'Computer & network',dccab:'Power cables',coax:'Antenna cables',cable:'Other cables',adp:'Adapters & connectors',misc:'Other'},
  beta:['This game is in beta: there are known issues.','Report a problem'],
  fam:{tools:'Ham radio tools',coax:'Coax cables',rep:'Repeaters',exam:'Exam prep',contacts:'AnyTone contacts',line:'Code MIT · data TA3HX ShackVault',src:'Values used',op:'Operated by',legal:'Brand and product names belong to their owners; this site is not affiliated with any organisation or manufacturer. Information only, without warranty.',legalLink:'Trademarks and disclaimer'},
  legal:{tmH:'Trademarks',reg:'Names shown with ® in their owner\'s own documents:',tm:['Brand, product, organisation and company names in this game (e.g. Icom, Yaesu, Kenwood, AnyTone, Diamond, Comet, Digirig) may be trademarks or registered trademarks of their respective owners and are used only for identification.','This project is not affiliated with, endorsed, approved or sponsored by any organisation or manufacturer named. The licence grants no rights in these names.'],dH:'Disclaimer',lic:['Setting up an amateur radio station and transmitting requires a licence: in Türkiye the Amateur Radio Certificate and callsign issued by the Directorate General of Coastal Safety (Kıyı Emniyeti Genel Müdürlüğü, KEGM), elsewhere a licence from your country\'s authority. This game is an educational simulation and does not replace a licence. For a real installation, follow the regulations in force and the manufacturer\'s instructions.','Exam prep (Türkiye): sinav.aprsagent.com'],d:['This is a game, not an installation manual for a real station. Device values are compiled from the TA3HX ShackVault catalogue and manufacturer documents; unverified values are marked as such in the game and the table. Transcription errors are possible; check the device manual before you build.','Electrical and antenna work carries real danger. Staying within your licence, the band plan and safety rules is your responsibility.','Device drawings are representative, not product photographs.','External links lead to third-party sites; this site is not responsible for their content.','Information is provided "as is", without any warranty of accuracy, completeness or fitness for a particular purpose, and no liability is accepted for any damage arising from its use.']},
@@ -1050,6 +1051,7 @@ function draw(){const W=svg.clientWidth||700,outs=Object.keys(CAB).filter(c=>S.o
  s+=`<g data-tgt="tray"><rect x="${tr.x}" y="${tr.y}" width="${tr.w}" height="${tr.h}" rx="12" fill="var(--bg)" fill-opacity=".55" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 5"/><text x="${tr.x+10}" y="${tr.y+18}" font-size="13" font-weight="700" fill="var(--mute)">${L.tray}</text></g>`;
  const tpos=e=>({x:tr.x+TP.pos[e].dx,y:tr.y+40+TP.pos[e].row*70});
  const P=e=>{const v=S.att[e];if(v){if(v==='wall')return{x:u.x+u.w/2,y:u.y+u.h/2};const i=holders(v).indexOf(e),[d,p]=v.split('.');let z=null;z=(d===pk&&pg&&pg[p])||rp[v]||null;if(z)return i>0?{x:z.x+9*i,y:z.y+13*i}:z}return e==='cord'?o.rest:tpos(e)};
+ if(S.place.acc)s+=cg(S.place.acc,mtr);if(S.place.tun)s+=cg(S.place.tun,tnr);// tuner and meter under the cables, so a cable to them stays visible (v43)
  const cb0=s.length; s+='<g pointer-events="none">';// cable bodies: taps pass through to the device underneath
  if(pg){const c=P('cord'),from={x:o.wide?pg.b.x:pg.b.x+pg.b.w,y:pg.b.y+16};s+=`<path d="${sag(from,c,40)}" stroke="#6b7280" stroke-width="5" fill="none" stroke-linecap="round"/>`}
  const hc=hlOf(D),dimE=(e,g)=>hc&&END[e]&&END[e].cab!==hc?`<g opacity=".22">${g}</g>`:g;
@@ -1070,8 +1072,6 @@ function draw(){const W=svg.clientWidth||700,outs=Object.keys(CAB).filter(c=>S.o
   if(hc&&hc!==c)s=s.slice(0,a0)+'<g opacity=".22">'+s.slice(a0)+'</g>'});
  s+='</g>';
  if(bv&&!o.wide&&fp2>=0){const fr=s.slice(fp,fp2),mid=s.slice(fp2,cb0),cb=s.slice(cb0);s=s.slice(0,fp)+mid+cb+fr}// phone: cables run behind the radio fronts but over the rear panels, so plugged ends stay visible
- s+=cg(S.place.acc,mtr);// the meter sits on top of the cables that run past it
- if(S.place.tun)s+=cg(S.place.tun,tnr);
  const ends=[...(pg?['cord']:[]),...outs.flatMap(c=>CAB[c])];
  ends.forEach(e=>{const p=P(e);s+=dimE(e,endG(e,p.x,p.y));if(!S.att[e]&&e!=='cord')s+=`<text class="lb" x="${p.x}" y="${p.y+34}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${esc(endName(e))}</text>`});
  if(HN.cord&&pg&&!held&&!S.att.cord)s+=ring(o.rest.x,o.rest.y,22);
@@ -1126,9 +1126,9 @@ function render(){const L=t(),ML=L.ms[CUR],E=ev(),cur=curStep(E),ST=ML.steps(),H
  document.getElementById('vhint').innerHTML=(S.view==='sock'?esc(L.vhs):S.view==='both'?esc(L.vhb):'')+(Object.keys(CAB).some(c=>S.out[c])?' <span class="cl">'+CLK.map(([k,c])=>`<i style="background:${c}"></i>${esc(L.ck[k])}`).join('')+'</span>':'');
  const used=k=>IT[k].kind==='cable'?!!S.out[k]:IT[k].kind==='adp'?adpUsed(k):!!slotOf(k),pulse=k=>(H.items||[]).includes(k);
  document.getElementById('drawerCard').classList.toggle('dropok',backable(sel));
- {const TMS=new Set(),ib=k=>`<button class="item${used(k)?' used':''}${sel==='item:'+k?' sel':''}${!used(k)&&pulse(k)?' pulse-b':''}" ${used(k)?'aria-disabled="true"':`data-drag="item:${k}"`}>${mini(k)}<span>${tmMark(itemName(k),TMS)}<small>${used(k)?(IT[k].kind==='cable'?L.inTray:IT[k].kind==='adp'?L.onSock:L.onDesk):esc(itemDesc(k))}</small></span></button>`,Ld=L.dw,ks=shownItems();document.getElementById('drawer').innerHTML=DWK.map(([c])=>{const its=ks.filter(k=>dwOf(k)===c);if(!its.length)return'';
+ {const TMS=new Set(),ib=k=>`<button class="item${used(k)?' used':''}${sel==='item:'+k?' sel':''}${!used(k)&&pulse(k)?' pulse-b':''}" ${used(k)?'aria-disabled="true"':`data-drag="item:${k}"`}>${mini(k)}<span>${tmMark(itemName(k),TMS)}<small>${used(k)?(IT[k].kind==='cable'?L.inTray:IT[k].kind==='adp'?L.onSock:L.onDesk):esc(itemDesc(k))}</small></span></button>`,Ld=L.dw,ks=shownItems();document.getElementById('drawer').innerHTML=DWK.map(([c])=>{const its=ks.filter(k=>dwOf(k)===c);
   const free=its.filter(k=>!used(k)).length,hint=its.some(k=>!used(k)&&pulse(k)),op=c in DWL?DWL[c]:dwOpen(c,hint);
-  return`<div class="drw${op?' open':''}${hint?' hint':''}" data-dw="${c}"><button class="drw-h" type="button" data-dwt="${c}" aria-expanded="${op}"><i class="pull" aria-hidden="true"></i><b>${esc(Ld[c])}</b><small>${free}/${its.length}</small></button><div class="drw-b"${op?'':' inert'}><div class="drw-in"><div class="items">${its.map(ib).join('')}</div></div></div></div>`}).join('');dwSync()}
+  return`<div class="drw${op?' open':''}${hint?' hint':''}${its.length?'':' empty'}" data-dw="${c}"><button class="drw-h" type="button" data-dwt="${c}" aria-expanded="${op}"><i class="pull" aria-hidden="true"></i><b>${esc(Ld[c])}</b><small>${free}/${its.length}</small></button><div class="drw-b"${op?'':' inert'}><div class="drw-in"><div class="items">${its.length?its.map(ib).join(''):`<p class="drw-e">${esc(L.dwE)}</p>`}</div></div></div></div>`}).join('');dwSync()}
  document.getElementById('tasks').innerHTML=ST.map(([a,b],i)=>{const d=steps()[i].ok(E);return`<li class="${d?'done':i===cur?'cur':''}"><span class="bx">${d?'✓':i+1}</span><div><b>${esc(a)}</b><small>${esc(b)}</small></div></li>`}).join('');
  const box=document.getElementById('msg'),m=S.msg;box.className='msg'+(m&&m.kind?' '+m.kind:'');box.textContent=m?(m.k==='win'?(S.winO?ML.win(S.winO):''):fill(L.m[m.k]||m.k,m.o)):ST[cur<0?ST.length-1:cur][1];
  document.getElementById('reset').textContent=L.reset;
@@ -1209,7 +1209,7 @@ function ambSync(E){const rk=R1(),on=!!(rk&&S.on[rk]),m=SND&&!LST&&on?ambKind(on
  if(m!==AMBM){if(AMBN){AMBN.stop();AMBN=null}AMBM=m;
  if(m!=='off')try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();AMBN=ambBuild(m)}catch(e){AMBM=''}}
  document.documentElement.dataset.amb=AMBN?AMBM:m==='off'?'off':'fail'}
-const VER='42';
+const VER='43';
 // bug report: a dialog that gathers non-personal context; copy, save as file, or send to the artifact's own store when the page has one
 let DB=null;try{const u=window.claude&&window.claude.use;if(u)u('db').then(d=>{DB=d}).catch(()=>{})}catch(e){}
 function bugCtx(){const E=ev(),st=curStep(E),m=M(),on=Object.keys(S.on).filter(k=>S.on[k]);
