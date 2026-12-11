@@ -7,12 +7,12 @@ for(const [tag,w] of [['phone',375],['desk',1280]]){const p=await b.newPage({vie
  await p.goto(url);await p.waitForTimeout(300);const sk=await p.$('#pickp .btn:last-child');if(sk)await sk.click();await p.waitForTimeout(500);
  const st=()=>p.evaluate(()=>Object.fromEntries([...document.querySelectorAll('#drawer .drw')].map(e=>[e.dataset.dw,(e.classList.contains('open')?'open':'shut')+(e.classList.contains('hint')?'*':'')+' '+e.querySelector('.drw-h small').textContent])));
  const s0=await st();const hintOpen=Object.values(s0).some(v=>v.startsWith('open*'));if(!hintOpen)errs.push('hinted drawer not open '+JSON.stringify(s0));
- await p.click('.drw[data-dw="cable"] .drw-h');await p.waitForTimeout(600);const s1=await st();
- if(!s1.cable.startsWith('open')||Object.entries(s1).some(([k,v])=>k!=='cable'&&v.startsWith('open')))errs.push('accordion '+JSON.stringify(s1));
- const h=await p.evaluate(()=>{const e=document.querySelector('.drw[data-dw="cable"] .items').getBoundingClientRect();return Math.round(e.height)});if(h<60)errs.push('cable tray height '+h);
+ await p.click('.drw[data-dw="dccab"] .drw-h');await p.waitForTimeout(600);const s1=await st();
+ if(!s1.dccab.startsWith('open')||Object.entries(s1).some(([k,v])=>k!=="dccab"&&v.startsWith('open')))errs.push('accordion '+JSON.stringify(s1));
+ const h=await p.evaluate(()=>{const e=document.querySelector('.drw[data-dw="dccab"] .items').getBoundingClientRect();return Math.round(e.height)});if(h<60)errs.push('cable tray height '+h);
  const shutFocus=await p.evaluate(()=>{const e=document.querySelector('.drw:not(.open) .item');return e?(e.focus(),document.activeElement===e):false});if(shutFocus)errs.push('closed drawer part takes focus');
- await p.reload();await p.waitForTimeout(400);const s2=await st();if(!s2.cable.startsWith('open'))errs.push('not remembered '+JSON.stringify(s2));
- await p.click('.drw[data-dw="cable"] .drw-h');await p.waitForTimeout(500);if((await st()).cable.startsWith('open'))errs.push('did not shut');
+ await p.reload();await p.waitForTimeout(400);const s2=await st();if(!s2.dccab.startsWith('open'))errs.push('not remembered '+JSON.stringify(s2));
+ await p.click('.drw[data-dw="dccab"] .drw-h');await p.waitForTimeout(500);if((await st()).dccab.startsWith('open'))errs.push('did not shut');
  const tb=await p.evaluate(()=>{const d=document.querySelector('.srcd');const r=[...document.querySelectorAll('#srcb tr')].map(t=>t.cells[0].textContent);
   const sorted=r.slice().sort((a,b)=>a.localeCompare(b,document.documentElement.lang,{sensitivity:'base'}));return {open:d.open,n:r.length,az:r.every((x,i)=>x===sorted[i]),note:document.getElementById('srcf').textContent.slice(0,40),cnt:document.getElementById('srcn').textContent}});
  if(tb.open)errs.push('values table open by default');if(!tb.az)errs.push('values not A-Z');if(!tb.note.includes('TA3HX ShackVault'))errs.push('note '+tb.note);
