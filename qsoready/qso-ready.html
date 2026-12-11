@@ -1185,9 +1185,9 @@ function lay(W,rows){const wide=W>=640;let o;
    else{o.slots.r2={x:12,y:o.tray.y,w:W-24,h:150};o.tray.y+=162}}}
  o.dy=0;o.rear=[];o.ch=null;
  if(S.view==='both'){const ds=desk();if(ds.length){const nO=Object.keys(CAB).filter(c=>S.out[c]).length,ch=nO?Math.min(100,30+nO*7):26;let end;
-  if(wide){const top=o.desk+22,bh=168,x0=o.slots.r1.x,w=W-x0-16,wt=ds.map(k=>STYPE[k]==='radio'?2:STYPE[k]==='pc'?1.5:1),sum=wt.reduce((a,b)=>a+b,0);let x=x0;
-   ds.forEach((k,i)=>{const ww=w*wt[i]/sum;o.rear.push({k,x,y:top,w:ww-8,h:bh});x+=ww});end=top+bh}
-  else{const r2t=o.r2top||o.slots.r2,top=r2t.y+r2t.h+10,bh=150;ds.forEach((k,i)=>o.rear.push({k,x:12,y:top+i*(bh+8),w:W-24,h:bh}));end=top+ds.length*(bh+8)-8}
+  if(wide){// v44: one row per device (side-by-side boxes squeezed the side faces and their labels ran into the next device)
+   const x0=o.slots.r1.x,w=W-x0-16;let y=o.desk+22;ds.forEach(k=>{const bh=IT[k].kind==='radio'?160:IT[k].kind==='pc'?120:130;o.rear.push({k,x:x0,y,w,h:bh});y+=bh+10});end=y-10}
+  else{const r2t=o.r2top||o.slots.r2;let y=r2t.y+r2t.h+10;ds.forEach(k=>{const bh=IT[k].kind==='radio'?230:IT[k].kind==='pc'?130:150;o.rear.push({k,x:12,y,w:W-24,h:bh});y+=bh+8});end=y-8}
   o.dy=end+ch-o.slots.pw.y;o.ch={y:end+6,h:ch-12,n:nO};
   ['pw','acc','tun',...(o.r2top?['r2']:[])].forEach(k=>{if(o.slots[k])o.slots[k].y+=o.dy});o.out.y+=o.dy;o.rest.y+=o.dy;o.tray.y+=o.dy}}
  o.tray.h=Math.max(1,rows)*70+16;o.H=o.tray.y+o.tray.h+12;
@@ -1206,11 +1206,12 @@ function radioGeo(d,s){const f=fitFace(d,0,0,s.w-20,s.h-(ctl(d).face==='top'?50:
 const COL=76,CAP=22,ROW=34;
 function panels(s,d){let r=panels0(s,d);const bad=q=>q.some(p=>!(p.w>0&&p.h>0));if(bad(r))r=panels0({...s,w:Math.max(s.w,330),h:Math.max(s.h,150)},d);return r}// a tiny region must not give a negative scale
 function panels0(s,d){const fs=FACES.filter(f=>d.ports.some(p=>p.face===f&&p.pos)),[W0,H0,D0]=d.look.dims_mm,fw=f=>f==='rear'?W0:D0,n=fs.length;
- const L=(f,x,y,k)=>({f,x,y,w:fw(f)*k,h:H0*k,k,list:d.ports.filter(q=>q.face===f&&q.pos)});
- if(n===1&&fw(fs[0])/H0>1.8){const RW=d.ports.filter(q=>q.face===fs[0]&&q.pos&&q.pos[1]<.5).reduce((a,q)=>a+lw(q.label)+6,0)>s.w-8?ROW:22,k=Math.min((s.w-24)/fw(fs[0]),(s.h-CAP-2*RW-6)/H0),w=fw(fs[0])*k,p=L(fs[0],s.x+(s.w-w)/2,s.y+CAP+RW+(s.h-CAP-2*RW-H0*k)/2,k);p.rows=true;p.cap={x:s.x+4,y:s.y+15};return[p]}
+ const HH=k=>Math.max(H0*k,30),// v44: a thin face (laptop side) is drawn at least 30 px tall, so its sockets read
+ L=(f,x,y,k)=>({f,x,y,w:fw(f)*k,h:HH(k),k,list:d.ports.filter(q=>q.face===f&&q.pos)});
+ if(n===1&&fw(fs[0])/H0>1.8){const RW=d.ports.filter(q=>q.face===fs[0]&&q.pos&&q.pos[1]<.5).reduce((a,q)=>a+lw(q.label)+6,0)>s.w-8?ROW:22,k=Math.min((s.w-24)/fw(fs[0]),(s.h-CAP-2*RW-6)/H0),w=fw(fs[0])*k,p=L(fs[0],s.x+(s.w-w)/2,s.y+CAP+RW+(s.h-CAP-2*RW-HH(k))/2,k);p.rows=true;p.cap={x:s.x+4,y:s.y+15};return[p]}
  const tot=fs.reduce((a,f)=>a+fw(f),0),mx=Math.max(...fs.map(fw)),kS=Math.min((s.w-(n+1)*COL)/tot,(s.h-CAP-6)/H0),kT=Math.min((s.w-2*COL)/mx,(s.h-n*(CAP+6))/(n*H0)),k=Math.max(kS,kT);
- if(kS>=kT){const g=(s.w-tot*k)/(n+1);let x=s.x+g;const y=s.y+CAP+(s.h-CAP-H0*k)/2;return fs.map((f,i)=>{const p=L(f,x,y,k);p.cl=i?{id:'m'+i,x:x-g/2,a:'middle'}:{id:'l',x:x-8,a:'end'};p.cr=i<n-1?{id:'m'+(i+1),x:x+p.w+g/2,a:'middle'}:{id:'r',x:x+p.w+8,a:'start'};x+=p.w+g;return p})}
- const rh=s.h/n;return fs.map((f,i)=>{const w=fw(f)*k,x=s.x+(s.w-w)/2,y=s.y+i*rh+CAP+(rh-CAP-H0*k)/2,p=L(f,x,y,k);p.cl={id:'l'+i,x:x-8,a:'end'};p.cr={id:'r'+i,x:x+w+8,a:'start'};return p})}
+ if(kS>=kT){const g=(s.w-tot*k)/(n+1);let x=s.x+g;const y=s.y+CAP+(s.h-CAP-HH(k))/2;return fs.map((f,i)=>{const p=L(f,x,y,k);p.cl=i?{id:'m'+i,x:x-g/2,a:'middle'}:{id:'l',x:x-8,a:'end'};p.cr=i<n-1?{id:'m'+(i+1),x:x+p.w+g/2,a:'middle'}:{id:'r',x:x+p.w+8,a:'start'};x+=p.w+g;return p})}
+ const rh=s.h/n;return fs.map((f,i)=>{const w=fw(f)*k,x=s.x+(s.w-w)/2,y=s.y+i*rh+CAP+(rh-CAP-HH(k))/2,p=L(f,x,y,k);p.cl={id:'l'+i,x:x-8,a:'end'};p.cr={id:'r'+i,x:x+w+8,a:'start'};return p})}
 const panelPos=(p,q)=>({x:p.x+(p.f==='left'?1-q.pos[0]:q.pos[0])*p.w,y:p.y+q.pos[1]*p.h});
 function sockRegion(o){if(o.wide){const y=o.qso.y+o.qso.h+14,r=o.slots.r1;return{x:r.x,y,w:o.slots.r2.x+o.slots.r2.w-r.x,h:r.y+r.h-y}}
  return{x:o.slots.r1.x,y:o.slots.r1.y,w:o.slots.r1.w,h:o.slots.r2.y+o.slots.r2.h-o.slots.r1.y}}
@@ -1619,7 +1620,7 @@ function ambSync(E){const rk=R1(),on=!!(rk&&S.on[rk]),m=SND&&!LST&&on?ambKind(on
  if(m!==AMBM){if(AMBN){AMBN.stop();AMBN=null}AMBM=m;
  if(m!=='off')try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();AMBN=ambBuild(m)}catch(e){AMBM=''}}
  document.documentElement.dataset.amb=AMBN?AMBM:m==='off'?'off':'fail'}
-const VER='43';
+const VER='44';
 // bug report: a dialog that gathers non-personal context; copy, save as file, or send to the artifact's own store when the page has one
 let DB=null;try{const u=window.claude&&window.claude.use;if(u)u('db').then(d=>{DB=d}).catch(()=>{})}catch(e){}
 function bugCtx(){const E=ev(),st=curStep(E),m=M(),on=Object.keys(S.on).filter(k=>S.on[k]);

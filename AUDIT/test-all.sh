@@ -12,6 +12,7 @@ RW=$(cygpath -m "$R" 2>/dev/null || echo "$R"); export NODE_OPTIONS="--require \
   echo "## p6/tdrw.js (çekmece dolabı: türe göre çekmeceler, akordeon, hatırlama, ipucu çekmecesi; değer tablosu kapalı ve A–Z; ® ve ©)"; (cd "$R/p6" && NODE_OPTIONS= timeout 100 node tdrw.js 2>&1 | grep -E " drawers | after | table | errs")
   echo "## p6/tamb.js (arka plan QSO sesi: telsiz açılınca başlar; ses kapalı veya Dinle açıkken susar; HF bilgisayarsız CW, HF bilgisayarla FT8, VHF/UHF FM)"; (cd "$R/p6" && timeout 100 node tamb.js 2>&1 | grep -E "^amb |errs")
   echo "## p6/tconv.js (görev 3: IC-705 / IC-7300 + SW-102HF + AH-705; adaptör çekmecesi dolu, zincir adaptörle kapanır ve RF antene ulaşır)"; (cd "$R/p6" && NODE_OPTIONS= timeout 100 node tconv.js 2>&1 | grep -E "errs|ERR")
+  echo "## p6/trear.js (Hepsi görünümü: cihaz panelleri üst üste binmez, dizüstü yan yüzü en az 30 px; 390/1000/1280 px)"; (cd "$R/p6" && NODE_OPTIONS= timeout 100 node trear.js 2>&1 | grep -E "errs|ERR")
   echo "## chk (metin taraması)"; (cd "$R/p5" && timeout 200 node chk.js 2>&1 | grep -E "^(tr|en) ")
   echo "## p4/t.js (M1-M3)"; (cd "$R/p4" && timeout 300 node t.js 2>&1 | grep -E "errs| win ")
   echo "## p5/t.js (M4)"; (cd "$R/p5" && timeout 300 node t.js 2>&1 | grep -E "errs|tune ok")
