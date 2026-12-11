@@ -188,6 +188,7 @@ html{scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){.drw-h,.drw-b,.drw-in>.items{transition:none}.drw.hint:not(.open)>.drw-h small::before{animation:none}}
 .srcd{border:1px solid var(--line);background:var(--card);border-radius:var(--r)}.srcd summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 14px;cursor:pointer;list-style:none}.srcd summary::-webkit-details-marker{display:none}
 .srcd summary::before{content:'+';font:700 14px var(--mono);color:var(--acc);width:12px}.srcd[open] summary::before{content:'−'}.srcd summary h2{margin:0}.srcd summary span{font:12px var(--mono);color:var(--fg2)}.srcd summary small{flex-basis:100%;padding-left:24px;color:var(--fg2);font-size:13px}
+.news{margin:0;padding:6px 14px 14px 32px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.news li{margin:6px 0}.news small{color:var(--fg2);font:12px var(--mono)}#news{margin:16px 0}.beta .upd{margin-left:6px;font-weight:700}
 .srcd .scroll{border:0;border-top:1px solid var(--line)}.srcf{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--fg2);max-width:78ch}.foot .scroll{background:var(--card);border:1px solid var(--line)}
 #legal h2{margin-top:22px}.gsq{display:inline-block;width:12px;height:12px;vertical-align:-1px}.btn .ic{width:15px;height:15px;vertical-align:-2px}#legal h2:first-child{margin-top:0}
 </style>
@@ -230,10 +231,11 @@ html{scroll-padding-top:72px}
  <div><details class="srcd"><summary><h2 id="t-src"></h2><span id="srcn"></span><small id="t-srcs"></small></summary><div class="scroll"><table><thead><tr id="srch"></tr></thead><tbody id="srcb"></tbody></table></div></details><p class="srcf" id="srcf"></p></div>
  <div><h2 id="t-dh"></h2><div class="disc" id="disc"></div></div>
 </div></section>
+<section id="news"><div class="wrap" id="newsb"></div></section>
 <section id="legal"><div class="wrap legal" id="legalb"></div></section>
 <footer class="fam-foot"><div class="wrap">
  <nav class="fam-tools" aria-label="Telsizci araçları / Ham radio tools"><b data-fi="tools">Telsizci araçları</b> <a href="https://aprsagent.com/">aprsagent.com</a> <a href="https://coax.aprsagent.com/" data-fi="coax">Kablo veritabanı</a> <a href="https://repeaters.aprsagent.com/" data-fi="rep">Röleler</a> <a href="https://sinav.aprsagent.com/" data-fi="exam">Sınav hazırlık</a> <a href="https://contacts.aprsagent.com/" data-fi="contacts">AnyTone rehber</a> <a href="./" aria-current="page">QSO Ready</a></nav>
- <div class="fam-line"><span>© 2026 TA3HX</span> <span data-fi="line">Kod MIT · veri TA3HX ShackVault</span> <a href="#t-src" data-fi="src">Kullanılan değerler</a> <a href="https://github.com/TA3HRJ/qso-ready-game" rel="noopener">GitHub</a> <span class="sp"></span> <span data-fi="op">İşleten:</span> <a href="https://www.qrz.com/db/TA3HX" rel="noopener">TA3HX</a></div>
+ <div class="fam-line"><span>© 2026 TA3HX</span> <a href="#news" id="verl"></a> <span data-fi="line">Kod MIT · veri TA3HX ShackVault</span> <a href="#t-src" data-fi="src">Kullanılan değerler</a> <a href="https://github.com/TA3HRJ/qso-ready-game" rel="noopener">GitHub</a> <span class="sp"></span> <span data-fi="op">İşleten:</span> <a href="https://www.qrz.com/db/TA3HX" rel="noopener">TA3HX</a></div>
  <p class="fam-legal"><span data-fi="legal">Marka ve ürün adları sahiplerinindir; bu site hiçbir kurum ya da üreticiyle bağlantılı değildir. Bilgiler bilgi amaçlıdır, garanti verilmez.</span> <a href="#legal" data-fi="legalLink">Ticari markalar ve sorumluluk reddi</a></p>
 </div></footer>
 <script>(function(){var d=document.getElementById("fam-logo");if(!d||typeof d.showModal!=="function")return;

@@ -1,5 +1,6 @@
 """Build QSO Ready: embed a ShackVault slice into the game page.
 usage: python3 build.py <ShackVault out dir>"""
+import re
 import json, sys, os
 H = os.path.dirname(os.path.abspath(__file__))
 out = sys.argv[1]
@@ -63,5 +64,8 @@ open(H + '/qso-ready.html', 'w', encoding='utf-8', newline='\n').write(page)
 print('qso-ready.html', len(page), 'bytes;', len(dev), 'records;', len(conn), 'connectors; schema', CAT['ver'])
 # published copy (qsoready.aprsagent.com): a full document. qso-ready.html stays a fragment, its host and the tests add this wrapper themselves
 os.makedirs(H + '/../docs', exist_ok=True)
-doc = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ea"></head><body>' + page + '</body></html>\n'
+# v46: the fragment's leading <title>/<meta>/<link> lines go into <head>: Chrome ignores icon links inside <body>
+lead = re.match(r'(?:<(?:title>[^<]*</title|meta [^>]*|link [^>]*)>\n)+', page)
+assert lead and 'rel="icon"' in lead.group(0), 'head tags must lead head.html'
+doc = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3ea">\n' + lead.group(0) + '</head><body>' + page[lead.end():] + '</body></html>\n'
 open(H + '/../docs/index.html', 'w', encoding='utf-8', newline='\n').write(doc)

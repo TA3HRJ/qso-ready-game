@@ -14,6 +14,7 @@ RW=$(cygpath -m "$R" 2>/dev/null || echo "$R"); export NODE_OPTIONS="--require \
   echo "## p6/tconv.js (görev 3: IC-705 / IC-7300 + SW-102HF + AH-705; adaptör çekmecesi dolu, zincir adaptörle kapanır ve RF antene ulaşır)"; (cd "$R/p6" && NODE_OPTIONS= timeout 100 node tconv.js 2>&1 | grep -E "errs|ERR")
   echo "## p6/trear.js (Hepsi görünümü: cihaz panelleri üst üste binmez, dizüstü yan yüzü en az 30 px; 390/1000/1280 px)"; (cd "$R/p6" && NODE_OPTIONS= timeout 100 node trear.js 2>&1 | grep -E "errs|ERR")
   echo "## p6/tswap.js (görev 12: başta masadaki telsizler çekmecede; kapatılıp çekmeceye bırakılan telsiz geri gelir ve yerine konur)"; (cd "$R/p6" && NODE_OPTIONS= timeout 100 node tswap.js 2>&1 | grep -E "^swap|errs|ERR")
+  echo "## p6/tburn.js (görev 12: T adaptörüyle IC-7300 yanar; anahtara geçip IC-705 yayın yapınca yanmış telsiz masadayken görev kazanılmaz; T ve anahtar simgeleri SWR metre değil)"; (cd "$R/p6" && NODE_OPTIONS= timeout 110 node tburn.js 2>&1 | grep -E "errs|ERR")
   echo "## chk (metin taraması)"; (cd "$R/p5" && timeout 200 node chk.js 2>&1 | grep -E "^(tr|en) ")
   echo "## p4/t.js (M1-M3)"; (cd "$R/p4" && timeout 300 node t.js 2>&1 | grep -E "errs| win ")
   echo "## p5/t.js (M4)"; (cd "$R/p5" && timeout 300 node t.js 2>&1 | grep -E "errs|tune ok")
